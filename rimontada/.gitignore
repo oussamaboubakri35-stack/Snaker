@@ -1,0 +1,4 @@
+build/
+__pycache__/
+assets/fonts/*.ttf
+packaging/*_preview.png

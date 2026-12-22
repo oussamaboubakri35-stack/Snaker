@@ -16,6 +16,8 @@ REPO = os.path.dirname(SITE)
 OUT = os.path.join(SITE, "public", "work")
 RIM = os.path.join(REPO, "rimontada")
 NXT = os.path.join(REPO, "nextedge-video")
+LOGOS = os.path.join(REPO, "logos")
+LOGO_SLUGS = ["rimontada", "medina-roast", "fade-district", "sahel-athletic"]
 
 
 def img(src, dst, max_side=1600, quality=82, bg=None):
@@ -85,6 +87,12 @@ def main():
     # NEXT EDGE
     img(f"{NXT}/assets/logo_original.jpg", "nextedge/logo.webp", 1200)
     img(f"{NXT}/storyboard.jpg", "nextedge/storyboard.webp", 1600)
+    # Logo concepts
+    for slug in LOGO_SLUGS:
+        img(f"{LOGOS}/{slug}/board.png", f"logos/{slug}/board.webp", 1600, quality=86)
+        img(f"{LOGOS}/{slug}/mark.png", f"logos/{slug}/mark.webp", 900, quality=86)
+        img(f"{LOGOS}/{slug}/lockup_light.png", f"logos/{slug}/lockup_light.webp", 1600, quality=86)
+        img(f"{LOGOS}/{slug}/stacked_dark.png", f"logos/{slug}/stacked_dark.webp", 1200, quality=86)
     # Reels
     reel(f"{RIM}/reels/rimontada_brand_reel.mp4", "rimontada_brand", 4.2)
     reel(f"{RIM}/reels/rimontada_menu_reel.mp4", "rimontada_menu", 3.2)

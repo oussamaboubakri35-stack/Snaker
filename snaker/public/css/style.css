@@ -718,3 +718,13 @@ body.cosmic::after {
   .cosmic .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cosmic .filter { white-space: nowrap; flex: none; }
 }
+.logo-tile--img { padding: 0; background: none; aspect-ratio: 1; }
+.logo-tile--img img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.logo-tile--wide.logo-tile--img { aspect-ratio: 3 / 1; }
+.logo-tile--img figcaption { color: rgba(255, 255, 255, .7); }
+.logos { grid-auto-rows: auto; }
+.logos__note { margin-top: 1rem; color: var(--muted); font-size: .94rem; max-width: 46rem; }
+@media (max-width: 560px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-tile--wide { grid-column: 1 / -1; }
+}

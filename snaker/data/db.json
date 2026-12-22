@@ -21,33 +21,6 @@
   },
   "projects": [
     {
-      "id": "d9e8206ced79",
-      "title": "Rimontada: brand identity",
-      "category": "branding",
-      "year": 2026,
-      "description": "A full identity for a fast-food spot: a hooded mascot with a crown, a round badge, a bold Latin wordmark and an Arabic lockup. Gold, coal and fire-red, built to read from across the street and at 40 px on Instagram.",
-      "tags": [
-        "Logo",
-        "Arabic type",
-        "Brand board",
-        "Concept"
-      ],
-      "cover": "/work/rimontada/identity_cover.webp",
-      "video": "",
-      "embed": "",
-      "client": "Rimontada Fast Food",
-      "concept": true,
-      "gallery": [
-        "/work/rimontada/emblem.webp",
-        "/work/rimontada/brand_board.webp",
-        "/work/rimontada/lockup.webp",
-        "/work/rimontada/lockup_ar.webp",
-        "/work/rimontada/wordmark.webp",
-        "/work/rimontada/icon.webp"
-      ],
-      "createdAt": "2026-12-22T10:00:58.000Z"
-    },
-    {
       "id": "4fcd4705b83e",
       "title": "Rimontada: menu reel",
       "category": "video",
@@ -91,7 +64,7 @@
         "/work/rimontada/menu_panel.webp",
         "/work/rimontada/wall_poster.webp"
       ],
-      "createdAt": "2026-12-22T10:00:59.000Z"
+      "createdAt": "2026-12-22T12:00:00.000Z"
     },
     {
       "id": "c5a695187d84",
@@ -158,6 +131,102 @@
       "concept": true,
       "gallery": [],
       "createdAt": "2026-12-22T10:00:54.000Z"
+    },
+    {
+      "id": "86b3368b85b9",
+      "title": "Rimontada: logo redesign",
+      "category": "branding",
+      "year": 2026,
+      "description": "A cleaner mark for a fast-food spot: a heavy R with a crown hidden in the bowl, and a red leg for the comeback kick. It works as an app icon, on a pizza box and at 16 px.",
+      "tags": [
+        "Logo",
+        "Monogram",
+        "Arabic lockup",
+        "Concept"
+      ],
+      "cover": "/work/logos/rimontada/board.webp",
+      "video": "",
+      "embed": "",
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [
+        "/work/logos/rimontada/board.webp",
+        "/work/logos/rimontada/lockup_light.webp",
+        "/work/logos/rimontada/stacked_dark.webp"
+      ],
+      "createdAt": "2026-12-22T11:00:59.000Z"
+    },
+    {
+      "id": "88feeb3977f2",
+      "title": "Medina Roast: logo",
+      "category": "branding",
+      "year": 2026,
+      "description": "A specialty coffee roaster. The mark is a horseshoe door from the old medina with a coffee bean cut into it, in medina blue and lime wash.",
+      "tags": [
+        "Logo",
+        "Coffee",
+        "Arabic lockup",
+        "Concept"
+      ],
+      "cover": "/work/logos/medina-roast/board.webp",
+      "video": "",
+      "embed": "",
+      "client": "Fictional brand",
+      "concept": true,
+      "gallery": [
+        "/work/logos/medina-roast/board.webp",
+        "/work/logos/medina-roast/lockup_light.webp",
+        "/work/logos/medina-roast/stacked_dark.webp"
+      ],
+      "createdAt": "2026-12-22T11:00:58.000Z"
+    },
+    {
+      "id": "ea61bbcb3498",
+      "title": "Fade District: logo",
+      "category": "branding",
+      "year": 2026,
+      "description": "A barber studio. Bars that thin out toward the top draw a skin fade inside a brass ring. Black, bone and brass.",
+      "tags": [
+        "Logo",
+        "Barber",
+        "Wordmark",
+        "Concept"
+      ],
+      "cover": "/work/logos/fade-district/board.webp",
+      "video": "",
+      "embed": "",
+      "client": "Fictional brand",
+      "concept": true,
+      "gallery": [
+        "/work/logos/fade-district/board.webp",
+        "/work/logos/fade-district/lockup_light.webp",
+        "/work/logos/fade-district/stacked_dark.webp"
+      ],
+      "createdAt": "2026-12-22T11:00:57.000Z"
+    },
+    {
+      "id": "95b5293942e7",
+      "title": "Sahel Athletic: logo",
+      "category": "branding",
+      "year": 2026,
+      "description": "A sports club and gym. A forward-leaning S cut by one speed line, in volt green on black, made for kits, walls and app icons.",
+      "tags": [
+        "Logo",
+        "Sport",
+        "Icon",
+        "Concept"
+      ],
+      "cover": "/work/logos/sahel-athletic/board.webp",
+      "video": "",
+      "embed": "",
+      "client": "Fictional brand",
+      "concept": true,
+      "gallery": [
+        "/work/logos/sahel-athletic/board.webp",
+        "/work/logos/sahel-athletic/lockup_light.webp",
+        "/work/logos/sahel-athletic/stacked_dark.webp"
+      ],
+      "createdAt": "2026-12-22T11:00:56.000Z"
     }
   ],
   "messages": []

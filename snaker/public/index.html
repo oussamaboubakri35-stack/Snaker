@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snaker | Designer and video editor</title>
-  <meta name="description" content="Snaker is a graphic designer and video editor. Selected work in video editing, motion graphics, design and branding.">
-  <meta property="og:title" content="Snaker | Designer and video editor">
-  <meta property="og:description" content="Selected work in video editing, motion graphics, design and branding.">
+  <title>Snaker | Design and video studio</title>
+  <meta name="description" content="Snaker is a design and video studio: logos and brand identity, storefront and packaging mockups, and hand-edited reels.">
+  <meta property="og:title" content="Snaker | Design and video studio">
+  <meta property="og:description" content="Logos, mockups, packaging and hand-edited reels.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#070b13">
   <link rel="icon" href="/images/snaker-mark.png" type="image/png">
@@ -17,7 +17,7 @@
   <script src="/js/theme.js"></script>
 </head>
 <body class="cosmic">
-  <a class="skip" href="#work">Skip to work</a>
+  <a class="skip" href="#reels">Skip to the work</a>
 
   <header class="nav" id="nav">
     <div class="wrap nav__in">
@@ -26,16 +26,18 @@
         <span>Snaker</span>
       </a>
       <nav class="nav__links" id="menu" aria-label="Primary">
+        <a href="#reels">Reels</a>
+        <a href="#logos">Logos</a>
+        <a href="#mockups">Mockups</a>
         <a href="#work">Work</a>
         <a href="#services">Services</a>
-        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav__actions">
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
         </button>
-        <a class="btn btn--sm" href="#contact">Hire me</a>
+        <a class="btn btn--sm" href="#contact">Start a project</a>
         <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
@@ -47,14 +49,17 @@
     <section class="hero">
       <div class="wrap">
         <p class="status" id="status"><span class="status__dot" aria-hidden="true"></span><span id="statusText">Available for new projects</span></p>
-        <h1 class="hero__title" id="heroTitle">I design and edit stories that move.</h1>
+        <h1 class="hero__title" id="heroTitle">Brands that look sharp. Videos that stop the scroll.</h1>
         <div class="hero__row">
-          <p class="hero__sub" id="heroSub">Graphic designer and video editor. Clean visuals, sharp cuts and motion that sticks.</p>
+          <p class="hero__sub" id="heroSub">Snaker is a design and video studio. We build logos, mockups, packaging and edited reels for businesses that want to look professional online and on the street.</p>
           <div class="hero__cta">
-            <a class="btn" href="#work">See the work</a>
+            <a class="btn" href="#reels">See the work</a>
             <a class="btn btn--ghost" href="#contact">Start a project</a>
           </div>
         </div>
+        <ul class="skills" aria-label="What we do">
+          <li>Logos</li><li>Brand identity</li><li>Mockups</li><li>Packaging</li><li>Reels</li><li>Motion</li>
+        </ul>
       </div>
       <div class="snake" aria-hidden="true">
         <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice">
@@ -63,11 +68,71 @@
       </div>
     </section>
 
-    <section class="block" id="work">
+    <section class="block" id="reels">
       <div class="wrap">
         <div class="head">
-          <h2>Work</h2>
-          <p class="head__note" id="workCount"></p>
+          <h2>Reels</h2>
+          <p class="head__note">Edited, animated and mixed by hand. Tap one to watch it with sound.</p>
+        </div>
+        <div class="reels" id="reelList"></div>
+      </div>
+    </section>
+
+    <section class="block block--ruled" id="logos">
+      <div class="wrap">
+        <div class="head">
+          <h2>Logos</h2>
+          <p class="head__note">Marks, wordmarks and Arabic lockups that stay readable from a shop sign down to a profile picture.</p>
+        </div>
+        <div class="logos">
+          <figure class="logo-tile logo-tile--big"><img src="/work/rimontada/emblem.webp" alt="Rimontada round badge: a hooded mascot with a crown in front of flames" loading="lazy"><figcaption>Rimontada, badge</figcaption></figure>
+          <figure class="logo-tile logo-tile--tall"><img src="/work/nextedge/logo.webp" alt="NEXT EDGE Streetwear logo, Sousse, Tunisia" loading="lazy"><figcaption>NEXT EDGE, logo reel source</figcaption></figure>
+          <figure class="logo-tile"><img src="/work/rimontada/icon.webp" alt="Rimontada mascot icon" loading="lazy"><figcaption>Rimontada, icon</figcaption></figure>
+          <figure class="logo-tile"><img src="/work/rimontada/lockup_ar.webp" alt="Rimontada Arabic lockup" loading="lazy"><figcaption>Rimontada, Arabic lockup</figcaption></figure>
+          <figure class="logo-tile logo-tile--wide"><img src="/work/rimontada/lockup.webp" alt="Rimontada horizontal lockup" loading="lazy"><figcaption>Rimontada, horizontal lockup</figcaption></figure>
+          <figure class="logo-tile logo-tile--wide"><img src="/work/rimontada/wordmark.webp" alt="Rimontada wordmark" loading="lazy"><figcaption>Rimontada, wordmark</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--ruled" id="mockups">
+      <div class="wrap">
+        <div class="head">
+          <h2>Before and after</h2>
+          <p class="head__note">Drag the handle. The new identity is placed on the real photos, with their light kept.</p>
+        </div>
+        <div class="compare-list">
+          <figure class="compare">
+            <div class="compare__frame">
+              <img src="/work/rimontada/storefront_before.webp" alt="Rimontada storefront before the redesign" loading="lazy">
+              <img class="compare__after" src="/work/rimontada/storefront_after.webp" alt="Rimontada storefront after the redesign" loading="lazy">
+              <span class="compare__label compare__label--l">Before</span>
+              <span class="compare__label compare__label--r">After</span>
+              <span class="compare__line" aria-hidden="true"></span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Compare the storefront before and after">
+            </div>
+            <figcaption>Rimontada storefront: fascia and menu panels</figcaption>
+          </figure>
+          <figure class="compare compare--tall">
+            <div class="compare__frame">
+              <img src="/work/rimontada/interior_before.webp" alt="Rimontada interior wall before the redesign" loading="lazy">
+              <img class="compare__after" src="/work/rimontada/interior_after.webp" alt="Rimontada interior wall after, with the new poster" loading="lazy">
+              <span class="compare__label compare__label--l">Before</span>
+              <span class="compare__label compare__label--r">After</span>
+              <span class="compare__line" aria-hidden="true"></span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Compare the interior wall before and after">
+            </div>
+            <figcaption>Interior wall poster</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--ruled" id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2>All projects</h2>
+          <p class="head__note"><span id="workCount"></span> Projects marked Concept are proposals we made on our own for real local businesses.</p>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Filter projects by type"></div>
         <div class="grid" id="grid" aria-live="polite"></div>
@@ -79,22 +144,36 @@
         <div class="head"><h2>Services</h2></div>
         <div class="rows">
           <div class="row">
-            <h3>Video editing</h3>
-            <p>Interviews, ads, reels, YouTube and short-form. Story-first cuts, clean sound, color that matches your brand.</p>
+            <h3><span class="row__n">01</span>Video editing</h3>
+            <p>Reels, ads, talking-head and product videos. Story-first cuts, captions, sound design and color that matches your brand.</p>
           </div>
           <div class="row">
-            <h3>Motion graphics</h3>
-            <p>Titles, lower thirds, logo animations and social loops, built to sit cleanly on top of your footage.</p>
+            <h3><span class="row__n">02</span>Motion design</h3>
+            <p>Logo reveals, animated titles, menu boards and social loops, timed to the music.</p>
           </div>
           <div class="row">
-            <h3>Graphic design</h3>
-            <p>Posters, thumbnails, social kits and layouts with strong hierarchy and no clutter.</p>
+            <h3><span class="row__n">03</span>Logos and identity</h3>
+            <p>Logo, wordmark, Arabic and Latin lockups, colors, type and a brand board you can hand to any printer.</p>
           </div>
           <div class="row">
-            <h3>Branding</h3>
-            <p>Logos and visual systems that stay consistent from a business card to a video outro.</p>
+            <h3><span class="row__n">04</span>Mockups and signage</h3>
+            <p>See the design on your real shop before you pay for the sign: fascia, menu panels, posters and interiors.</p>
+          </div>
+          <div class="row">
+            <h3><span class="row__n">05</span>Packaging</h3>
+            <p>Boxes, bags, cups and labels, designed flat for print and rendered in 3D for your page.</p>
+          </div>
+          <div class="row">
+            <h3><span class="row__n">06</span>Social media kits</h3>
+            <p>Post and story templates, highlight covers and thumbnails, so every post looks like the same brand.</p>
           </div>
         </div>
+        <ol class="steps" aria-label="How we work">
+          <li><strong>Brief</strong><span>You tell us what you sell, who buys it and where it will be seen.</span></li>
+          <li><strong>Concept</strong><span>We show one clear direction with real mockups, not a mood board.</span></li>
+          <li><strong>Production</strong><span>Logo files, print files, edited videos. Two rounds of changes included.</span></li>
+          <li><strong>Delivery</strong><span>Every format you need, named and organized, ready to post or print.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -103,7 +182,7 @@
         <h2 class="title">About</h2>
         <div>
           <div class="prose" id="aboutText"></div>
-          <p class="tools-title" id="toolsTitle" hidden>Tools I work in</p>
+          <p class="tools-title" id="toolsTitle" hidden>Tools we work in</p>
           <ul class="tools" id="tools"></ul>
         </div>
       </div>
@@ -113,7 +192,7 @@
       <div class="wrap split">
         <div>
           <h2 class="title title--spaced">Start a project</h2>
-          <p class="contact-note">Tell me what you are making, when you need it and where it will be seen. I reply within a couple of days.</p>
+          <p class="contact-note">Tell us what you are making, when you need it and where it will be seen. We reply within a couple of days.</p>
           <ul class="contact-links" id="contactLinks"></ul>
         </div>
         <form class="form" id="contactForm" novalidate>
@@ -160,6 +239,7 @@
       <p class="viewer__desc" id="vDesc"></p>
       <ul class="tags" id="vTags"></ul>
     </div>
+    <div class="viewer__gallery" id="vGallery"></div>
   </dialog>
 
   <script src="/js/app.js" defer></script>

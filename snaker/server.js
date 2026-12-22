@@ -31,7 +31,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'snaker123';
 const NOTIFY_WEBHOOK = process.env.NOTIFY_WEBHOOK || '';
 const MAX_UPLOAD = 500 * 1024 * 1024; // 500 MB
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
-const CATEGORIES = ['design', 'video', 'motion', 'branding'];
+const CATEGORIES = ['video', 'motion', 'branding', 'mockup', 'design'];
 const IMG_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
 const VID_EXT = new Set(['.mp4', '.webm', '.mov']);
 
@@ -274,7 +274,10 @@ function cookieHeader(req, value, maxAgeSec) {
 function cleanUpload(value, allowedExt) {
   const v = str(value, 100);
   if (!v) return '';
-  if (!/^\/uploads\/[a-f0-9]{24}\.[a-z0-9]{2,5}$/.test(v)) throw httpError(400, 'Invalid media path');
+  // Admin uploads live in /uploads/; the bundled portfolio media lives in /work/.
+  const upload = /^\/uploads\/[a-f0-9]{24}\.[a-z0-9]{2,5}$/.test(v);
+  const bundled = /^\/work\/[a-z0-9_-]+(\/[a-z0-9_-]+)*\.[a-z0-9]{2,5}$/.test(v);
+  if (!upload && !bundled) throw httpError(400, 'Invalid media path');
   if (!allowedExt.has(path.extname(v))) throw httpError(400, 'Wrong media type');
   return v;
 }
@@ -317,6 +320,12 @@ function cleanProject(b) {
     cover: cleanUpload(b.cover, IMG_EXT),
     video: cleanUpload(b.video, VID_EXT),
     embed: normalizeEmbed(str(b.embed, 300)),
+    client: str(b.client, 80),
+    concept: Boolean(b.concept),
+    // The admin form does not edit the gallery, so keep the stored one when it is not sent.
+    ...(Array.isArray(b.gallery)
+      ? { gallery: b.gallery.slice(0, 16).map((g) => cleanUpload(g, IMG_EXT)).filter(Boolean) }
+      : {}),
   };
 }
 

@@ -15,7 +15,7 @@
     return el;
   };
 
-  const LABELS = { video: 'Video editing', motion: 'Motion graphics', design: 'Graphic design', branding: 'Branding' };
+  const LABELS = { video: 'Video editing', motion: 'Motion design', branding: 'Logos and identity', mockup: 'Mockups and packaging', design: 'Graphic design' };
   const MARK_SVG =
     '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7.5c-3-2.6-11-2-11 4.5s10 3.5 10 9.5-8 7.5-12 4.5"/></svg>';
 
@@ -147,6 +147,8 @@
     $('#pTags').value = (p.tags || []).join(', ');
     $('#pDesc').value = p.description || '';
     $('#pEmbed').value = p.embed || '';
+    $('#pClient').value = p.client || '';
+    $('#pConcept').checked = Boolean(p.concept);
     media.cover = p.cover || '';
     media.video = p.video || '';
     refreshMedia();
@@ -241,6 +243,8 @@
       cover: media.cover,
       video: media.video,
       embed: $('#pEmbed').value.trim(),
+      client: $('#pClient').value.trim(),
+      concept: $('#pConcept').checked,
     };
     if (!body.title.trim()) return status('#pStatus', 'Add a title first.', 'err');
     $('#pSave').disabled = true;

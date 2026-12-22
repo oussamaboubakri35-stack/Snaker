@@ -28,7 +28,24 @@ On Windows PowerShell:
 2. Projects tab: fill in title, type, year and description.
 3. Upload a cover image, then either upload a video file (MP4 recommended, up to 500 MB) or paste a YouTube / Vimeo link.
 4. Press Add project. It is live on the site immediately.
-5. Delete the four sample projects when you have your own.
+5. Tick Concept for work you made on your own (not a paid job). The site labels it Concept.
+
+## What is on the site
+
+The page runs top to bottom: hero, Reels, Logos, Before and after, All projects, Services
+(with the four-step process), About and Contact.
+
+- Reels: every project that has its own video file shows up here automatically.
+- Logos and Before and after: static blocks in `public/index.html`.
+- All projects: everything in `data/db.json`, filterable by type
+  (video editing, motion design, logos and identity, mockups and packaging, graphic design).
+
+The current projects are the Rimontada and NEXT EDGE concepts. Their media is in
+`public/work/`, built from `../rimontada` and `../nextedge-video` with:
+
+    python3 tools/prepare_work.py      (needs Pillow and ffmpeg)
+
+The gallery images of a project are set in `data/db.json` (`gallery`); the admin form keeps them.
 
 The Profile tab edits your headline, intro, about text, tools, email and social links.
 The Messages tab shows everything sent through the contact form.
@@ -42,6 +59,8 @@ The Messages tab shows everything sent through the contact form.
     public/admin/        admin panel
     data/db.json         all your content (created on first run)
     public/uploads/      uploaded covers and videos
+    public/work/         bundled portfolio media (logos, mockups, reels)
+    tools/               media preparation script
 
 Back up the `data/` and `public/uploads/` folders to back up the whole site.
 
@@ -53,7 +72,7 @@ Open `public/css/style.css`. The palette and font are at the very top:
     --accent                          the snake green
     --font                            Schibsted Grotesk
 
-The Services text is in `public/index.html`.
+The Services, Logos and Before and after blocks are in `public/index.html`.
 
 ## Optional settings
 

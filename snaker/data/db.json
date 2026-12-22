@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Snaker",
-    "headline": "I design and edit stories that move.",
-    "subheadline": "Graphic designer and video editor. Clean visuals, sharp cuts and motion that sticks.",
-    "about": "I’m Snaker — a designer and video editor who cares about the details people feel but rarely notice: spacing, rhythm, timing, contrast.\n\nFrom brand identities and social content to full video edits and motion graphics, I build work that’s clear, modern and made to be remembered. Edit this text from the admin panel.",
+    "headline": "Brands that look sharp. Videos that stop the scroll.",
+    "subheadline": "Snaker is a design and video studio. We build logos, mockups, packaging and edited reels for businesses that want to look professional online and on the street.",
+    "about": "Snaker is a small design and video studio. We care about the details people feel without noticing: spacing, rhythm, timing and contrast.\n\nWe take a brand from the logo to the storefront to the reel: one visual system, used the same way on a sign, a pizza box and a 15-second video. Every reel is edited and animated by hand, cut to the beat and mixed for sound.\n\nProjects marked Concept are self-initiated proposals we made for real local businesses to show what we can do. They are not paid commissions.",
     "email": "",
     "location": "",
     "availability": "Available for new projects",
@@ -13,73 +13,151 @@
       "Premiere Pro",
       "After Effects",
       "DaVinci Resolve",
-      "Figma"
+      "Figma",
+      "Blender",
+      "CapCut"
     ],
     "socials": []
   },
   "projects": [
     {
-      "id": "aa6a28488152",
-      "title": "Sample: Brand launch film",
-      "category": "video",
-      "year": 2026,
-      "description": "This is a placeholder. Upload a cover and your video (or paste a YouTube / Vimeo link) from the admin panel, then delete this sample.",
-      "tags": [
-        "Editing",
-        "Color"
-      ],
-      "cover": "",
-      "video": "",
-      "embed": "",
-      "sample": true,
-      "createdAt": "2026-11-10T23:18:02.968Z"
-    },
-    {
-      "id": "d8c72b3ee885",
-      "title": "Sample: Identity system",
+      "id": "d9e8206ced79",
+      "title": "Rimontada: brand identity",
       "category": "branding",
       "year": 2026,
-      "description": "This is a placeholder. Replace it with a real branding project.",
+      "description": "A full identity for a fast-food spot: a hooded mascot with a crown, a round badge, a bold Latin wordmark and an Arabic lockup. Gold, coal and fire-red, built to read from across the street and at 40 px on Instagram.",
       "tags": [
         "Logo",
-        "Guidelines"
+        "Arabic type",
+        "Brand board",
+        "Concept"
       ],
-      "cover": "",
+      "cover": "/work/rimontada/identity_cover.webp",
       "video": "",
       "embed": "",
-      "sample": true,
-      "createdAt": "2026-11-10T23:18:01.968Z"
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [
+        "/work/rimontada/emblem.webp",
+        "/work/rimontada/brand_board.webp",
+        "/work/rimontada/lockup.webp",
+        "/work/rimontada/lockup_ar.webp",
+        "/work/rimontada/wordmark.webp",
+        "/work/rimontada/icon.webp"
+      ],
+      "createdAt": "2026-12-22T10:00:58.000Z"
     },
     {
-      "id": "fcb7ce3322a0",
-      "title": "Sample: Social motion pack",
+      "id": "4fcd4705b83e",
+      "title": "Rimontada: menu reel",
+      "category": "video",
+      "year": 2026,
+      "description": "A 15-second vertical reel for Instagram and TikTok: storefront opening, a hook line in Tunisian Arabic, six menu items cut to a 120 BPM beat, then the packaging and the logo. Edited, animated and sound-designed in-house.",
+      "tags": [
+        "Reel 9:16",
+        "Editing",
+        "Sound design",
+        "Concept"
+      ],
+      "cover": "/work/reels/rimontada_menu.jpg",
+      "video": "/work/reels/rimontada_menu.mp4",
+      "embed": "",
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-22T10:00:57.000Z"
+    },
+    {
+      "id": "799bd3da9b1c",
+      "title": "Rimontada: storefront and interior",
+      "category": "mockup",
+      "year": 2026,
+      "description": "The new identity placed on the real shop: the fascia, the two menu panels and the wall poster, warped into the original photos with their light and shadows kept.",
+      "tags": [
+        "Signage",
+        "Photo mockup",
+        "Before / after",
+        "Concept"
+      ],
+      "cover": "/work/rimontada/storefront_after.webp",
+      "video": "",
+      "embed": "",
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [
+        "/work/rimontada/storefront_after.webp",
+        "/work/rimontada/interior_after.webp",
+        "/work/rimontada/fascia.webp",
+        "/work/rimontada/menu_panel.webp",
+        "/work/rimontada/wall_poster.webp"
+      ],
+      "createdAt": "2026-12-22T10:00:59.000Z"
+    },
+    {
+      "id": "c5a695187d84",
+      "title": "NEXT EDGE: brand reel",
       "category": "motion",
       "year": 2026,
-      "description": "This is a placeholder. Replace it with a real motion project.",
+      "description": "A logo reel for a streetwear label from Sousse. The badge is rebuilt as vectors, then cut apart and reassembled across 18 hard cuts that land on every tick of the soundtrack.",
       "tags": [
-        "After Effects"
+        "Logo animation",
+        "Rhythm edit",
+        "Streetwear",
+        "Concept"
       ],
-      "cover": "",
-      "video": "",
+      "cover": "/work/reels/nextedge_brand.jpg",
+      "video": "/work/reels/nextedge_brand.mp4",
       "embed": "",
-      "sample": true,
-      "createdAt": "2026-11-10T23:18:00.968Z"
+      "client": "NEXT EDGE Streetwear",
+      "concept": true,
+      "gallery": [
+        "/work/nextedge/logo.webp",
+        "/work/nextedge/storyboard.webp"
+      ],
+      "createdAt": "2026-12-22T10:00:56.000Z"
     },
     {
-      "id": "d9e7f589871b",
-      "title": "Sample: Poster series",
-      "category": "design",
+      "id": "f41733416061",
+      "title": "Rimontada: packaging",
+      "category": "mockup",
       "year": 2026,
-      "description": "This is a placeholder. Replace it with a real design project.",
+      "description": "Pizza box, sandwich bag and paper cup designed around the crown pattern, then rendered in 3D so the owner can see them before printing.",
       "tags": [
-        "Poster",
-        "Typography"
+        "Packaging",
+        "3D render",
+        "Print",
+        "Concept"
       ],
-      "cover": "",
+      "cover": "/work/rimontada/packaging_hero.webp",
       "video": "",
       "embed": "",
-      "sample": true,
-      "createdAt": "2026-11-10T23:17:59.968Z"
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [
+        "/work/rimontada/packaging_hero.webp",
+        "/work/rimontada/packaging_bag.webp",
+        "/work/rimontada/packaging_lid.webp"
+      ],
+      "createdAt": "2026-12-22T10:00:55.000Z"
+    },
+    {
+      "id": "f2ec9504e8ef",
+      "title": "Rimontada: brand reel",
+      "category": "motion",
+      "year": 2026,
+      "description": "The identity in motion: the mascot stays locked in the center while colors, patterns and menu items switch under it on a slowing beat. Made for a pinned post or a story highlight.",
+      "tags": [
+        "Motion design",
+        "Logo reveal",
+        "Concept"
+      ],
+      "cover": "/work/reels/rimontada_brand.jpg",
+      "video": "/work/reels/rimontada_brand.mp4",
+      "embed": "",
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-22T10:00:54.000Z"
     }
   ],
   "messages": []

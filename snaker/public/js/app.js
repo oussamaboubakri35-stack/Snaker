@@ -19,11 +19,13 @@
 
   const LABELS = {
     video: 'Video editing',
-    motion: 'Motion graphics',
+    motion: 'Motion design',
+    branding: 'Logos and identity',
+    mockup: 'Mockups and packaging',
     design: 'Graphic design',
-    branding: 'Branding',
   };
-  const ORDER = ['video', 'motion', 'design', 'branding'];
+  const ORDER = ['video', 'motion', 'branding', 'mockup', 'design'];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const state = { projects: [], filter: 'all' };
 
@@ -58,7 +60,7 @@
     h('li', {}, h('a', { href, target: '_blank', rel: 'noopener noreferrer', text: label }));
 
   function renderProfile(p) {
-    document.title = `${p.name} | Designer and video editor`;
+    document.title = `${p.name} | Design and video studio`;
     $('#heroTitle').textContent = (p.headline || '').replace(/\*/g, '');
     $('#heroSub').textContent = p.subheadline || '';
     $('#footName').textContent = p.name;
@@ -122,6 +124,43 @@
     box.append(make('all', 'All', state.projects.length), ...cats.map((c) => make(c, LABELS[c], counts[c])));
   }
 
+  const metaLine = (p) => [LABELS[p.category] || p.category, p.year].join(', ');
+
+  /* ---------- Reels: every project that has its own video file ---------- */
+  function renderReels() {
+    const box = $('#reelList');
+    const reels = state.projects.filter((p) => p.video);
+    box.replaceChildren();
+    $('#reels').hidden = !reels.length;
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }
+    }, { threshold: 0.35 });
+    for (const p of reels) {
+      const v = h('video', {
+        src: p.video, poster: p.cover || null, muted: true, loop: true, playsinline: true,
+        preload: 'none', 'aria-hidden': 'true', tabindex: '-1',
+      });
+      v.muted = true; // the attribute alone does not mute in every browser
+      if (!reduceMotion) seen.observe(v);
+      const badge = h('span', { class: 'badge-play' });
+      badge.append(fromHtml(PLAY_SVG));
+      box.append(h('button', { class: 'reel', type: 'button', onclick: () => openProject(p), 'aria-label': 'Watch ' + p.title },
+        h('span', { class: 'reel__media' }, v, badge),
+        h('span', { class: 'reel__title', text: p.title }),
+        h('span', { class: 'reel__meta', text: (p.tags || []).filter((t) => t !== 'Concept').slice(0, 2).join(', ') })
+      ));
+    }
+  }
+
+  /* ---------- Before and after sliders ---------- */
+  document.querySelectorAll('.compare').forEach((fig) => {
+    const range = $('.compare__range', fig);
+    range.addEventListener('input', () => fig.style.setProperty('--pos', range.value + '%'));
+  });
+
   function card(p) {
     const media = h('div', { class: 'card__media' });
     if (p.cover) {
@@ -134,10 +173,11 @@
       badge.append(fromHtml(PLAY_SVG));
       media.append(badge);
     }
+    if (p.concept) media.append(h('span', { class: 'badge-concept', text: 'Concept' }));
     return h('button', { class: 'card', type: 'button', onclick: () => openProject(p) },
       media,
       h('span', { class: 'card__title', text: p.title }),
-      h('span', { class: 'card__meta', text: `${LABELS[p.category] || p.category}, ${p.year}` })
+      h('span', { class: 'card__meta', text: metaLine(p) })
     );
   }
 
@@ -145,7 +185,7 @@
     const grid = $('#grid');
     const list = state.projects.filter((p) => state.filter === 'all' || p.category === state.filter);
     $('#workCount').textContent = state.projects.length
-      ? `${state.projects.length} ${state.projects.length === 1 ? 'project' : 'projects'}`
+      ? `${state.projects.length} ${state.projects.length === 1 ? 'project' : 'projects'}.`
       : '';
     grid.replaceChildren();
     if (!list.length) {
@@ -159,8 +199,11 @@
   const viewer = $('#viewer');
   const vMedia = $('#vMedia');
 
+  const vGallery = $('#vGallery');
+
   function openProject(p) {
     vMedia.replaceChildren();
+    vMedia.className = 'viewer__media' + (p.embed && !p.video ? ' viewer__media--embed' : '');
     if (p.video) {
       const v = h('video', { controls: true, playsinline: true, preload: 'metadata', src: p.video });
       if (p.cover) v.setAttribute('poster', p.cover);
@@ -179,7 +222,11 @@
     } else {
       vMedia.append(placeholder(p));
     }
-    $('#vMeta').textContent = `${LABELS[p.category] || p.category}, ${p.year}`;
+    const extra = (p.gallery || []).filter((src) => p.video || p.embed || src !== p.cover);
+    vGallery.replaceChildren(...extra.map((src) =>
+      h('img', { src, alt: p.title + ', detail', loading: 'lazy', decoding: 'async' })));
+    vGallery.hidden = !extra.length;
+    $('#vMeta').textContent = [metaLine(p), p.client, p.concept ? 'Concept' : ''].filter(Boolean).join(' · ');
     $('#vTitle').textContent = p.title;
     $('#vDesc').textContent = p.description || '';
     $('#vDesc').hidden = !p.description;
@@ -254,6 +301,7 @@
       const [profile, projects] = await Promise.all([getJson('/api/profile'), getJson('/api/projects')]);
       renderProfile(profile);
       state.projects = projects;
+      renderReels();
       renderFilters();
       renderGrid();
     } catch (err) {

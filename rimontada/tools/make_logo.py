@@ -208,7 +208,7 @@ def emblem_svg(mono=None):
     return svg_doc(1000, 1000, body, defs=DEFS)
 
 
-def wordmark_svg(color=GOLD, accent=FIRE, tagline=CREAM, w=1800, h=520, bg=None):
+def wordmark_svg(color=GOLD, accent=FIRE, tagline=CREAM, w=1800, h=620, bg=None):
     size = fit_size("RIMONTADA", DISPLAY, 1640)
     m = text_metrics("RIMONTADA", DISPLAY, size)
     base = 60 + m["cap"]
@@ -257,9 +257,9 @@ def main():
                                     glow=False, crown=CREAM, bg=None), 1000, 1000),
         "emblem.svg": (emblem_svg(), 1000, 1000),
         "emblem_mono_black.svg": (emblem_svg(mono=INK), 1000, 1000),
-        "wordmark_gold.svg": (wordmark_svg(), 1800, 520),
-        "wordmark_on_black.svg": (wordmark_svg(bg=INK), 1800, 520),
-        "wordmark_black.svg": (wordmark_svg(color=INK, accent=FIRE, tagline=INK), 1800, 520),
+        "wordmark_gold.svg": (wordmark_svg(), 1800, 620),
+        "wordmark_on_black.svg": (wordmark_svg(bg=INK), 1800, 620),
+        "wordmark_black.svg": (wordmark_svg(color=INK, accent=FIRE, tagline=INK), 1800, 620),
         "lockup_horizontal.svg": (lockup_svg(), 2600, 760),
         "lockup_horizontal_on_black.svg": (lockup_svg(bg=INK), 2600, 760),
         "lockup_arabic.svg": (arabic_lockup_svg(), 1400, 900),

@@ -81,7 +81,19 @@ The Services, Logos and Before and after blocks are in `public/index.html`.
     NOTIFY_WEBHOOK=...     Discord or Slack webhook URL, pinged on each new contact message
     NODE_ENV=production    set this when the site is served over HTTPS
 
-## Putting it online
+## Online version (GitHub Pages)
+
+Every push to `main` that touches `snaker/` publishes the site to
+https://oussamaboubakri35-stack.github.io/Snaker/ through `.github/workflows/pages.yml`.
+Wait about a minute after the push, then refresh the page.
+
+That copy is static: it shows everything in `data/db.json` and `public/`, but it has no
+admin panel and the contact form opens the visitor's email app (set `email` in the profile).
+To change the online content, edit `data/db.json` or the files and push.
+
+Build the same thing locally with `node tools/build_static.js` (output in `_site/`).
+
+## Putting it online with the admin panel
 
 Any host that runs Node works (Render, Railway, Fly.io, a VPS). Set `ADMIN_PASSWORD` and
 `NODE_ENV=production`, start with `node server.js`, and keep `data/` and `public/uploads/`

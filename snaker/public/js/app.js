@@ -27,7 +27,9 @@
   const ORDER = ['video', 'motion', 'branding', 'mockup', 'design'];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const state = { projects: [], filter: 'all' };
+  const state = { projects: [], filter: 'all', profile: {} };
+  // The GitHub Pages copy of the site has no server: the contact form opens an email instead.
+  const isStatic = document.documentElement.hasAttribute('data-static');
 
   const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -275,11 +277,18 @@
     if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
       return setStatus('Fill in your name, email and a short message.', 'err');
     }
+    if (isStatic) {
+      const to = state.profile.email;
+      if (!to) return setStatus('Messages are not set up yet. Find us on Instagram for now.', 'err');
+      const body = `${data.message}\n\n${data.name}\n${data.email}`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent('Project for Snaker')}&body=${encodeURIComponent(body)}`;
+      return setStatus('Your email app is opening with the message ready to send.', 'ok');
+    }
     const btn = $('#cBtn');
     btn.disabled = true;
     setStatus('Sending...', '');
     try {
-      const r = await fetch('/api/contact', {
+      const r = await fetch('api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(data),
@@ -298,7 +307,8 @@
   /* ---------- Boot ---------- */
   (async () => {
     try {
-      const [profile, projects] = await Promise.all([getJson('/api/profile'), getJson('/api/projects')]);
+      const [profile, projects] = await Promise.all([getJson('api/profile'), getJson('api/projects')]);
+      state.profile = profile;
       renderProfile(profile);
       state.projects = projects;
       renderReels();

@@ -14,11 +14,24 @@ Needs Node, Playwright with Chromium, ffmpeg, and Python with numpy and scipy. R
 | Chat | `chat` | Everyone knows this client, so it gets sent to a friend |
 | 3D explainer | `explainer3d` | A question about *your* logo, answered with something physical; worth saving |
 | Tick-cut | `tickcut` | Mark fixed in the centre, cuts slow down, last shot is the first one: it loops |
+| Story | `story` | A named person with a problem ("3am Salah"): you stay to see what happens to them, and you send it because you know one |
 | Glass post | `glasspost` | Real refraction over big type |
 
 **The logo.** The only Snaker mark is the neon S-snake with the white keyframe diamond, from the owner's site. Flat use: `mark()` or `lockup()` in `scenes/brand.js`. 3D use: `loadMark()` or `snakeTube()` in `scenes/mark3d.js`, which read `assets/snaker.svg`. Do not redraw it, and do not take a mark from anywhere else. Colours: neon `#2BFF9C`, deep `#00B85C`, ink `#0A0A0A`, bone `#eceee8`. Type: Anton for hooks with the key word in a neon box, Big Shoulders Display for the wordmark, Familjen Grotesk for the rest.
 
 Words, photos and colours are in `days/<date>.json`. A new style is one new file in `scenes/` that exposes `ready`, `DURATION`, `CUES` and `seek(t)`.
+
+## Making a story episode
+
+The "3am" stories are drawn and animated on this computer with open models, without credits: `ai/stills.py` draws the pictures (about 2 minutes each), `ai/motion.py` brings them to life (4 to 7 minutes per shot, on 4 processor cores with 15 GB of memory). Allow about 90 minutes for 11 shots. `bash reels-studio/ai/setup.sh` installs everything once, about 32 GB.
+
+    cd reels-studio
+    python ai/stills.py story/3am_salah ref_salah s1 s2        # 1. pictures, from story/<name>/shots.json. Look at each one, change the seed or the words
+    python ai/motion.py story/3am_salah s1 s2                  # 2. clips, saved as story/<name>/<shot>.mp4. Look for faces that melt
+    python3 story/prep.py days/2026-12-24.json 5_3am_salah     # 3. frames at the length of each shot; "take" keeps only the good seconds
+    node render.mjs days/2026-12-24.json --only 5_3am_salah    # 4. captions, hooks, sound
+
+The recipe, and why the first 3am reel worked, is in `ANALYSIS.md`. Draw the character once (`ref_...`) and give that picture as `ref` to every other shot, so the face stays the same. A recorded voice goes in as `"voice": {"file": "story/<name>/voice.wav"}` (48 kHz, mono, 16-bit); the music steps back under it. Every story says in its caption that it is fiction made with AI.
 
 ## Rules for a new day
 

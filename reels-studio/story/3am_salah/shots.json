@@ -1,0 +1,93 @@
+{
+ "style": "Frame from a stylised 3D animated feature film, computer animation render, soft subsurface skin, large expressive eyes, exaggerated cartoon proportions, detailed cloth and hair, cinematic lighting, shallow depth of field, rich colours. Plain walls and plain objects.",
+ "who": {
+  "salah": "an old Tunisian doughnut maker about 65 years old, tall and very thin, long narrow face, big ears, long hooked nose, short white beard, thick white eyebrows, small dark red felt chechia cap, faded sky-blue work jacket over a white shirt, long white apron dusted with sugar",
+  "young": "a friendly young man in his twenties with short spiky black hair, thick black eyebrows, wearing a plain black hoodie with one single wide neon green band running down each sleeve",
+  "kiosk": "a tiny street doughnut kiosk built into a white-washed wall on a narrow old Tunisian lane, blue wooden shutters, worn wooden counter, wide round pan of hot golden oil, big metal tray of white sugar, one hanging light bulb, bougainvillea, stone paving"
+ },
+ "shots": {
+  "ref_salah": {
+   "size": [
+    768,
+    1360
+   ],
+   "p": "Full body character design of {salah}. Standing, front view, whole figure and shoes in frame, hands relaxed at his sides, gentle slightly sad expression, plain light grey background."
+  },
+  "s1": {
+   "p": "Extreme close-up food shot of a big rustic hand-made Tunisian bambalouni: a ring-shaped fried doughnut, irregular and puffy, deep golden brown crust with small crispy blisters and a paler line around the side, thickly coated with coarse white sugar, with an open hole in the middle, held up on a thin wooden skewer above a metal tray full of white sugar. White sugar grains pour down over it from above and bounce off, sparkling. Steam rises from it. Behind, blurred, a wide pan of bubbling golden frying oil. Warm amber light from above, dark blue evening background. Mouth-watering.",
+   "m": "Sugar grains pour down over the golden ring doughnut without stopping and bounce off it, sparkling in the warm light. White steam curls upward from the hot doughnut. In the background the frying oil bubbles. The doughnut turns very slowly on its wooden skewer. The camera pushes in slowly."
+  },
+  "s2": {
+   "ref": [
+    "ref_salah"
+   ],
+   "p": "Tight close-up portrait of the old man from the reference picture, {salah}. His whole head and red cap in frame, centred. He looks down, heartbroken, big wet eyes, inner eyebrows raised, mouth closed. Warm amber bulb light on one side of his face, cold blue evening on the other side, dark background.",
+   "m": "The old man with the red cap looks down, sad. He slowly closes his eyes, lets out a long sigh, his shoulders drop, then he opens his wet eyes again and looks at the viewer. The camera pushes in very slowly on his face."
+  },
+  "s3": {
+   "ref": [
+    "ref_salah"
+   ],
+   "p": "Wide shot at eye level across a narrow old Tunisian lane at blue evening. In the centre, {kiosk}, glowing warm. Behind its counter stands the old man from the reference picture, looking hopeful and lonely, holding out one sugared golden brown ring doughnut. In the foreground two young passers-by walk past in opposite directions, a boy in a yellow raincoat with a backpack and a woman in a long red coat with a white scarf, both staring down at the glowing phones in their hands, cold phone light on their faces, nobody looks at him.",
+   "m": "People walk quickly past the camera from both sides, looking down at their glowing phones. Behind them the old man in the kiosk holds out a doughnut, turns his head to follow them, and slowly lowers his arm. The camera does not move.",
+   "frames": 81,
+   "size": [
+    720,
+    1280
+   ]
+  },
+  "s4": {
+   "ref": [
+    "ref_salah"
+   ],
+   "p": "Medium shot from the lane at night. {kiosk}. The old man from the reference picture stands inside behind the counter and pulls one blue wooden shutter half closed with one hand, looking down sadly. Half of his face is in shadow, the last warm light of the bulb falls through the narrow gap, deep blue night on the white wall.",
+   "m": "The old man slowly pulls the blue wooden shutter towards him. The warm light gets narrower and the shadow covers his face. He looks down sadly. The light bulb swings gently. The camera does not move."
+  },
+  "s5": {
+   "p": "Medium close-up of {young}, leaning into the warm light of a small street kiosk window at night, one hand holding the edge of a blue wooden shutter, the other hand raising a small black mirrorless camera on a gimbal, confident warm smile, looking at the viewer. Amber light on his face, deep blue night lane with a white wall behind him.",
+   "m": "The young man in the black hoodie leans forward into the warm light, smiles, blinks, and raises his black camera to his chest. The camera pushes in slowly."
+  },
+  "s6": {
+   "p": "Close-up over the shoulder of the young man from the reference picture, seen from behind, with short spiky black hair, in a plain black hoodie with one single wide neon green band down the sleeve, filming with a small plain black camera. On the camera's flip-out screen, sharp and bright, a big rustic hand-made Tunisian bambalouni: a ring-shaped fried doughnut, irregular and puffy, deep golden brown crust with small crispy blisters and a paler line around the side, thickly coated with coarse white sugar. Beyond the camera, slightly blurred, the same ring doughnut on a wooden skewer with sugar falling over it, a bright round ring light glowing behind it, dark night kiosk.",
+   "m": "The young man's hands hold the camera steady and move it slowly around the doughnut. White sugar falls over the ring doughnut in front of the bright ring light, sparkling. The picture on the small screen moves too. Slow camera move to the right.",
+   "ref": [
+    "s5"
+   ]
+  },
+  "s7": {
+   "ref": [
+    "ref_salah"
+   ],
+   "p": "Medium close-up from outside in bright golden morning sunlight. The old man from the reference picture, {salah}, has just pushed both blue wooden shutters of his kiosk wide open, hands still on them, and stares past the viewer with huge round astonished eyes, eyebrows very high and mouth wide open in happy shock.",
+   "m": "The old man with the red cap opens the blue shutters wide, morning sunlight falls on his face. His eyes grow huge, his eyebrows jump up, his mouth opens in amazement and he leans forward. The camera pushes in quickly."
+  },
+  "s8": {
+   "p": "Wide high shot looking down a long narrow sunny white-washed Tunisian lane with blue doors and bougainvillea in the morning. A very long queue of dozens of happy cartoon people of all ages, one behind the other, winds from the front of the picture all the way to the far end of the lane, some holding up phones, some waving. At the front left the queue ends at {kiosk}. Everybody faces the kiosk. Bright, joyful, crowded.",
+   "m": "A very long queue of happy people in a sunny lane. People wave, talk, laugh, bounce on their feet and hold up their phones. The camera glides forward over the queue.",
+   "size": [
+    720,
+    1280
+   ]
+  },
+  "s9": {
+   "p": "Straight-on shot in bright morning sunlight of a small street kiosk in a white-washed wall, its two blue wooden shutters completely shut, an empty metal tray with a little sugar left on the worn wooden counter in front of them. Seen from behind in the foreground, three cartoon customers with their hands on their heads in surprise. Bougainvillea, stone paving.",
+   "m": "The blue shutters bang shut and shake. The customers in the foreground throw up their hands, turn to each other in surprise. Dust and a little sugar fly in the sunlight. The camera does not move."
+  },
+  "s10": {
+   "ref": [
+    "ref_salah"
+   ],
+   "p": "Medium shot in bright golden morning sunlight inside a small doughnut kiosk. The old man from the reference picture, {salah}, laughs with joy, eyes squeezed happily, big open smile, holding a big completely empty metal tray upside down in front of his chest, a few grains of sugar falling from it and sparkling in the sunlight.",
+   "m": "The old man laughs out loud with joy, his head tilts back, his shoulders bounce, his eyes squeeze shut. He proudly shows the shiny bottom of the empty round metal tray to the viewer and keeps it upright and empty the whole time. Dust sparkles in the sunlight. The camera pushes in slowly on his happy face."
+  },
+  "s11": {
+   "ref": [
+    "s10",
+    "s5"
+   ],
+   "p": "Medium shot at golden hour in front of a tiny street doughnut kiosk with blue wooden shutters in a white-washed lane, framed from the knees up. Two friends side by side: on the left the old man from the first reference picture, {salah}, on the right the young man from the second reference picture, {young}, holding his small plain black camera. The old man laughs out loud with a big open smile and happy squeezed eyes, one arm around the young man's shoulders, and holds up a sugared golden brown ring doughnut with an open hole. The young man laughs too. Warm sunlight, bougainvillea.",
+   "m": "The old man and the young man laugh together, their shoulders shaking. The old man pats the young man's shoulder and lifts the doughnut towards the viewer. The young man nods and smiles. Bougainvillea leaves move in the wind. The camera pushes in slowly."
+  }
+ },
+ "mstyle": "Stylised 3D animated feature film. Smooth natural motion, steady picture, high detail."
+}

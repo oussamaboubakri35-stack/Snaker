@@ -8,7 +8,7 @@ import sys
 import wave
 
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, lfilter, sosfilt
 
 SR = 48000
 rng = np.random.default_rng(7)
@@ -141,7 +141,93 @@ def pad(c):
     return filt(s, "low", 1400) * np.minimum(1, t / min(.6, d / 3)) * np.minimum(1, (d - t) / min(.6, d / 3)) * .09
 
 
-SHOTS = {f.__name__: f for f in (kick, clap, hat, hit, whoosh, pop, key, tick, ding, crumble, riser, sad, pluck, bass, pad)}
+# ---- the story kit: a small Tunisian band and the sounds of the street -------------------------
+def oud(c):
+    """plucked string (Karplus-Strong): a noise burst going round a delay line that loses its highs"""
+    f, d = c["f"], c.get("dur", 1.4)
+    n = int(SR / f - .5)
+    x = np.zeros(int(d * SR))
+    burst = filt(rng.uniform(-1, 1, n + 200), "low", 3200)[200:200 + n]
+    x[:n] = burst - burst.mean()          # a constant part would never die out on the string
+    a = np.zeros(n + 2)
+    a[0], a[n], a[n + 1] = 1, -.498, -.498
+    s = filt(lfilter([1], a, x), "high", 80)
+    body = filt(s, "band", [140, 420]) * .7
+    return (s + body) * np.minimum(1, (d - T(d)[:len(s)]) / .08) * .8
+
+
+def piano(c):
+    f, d = c["f"], c.get("dur", 2.6)
+    t = T(d)
+    return sum(a * np.sin(2 * np.pi * f * m * (1 + 3e-4 * m * m) * t) * np.exp(-t / (1.1 / m ** .7)) for m, a in ((1, .6), (2, .25), (3, .12), (4, .05))) * np.minimum(1, t / .006) * .6
+
+
+def dum(c):
+    t = T(.34)
+    return sweep(150, 78, .34, .025) * np.exp(-t / .11) + .18 * filt(noise(.34), "band", [300, 1200]) * np.exp(-t / .01)
+
+
+def tek(c):
+    t = T(.12)
+    return (filt(noise(.12), "band", [1600, 6500]) * np.exp(-t / .012) + .5 * np.sin(2 * np.pi * 620 * t) * np.exp(-t / .02)) * .55
+
+
+def sizzle(c):
+    """hot oil: hiss plus random small bubbles"""
+    d = c.get("dur", 2.5)
+    out = filt(noise(d), "band", [2500, 8500]) * .09 * (1 + .4 * filt(noise(d), "low", 6) * 30)
+    for i in rng.integers(0, int((d - .05) * SR), int(70 * d)):
+        t = T(.03)
+        s = np.sin(2 * np.pi * rng.uniform(500, 2600) * t * (1 + 6 * t)) * np.exp(-t / .006) * rng.uniform(.03, .2)
+        out[i:i + len(s)] += s
+    return out * np.minimum(1, T(d)[:len(out)] / .05) * np.minimum(1, (d - T(d)) / .3)
+
+
+def street(c):
+    """a lane far away: soft low air"""
+    d = c["dur"]
+    return filt(filt(noise(d), "low", 500), "high", 90) * .16 * np.minimum(1, T(d) / .3) * np.minimum(1, (d - T(d)) / .3)
+
+
+def creak(c):
+    """a wooden shutter turning on its hinge"""
+    d = c.get("dur", 1.1)
+    t = T(d)
+    f = 210 + 90 * np.sin(2 * np.pi * .9 * t) + 25 * np.sin(2 * np.pi * 7 * t)
+    pulse = (np.sin(2 * np.pi * np.cumsum(f * .22) / SR) > .93).astype(float)
+    return filt(pulse * rng.uniform(.6, 1, len(t)), "band", [350, 2400]) * np.sin(np.pi * t / d) * 1.1
+
+
+def slam(c):
+    t = T(.5)
+    return sweep(190, 70, .5, .03) * np.exp(-t / .07) + .9 * filt(noise(.5), "band", [250, 2600]) * np.exp(-t / .03)
+
+
+def shutter(c):
+    """camera click"""
+    out = np.zeros(int(.2 * SR))
+    for o, g in ((0, 1), (.075, .7)):
+        t = T(.05)
+        s = filt(noise(.05), "band", [1500, 8000]) * np.exp(-t / .006) * g
+        i = int(o * SR)
+        out[i:i + len(s)] += s
+    return out * .9
+
+
+def crowd(c):
+    """happy murmur: many slow voices, no words"""
+    d = c["dur"]
+    t, out = T(d), 0
+    for k in range(22):
+        f = rng.uniform(110, 280) * (1 + .05 * np.sin(2 * np.pi * rng.uniform(.4, 1.6) * t + k))
+        syl = np.clip(np.sin(2 * np.pi * rng.uniform(2.2, 4.6) * t + rng.uniform(0, 6)), 0, 1) ** .7
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        out = out + sum(np.sin(ph * m) / m for m in range(1, 9)) * syl
+    return filt(filt(out, "band", [350, 1900]), "low", 2600) * .05 * np.minimum(1, t / .25) * np.minimum(1, (d - t) / .4)
+
+
+SHOTS = {f.__name__: f for f in (kick, clap, hat, hit, whoosh, pop, key, tick, ding, crumble, riser, sad, pluck, bass, pad,
+                              oud, piano, dum, tek, sizzle, street, creak, slam, shutter, crowd)}
 A = 440.0
 
 
@@ -149,8 +235,37 @@ def note(semi):
     return A * 2 ** (semi / 12)
 
 
+# D Hijaz, the scale of a lot of Tunisian popular music, counted in semitones from A4
+HIJAZ = [-19, -18, -15, -14, -12, -11, -9, -7]
+
+
+def maqsum(c):
+    """the darbuka pattern dum tek . tek dum . tek .  with an oud riff over it (our own melody)"""
+    e, t, out, i = 30 / c["bpm"], c["t"], [], 0          # e = one eighth
+    riff = c.get("riff", [0, None, 1, 2, 3, None, 2, 1, 4, None, 3, 2, 1, 2, 0, None])
+    while t < c["end"] - 1e-6:
+        k = "DT.TD.T."[i % 8]
+        if k == "D":
+            out += [dict(type="dum", t=t, gain=.95), dict(type="bass", t=t, f=note(HIJAZ[0] - 12 + (0, 0, 5, 0)[(i // 8) % 4]), dur=e * 1.8, gain=.4)]
+        if k == "T":
+            out.append(dict(type="tek", t=t, gain=.6, pan=.15))
+        out.append(dict(type="hat", t=t, gain=.16 if i % 2 else .1, pan=-.25))
+        if i % 8 in (3, 7):
+            out.append(dict(type="tek", t=t + e / 2, gain=.28, pan=.25))
+        n = riff[i % len(riff)]
+        if n is not None:
+            out.append(dict(type="oud", t=t, f=note(HIJAZ[n]), gain=.5, pan=-.12))
+            if i % 4 == 0:
+                out.append(dict(type="oud", t=t + .012, f=note(HIJAZ[n] - 12), gain=.3, pan=.12))
+        t += e
+        i += 1
+    return [o for o in out if o["t"] < c["end"] - .01]
+
+
 def groove(c):
-    """expand {"type":"groove","t":a,"end":b,"bpm":120,"feel":"house|funny|deep"} into one-shots"""
+    """expand {"type":"groove","t":a,"end":b,"bpm":120,"feel":"house|funny|deep|maqsum"} into one-shots"""
+    if c["feel"] == "maqsum":
+        return maqsum(c)
     spb, t, out, b = 60 / c["bpm"], c["t"], [], 0
     roots = {"house": (-36, -40, -33, -38), "funny": (-33, -33, -28, -31), "deep": (-38, -38, -34, -36)}[c["feel"]]
     while t < c["end"] - 1e-6:
@@ -178,7 +293,7 @@ def main():
     buf = np.zeros((n, 2))
     cues = []
     for c in spec["cues"]:
-        cues += groove(c) if c["type"] == "groove" else [c]
+        cues += [{**x, "gain": x.get("gain", 1.0) * c.get("gain", 1.0)} for x in groove(c)] if c["type"] == "groove" else [c]
     for c in cues:
         s, i, pan = SHOTS[c["type"]](c) * c.get("gain", 1.0), int(c["t"] * SR), c.get("pan", 0.0)
         if i < 0 or i >= n:
@@ -187,6 +302,14 @@ def main():
         buf[i:i + len(s), 0] += s * (1 - pan)
         buf[i:i + len(s), 1] += s * (1 + pan)
     buf = np.tanh(1.5 * buf / (np.percentile(np.abs(buf), 99.7) * 1.6 + 1e-9)) * .82
+    if spec.get("voice"):
+        with wave.open(spec["voice"]["file"]) as w:       # 48 kHz mono 16 bit
+            v = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+        v = np.pad(v, (int(spec["voice"].get("at", 0) * SR), n))[:n]
+        env = np.sqrt(filt(np.pad(v, (0, 0)) ** 2, "low", 4).clip(0))
+        duck = 1 - .62 * np.clip(env / (env.max() * .25 + 1e-9), 0, 1)
+        buf = buf * duck[:, None] * .7 + (v / (abs(v).max() + 1e-9) * spec["voice"].get("gain", .9))[:, None]
+        buf /= max(1, abs(buf).max() / .95)
     f = int(.03 * SR)
     buf[-f:] *= np.linspace(1, 0, f)[:, None]
     with wave.open(sys.argv[2], "wb") as w:

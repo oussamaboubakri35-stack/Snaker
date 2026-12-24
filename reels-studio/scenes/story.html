@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- STYLE 5 "7keya" (story): a small character story told in short filmed shots, captions word by word, one big red hook, one end card.
+     ITEM.shots: [{clip, n, d, z:[from,to], pan, words:["..."] , say:[start,end]}]   clip = folder of frames 000.jpg... (30 fps) next to reels-studio/
+     ITEM.over:  [{type:"hook"|"x"|"arrow"|"ring"|"rec"|"flash", t, d, x, y, ...}]      t is counted from the start of the reel
+     ITEM.end:   {d, big, small}   the last shot is the first one again, so the reel loops -->
+<style>
+  #film { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,7,.42) 0, rgba(5,8,7,0) 24%, rgba(5,8,7,0) 52%, rgba(5,8,7,.5) 100%); }
+  #cap { position: absolute; left: 70px; right: 130px; top: 1150px; text-align: center; font: 400 78px/1.3 Anton; text-transform: uppercase; }
+  #cap span { display: inline-block; margin: 0 9px; -webkit-text-stroke: 12px #0A0A0A; paint-order: stroke fill; color: #fff; }
+  #cap span.on { -webkit-text-stroke: 0; color: #0A0A0A; background: #2BFF9C; border-radius: 16px; padding: 0 18px; line-height: 1.24; box-shadow: 0 0 44px rgba(43,255,156,.45); }
+  .o { position: absolute; }
+  .hook { left: 70px; right: 130px; text-align: center; font: 400 84px/1.05 Anton; text-transform: uppercase; color: #fff; -webkit-text-stroke: 14px #0A0A0A; paint-order: stroke fill; }
+  .hook b { display: block; font-weight: 400; font-size: 176px; line-height: 1.12; color: #ff4545; transform: rotate(-4deg); -webkit-text-stroke: 18px #0A0A0A; }
+  .rec { font: 700 52px/1 Familjen; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 18px; background: rgba(10,10,10,.72); padding: 18px 28px; border-radius: 18px; }
+  .rec i { width: 30px; height: 30px; border-radius: 50%; background: #ff4545; }
+  #end { position: absolute; inset: 0; background: rgba(6,10,8,.66); }
+  #end .in { position: absolute; left: 70px; right: 130px; top: 560px; text-align: center; }
+  #end .w { font: 400 74px/1.25 Anton; text-transform: uppercase; color: #fff; }
+  #end .w b { font-weight: 400; display: inline-block; background: #2BFF9C; color: #0A0A0A; padding: 0 30px; border-radius: 20px; font-size: 190px; line-height: 1.24; margin: 22px 0; box-shadow: 0 0 90px rgba(43,255,156,.5); }
+  #end .lg { margin-top: 74px; display: flex; justify-content: center; color: #fff; }
+</style>
+<div id="stage"><canvas id="film" width="1080" height="1920"></canvas><div id="shade"></div><div id="over"></div><div id="cap"></div><div id="end"><div class="in"><div class="w"></div><div class="lg"></div></div></div></div>
+<script type="module">
+import { lockup, NEON, RED, INK } from './brand.js';
+import { $, el, p, lerp, back, outExpo, inOut, show, loadImg, assetsReady } from './lib.js';
+const I = window.ITEM, FPS = 30, W = 1080, H = 1920, X = $('#film').getContext('2d');
+let at = 0; const S = I.shots.map((s) => { const o = { z: [1, 1.07], ...s, at }; at += s.d; return o; });
+const endAt = at; window.DURATION = Math.round((endAt + I.end.d) * FPS) / FPS;
+const TAIL = I.end.d, first = S[0];
+
+// words of one line, timed by their length unless the shot gives exact times (words: [[t, "WORD"], ...])
+const lines = S.flatMap((s) => (s.lines || [{ words: s.words, say: s.say }]).filter((l) => l.words?.length).map((l) => {
+  const w = l.words.map((x) => (Array.isArray(x) ? { t: x[0], w: x[1] } : { w: x })), [a, b] = l.say || [.1, s.d - .35];
+  if (w[0].t === undefined) { const len = w.map((x) => x.w.replace(/<[^>]+>/g, '').length + 2.5), sum = len.reduce((q, y) => q + y); let c = 0; w.forEach((x, i) => { x.t = a + (b - a) * c / sum; c += len[i]; }); }
+  return { from: s.at + w[0].t, to: s.at + Math.min(s.d, l.until ?? s.d), w: w.map((x) => ({ w: x.w, t: s.at + x.t })) };
+}));
+lines.forEach((l, i) => { if (lines[i + 1]) l.to = Math.min(l.to, lines[i + 1].from); });
+
+// frames are read one at a time (a whole reel of them would not fit in memory)
+const url = (s, i) => `../${s.clip}/${String(i).padStart(3, '0')}.jpg`, cache = new Map();
+async function frame(s, i) { const u = url(s, i); if (!cache.has(u)) { cache.set(u, loadImg(u)); if (cache.size > 6) cache.delete(cache.keys().next().value); } return cache.get(u); }
+
+const DRAW = {
+  hook: (o) => el('div', 'o hook', `${o.small ? o.small : ''}<b>${o.big}</b>`),
+  x: () => el('div', 'o', `<svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke-linecap="round"><path class="a" d="M14 14L86 86" stroke="${RED}" stroke-width="15" pathLength="1" stroke-dasharray="1"/><path class="b" d="M86 14L14 86" stroke="${RED}" stroke-width="15" pathLength="1" stroke-dasharray="1"/></svg>`),
+  arrow: (o) => el('div', 'o', `<svg width="190" height="190" viewBox="0 0 100 100"><path d="M50 96L14 56H36V6H64V56H86Z" fill="${NEON}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" transform="rotate(${o.rot || 0} 50 50)"/></svg>`),
+  ring: () => el('div', 'o', `<svg width="380" height="380" viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="44" ry="42" stroke="${RED}" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-70 50 50)"/></svg>`),
+  rec: () => el('div', 'o rec', '<i></i><span></span>'),
+  flash: () => el('div', 'o', ''),
+};
+const over = (I.over || []).map((o) => ({ ...o, e: DRAW[o.type](o) }));
+const ANIM = {
+  hook(o, k) { const b = o.e.querySelector('b'); o.e.style.top = `${o.y ?? 270}px`; o.e.style.opacity = k.in < .02 ? 0 : k.out; b.style.transform = `rotate(-4deg) scale(${lerp(1.7, 1, outExpo(p(k.t, .12, .22)))})`; b.style.opacity = p(k.t, .12, .05); },
+  x(o, k) { o.e.style.left = `${o.x - 150}px`; o.e.style.top = `${o.y - 150}px`; o.e.style.opacity = k.out; o.e.querySelector('.a').style.strokeDashoffset = 1 - p(k.t, 0, .12); o.e.querySelector('.b').style.strokeDashoffset = 1 - p(k.t, .13, .12); o.e.querySelector('.b').style.opacity = k.t > .13 ? 1 : 0; },
+  arrow(o, k) { const w = Math.sin(k.t * 9) * 12, r = (o.rot || 0) * Math.PI / 180; o.e.style.left = `${o.x - 95 - Math.sin(r) * w}px`; o.e.style.top = `${o.y - 95 + Math.cos(r) * w}px`; o.e.style.opacity = k.out; o.e.style.transform = `scale(${back(k.in)})`; },
+  ring(o, k) { const s = o.size || 1; o.e.style.left = `${o.x - 190}px`; o.e.style.top = `${o.y - 190}px`; o.e.style.transform = `scale(${s})`; o.e.style.opacity = k.out; o.e.querySelector('ellipse').style.strokeDashoffset = 1 - inOut(p(k.t, 0, .35)); },
+  rec(o, k) { o.e.style.left = `${o.x}px`; o.e.style.top = `${o.y}px`; o.e.style.opacity = k.out * p(k.t, 0, .08); const s = Math.min(o.count, Math.floor(p(k.t, 0, o.d - .5) * (o.count + .999))); o.e.querySelector('span').textContent = `00:${String(s).padStart(2, '0')}`; o.e.querySelector('i').style.opacity = Math.floor(k.t * 4) % 2 ? .25 : 1; },
+  flash(o, k) { Object.assign(o.e.style, { inset: 0, background: '#fff', opacity: .85 * (1 - p(k.t, 0, o.d)) }); },
+};
+
+async function film(s, u, len, reverse) {
+  const k = u / len, im = await frame(s, Math.min(s.n - 1, Math.max(0, Math.round(reverse ?? u * FPS * (s.speed || 1)))));
+  const z = lerp(s.z[0], s.z[1], k), c = Math.max(W / im.width, H / im.height) * z, w = im.width * c, h = im.height * c;
+  const kick = u < .16 && s.at > 0 ? (1 - u / .16) * .035 : 0;                         // a small push on every cut
+  X.imageSmoothingQuality = 'high'; X.save(); X.translate(W / 2, H / 2); X.scale(1 + kick, 1 + kick);
+  const mx = (w - W) / 2, my = (h - H) / 2; X.drawImage(im, -w / 2 + clampPan(s.pan?.[0], mx, k), -h / 2 + clampPan(s.pan?.[1], my, k), w, h); X.restore();
+}
+const clampPan = (v, m, k) => (v ? Math.max(-m, Math.min(m, lerp(v[0], v[1], k))) : 0);
+
+window.ready = (async () => { await assetsReady(); over.forEach((o) => $('#over').append(o.e)); $('#end .w').innerHTML = `${I.end.small}<br><b>${I.end.big}</b><br>${I.end.after || ''}`; $('#end .lg').innerHTML = lockup(120); })();
+window.seek = async (t) => {
+  const end = t >= endAt, s = end ? first : S.findLast((x) => t >= x.at - 1e-6), u = end ? t - endAt : t - s.at;
+  // the end card plays the first shot backwards, down to its first frame: the reel can start again without a jump
+  if (end) { const s0 = { ...first, z: [first.z[0], first.z[0]] }; await film(s0, 1, TAIL, Math.max(0, (TAIL - 1 / FPS - u) * FPS * .8)); } else await film(s, u, s.d);
+  show($('#end'), end); if (end) { const o = Math.min(p(u, 0, .12), 1 - p(u, TAIL - .3, .3)); $('#end').style.opacity = o; $('#end .in').style.transform = `scale(${lerp(.9, 1, back(p(u, 0, .28)))})`; }
+  const l = lines.find((x) => t >= x.from - 1e-6 && t < x.to), cap = $('#cap'); show(cap, !!l && !end);
+  if (l && !end) { const n = l.w.filter((w) => t >= w.t - 1e-6).length; const key = l.from + ':' + n; if (cap.dataset.k !== key) { cap.dataset.k = key; cap.innerHTML = l.w.slice(0, n).map((w, i) => `<span class="${i === n - 1 ? 'on' : ''}">${w.w}</span>`).join(' '); } const last = cap.lastElementChild; last.style.transform = `scale(${lerp(.82, 1, back(p(t, l.w[n - 1].t, .14)))})`; }
+  for (const o of over) { const v = t >= o.t && t < o.t + o.d; show(o.e, v); if (v) { const q = t - o.t; ANIM[o.type](o, { t: q, in: p(q, 0, .2), out: 1 - p(q, o.d - .15, .15) }); } }
+};
+window.CUES = I.cues;
+</script>

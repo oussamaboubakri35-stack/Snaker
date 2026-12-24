@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101216"/>
-  <path d="M44 15c-6-5-22-4-22 9s20 5 20 16-16 13-24 8" fill="none" stroke="#52c98f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="47" cy="15.5" r="3" fill="#52c98f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1600" height="1600"><defs><linearGradient id="ai" gradientUnits="userSpaceOnUse" x1="50" y1="30" x2="180" y2="170"><stop offset="0" stop-color="#2BFF9C"/><stop offset="1" stop-color="#00B85C"/></linearGradient></defs><rect width="400" height="400" rx="88" fill="#0A0A0A"/><g transform="translate(200,200) scale(1.55) translate(-122,-98)">
+    <path d="M150,40 C60,30 50,95 100,100 C150,105 145,170 50,160" fill="none" stroke="url(#ai)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M134,32 C150,27 170,31 179,40 C170,49 150,53 134,48 Z" fill="url(#ai)"/>
+    <rect x="158.5" y="34.5" width="5.5" height="5.5" fill="#0A0A0A" transform="rotate(45 161.25 37.25)"/>
+    <path d="M179,40 L188,40 L194,35.5 M188,40 L194,44.5" fill="none" stroke="url(#ai)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="60" y1="96" x2="140" y2="104" stroke="#FFFFFF" stroke-width="1.6" opacity="0.75"/>
+    <circle cx="60" cy="96" r="4.2" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="140" cy="104" r="4.2" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1.6"/>
+    <rect x="91" y="91" width="18" height="18" fill="#0A0A0A" transform="rotate(45 100 100)"/>
+    <rect x="94" y="94" width="12" height="12" fill="#FFFFFF" transform="rotate(45 100 100)"/>
+    <rect x="43" y="153" width="14" height="14" fill="#0A0A0A" stroke="url(#ai)" stroke-width="3" transform="rotate(45 50 160)"/>
+    </g></svg>

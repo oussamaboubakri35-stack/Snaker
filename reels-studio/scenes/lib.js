@@ -16,7 +16,7 @@ export const show = (e, on) => { e.style.visibility = on ? 'visible' : 'hidden';
 export const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('image ' + src)); i.src = src; });
 export const svgText = async (src) => (await fetch(src)).text();
 export async function assetsReady() {
-  await Promise.all(['500 20px Schibsted', '700 20px Schibsted', '900 20px Schibsted', '400 20px Anton', '600 20px InterV'].map((f) => document.fonts.load(f)));
+  await Promise.all(['500 20px Familjen', '700 20px Familjen', '900 20px "Big Shoulders"', '400 20px Anton', '600 20px InterV'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
 }

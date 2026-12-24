@@ -6,16 +6,15 @@
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,9,.62) 0%, rgba(8,8,9,0) 24%, rgba(8,8,9,0) 46%, rgba(8,8,9,.86) 78%, #080809 91%); }
   .big { position: absolute; left: 70px; right: 130px; bottom: 430px; font: 400 176px/1.02 Anton; text-transform: uppercase; letter-spacing: -.5px; color: #fff; }
   .big b { font-weight: 400; color: #F4B728; }
-  .tag { position: absolute; left: 70px; top: 236px; font: 700 34px/1 Schibsted; padding: 16px 24px; background: #fff; color: #0c0c0d; }
+  .tag { position: absolute; left: 70px; top: 236px; font: 700 36px/1 Familjen; padding: 16px 24px; background: #fff; color: #0c0c0d; }
   .tag.on { background: #F4B728; }
-  .concept { position: absolute; right: 70px; top: 236px; font: 700 34px/1 Schibsted; padding: 16px 24px; color: #fff; background: rgba(8,8,9,.72); }
+  .concept { position: absolute; right: 70px; top: 236px; font: 700 36px/1 Familjen; padding: 16px 24px; color: #fff; background: rgba(8,8,9,.72); }
   #line { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #fff; box-shadow: 0 0 40px rgba(0,0,0,.6); }
   #knob { position: absolute; top: 960px; left: 50%; width: 116px; height: 116px; margin: -58px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
   #lineh { position: absolute; left: 0; right: 0; height: 8px; margin-top: -4px; background: #fff; box-shadow: 0 0 40px rgba(0,0,0,.6); }
   #end { position: absolute; inset: 0; }
-  #end .cta { position: absolute; left: 70px; top: 1290px; font: 900 58px/1 Schibsted; color: #0c0c0d; background: #F4B728; padding: 26px 34px; }
-  #end .by { position: absolute; left: 70px; top: 236px; display: flex; gap: 22px; align-items: center; font: 900 46px/1 Schibsted; }
-  #end .by img { height: 92px; }
+  #end .cta { position: absolute; left: 70px; top: 1290px; font: 700 60px/1 Familjen; color: #0c0c0d; background: #F4B728; padding: 26px 34px; }
+  #end .by { position: absolute; left: 70px; top: 236px; display: flex; gap: 22px; align-items: center; background: #0A0A0A; padding: 14px 26px; color: #eceee8; }
 </style>
 <div id="stage">
   <div class="ph" id="A"></div><div class="ph" id="B"></div><div class="shade"></div>
@@ -23,9 +22,10 @@
   <div id="lineh"></div>
   <div class="tag" id="tag"></div><div class="concept" id="concept"></div>
   <div class="big" id="txt"></div>
-  <div id="end"><div class="by"><img src="../assets/snaker.svg">Snaker</div><div class="cta"></div></div>
+  <div id="end"><div class="by"></div><div class="cta"></div></div>
 </div>
 <script type="module">
+import { lockup } from './brand.js';
 import { $, p, lerp, outExpo, outCubic, inOut, back, show, loadImg, assetsReady } from './lib.js';
 const I = window.ITEM, R = '../../';
 const [s1, s2] = I.shots;
@@ -87,6 +87,6 @@ window.CUES = [c(0, 'hit', { gain: .55 }), c(0, 'pad', { dur: 2.4, notes: [110, 
 window.ready = (async () => {
   const all = [...I.shots.flatMap((s) => [s.before, s.after]), ...I.closeups.map((x) => x.img), ...I.extra.map((x) => x.img)];
   await Promise.all(all.map(async (f) => { const i = await loadImg(R + f); size[f] = { w: i.naturalWidth, h: i.naturalHeight }; }));
-  $('#concept').textContent = I.tag; $('#end .cta').textContent = I.cta; await assetsReady();
+  $('#concept').textContent = I.tag; $('#end .by').innerHTML = lockup(74); $('#end .cta').textContent = I.cta; await assetsReady();
 })();
 </script>

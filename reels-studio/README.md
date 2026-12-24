@@ -16,6 +16,8 @@ Needs Node, Playwright with Chromium, ffmpeg, and Python with numpy and scipy. R
 | Tick-cut | `tickcut` | Mark fixed in the centre, cuts slow down, last shot is the first one: it loops |
 | Glass post | `glasspost` | Real refraction over big type |
 
+**The logo.** The only Snaker mark is the neon S-snake with the white keyframe diamond, from the owner's site. Flat use: `mark()` or `lockup()` in `scenes/brand.js`. 3D use: `loadMark()` or `snakeTube()` in `scenes/mark3d.js`, which read `assets/snaker.svg`. Do not redraw it, and do not take a mark from anywhere else. Colours: neon `#2BFF9C`, deep `#00B85C`, ink `#0A0A0A`, bone `#eceee8`. Type: Anton for hooks with the key word in a neon box, Big Shoulders Display for the wordmark, Familjen Grotesk for the rest.
+
 Words, photos and colours are in `days/<date>.json`. A new style is one new file in `scenes/` that exposes `ready`, `DURATION`, `CUES` and `seek(t)`.
 
 ## Rules for a new day

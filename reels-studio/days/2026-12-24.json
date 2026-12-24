@@ -185,11 +185,11 @@
    "lines": [
     {
      "t": 0,
-     "html": "3lech el logo mte3ek yban <s>flou?</s>"
+     "html": "3lech el logo<br>mte3ek yban <s>flou?</s>"
     },
     {
      "t": 2.3,
-     "html": "El PNG ma3moul bel mrabba3at."
+     "html": "El PNG ma3moul<br><s>bel mrabba3at.</s>"
     },
     {
      "t": 5.2,
@@ -201,11 +201,11 @@
     },
     {
      "t": 9.2,
-     "html": "Kabbrou 9ad ma t7eb. <em>Yo93od ndhif.</em>"
+     "html": "Kabbrou 9ad<br>ma t7eb.<br><em>Yo93od ndhif.</em>"
     },
     {
      "t": 11.6,
-     "html": "Otlob dima<br>el <em>SVG.</em>"
+     "html": "Otlob dima<br><em>el SVG.</em>"
     }
    ],
    "cta": "Save 9bal ma totlob logo",
@@ -269,28 +269,28 @@
     ]
    ],
    "tint": [
-    "#0fae69",
-    "#07804b",
-    "#053d28"
+    "#12d982",
+    "#00914a",
+    "#04140c"
    ],
    "glows": [
     [
      930,
-     140,
+     120,
      620,
-     "#c7f36acc"
+     "#7dffc4cc"
     ],
     [
-     80,
-     900,
-     560,
-     "#19d98acc"
+     60,
+     820,
+     520,
+     "#2BFF9Caa"
     ]
    ],
    "turn": [
-    -0.08,
-    -0.42,
-    0.05
+    -0.06,
+    -0.3,
+    0.0
    ],
    "items": [
     "Pack Logo",
@@ -299,7 +299,8 @@
    ],
    "date": "7atta 31/12",
    "cta": "DM “2027”",
-   "caption": "Pack fin d'année 🎁\nLogo + logo animé + 3 posts.\nL'offre tsakkar 31/12. Ab3ath “2027” fel DM.\n#logo #tunisie #branding #snaker"
+   "caption": "Pack fin d'année 🎁\nLogo + logo animé + 3 posts.\nL'offre tsakkar 31/12. Ab3ath “2027” fel DM.\n#logo #tunisie #branding #snaker",
+   "glass": "#a8ffd6"
   }
  ]
 }

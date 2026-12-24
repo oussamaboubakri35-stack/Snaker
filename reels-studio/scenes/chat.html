@@ -3,7 +3,7 @@
      ITEM: {title, client, status, steps:[{t, say, edit, file}], punch:{t, say, file}, cta}
      edits available: grow crown fire gold lion phone qr extrude -->
 <style>
-  body { font-family: InterV; background: #0a2a1c; }
+  body { font-family: InterV; background: #04140c; }
   .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
   .glass { background: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,.10)); backdrop-filter: blur(34px) saturate(1.5);
     box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -2px 2px rgba(255,255,255,.12), inset 2px 0 1px rgba(255,255,255,.18), 0 30px 70px rgba(0,20,10,.35); }
@@ -17,23 +17,23 @@
   #list { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 18px; }
   .row { display: flex; transform-origin: 0 100%; } .row.me { justify-content: flex-end; transform-origin: 100% 100%; }
   .b { font: 560 46px/1.2 InterV; letter-spacing: -.6px; padding: 24px 34px 26px; border-radius: 44px 44px 44px 14px; max-width: 760px; color: #fff; }
-  .me .b { background: #52c98f; color: #06281a; border-radius: 44px 44px 14px 44px; box-shadow: inset 0 2px 1px rgba(255,255,255,.5); }
+  .me .b { background: #2BFF9C; color: #04140c; border-radius: 44px 44px 14px 44px; box-shadow: inset 0 2px 1px rgba(255,255,255,.5); }
   .dots { display: flex; gap: 12px; padding: 34px 36px; } .dots i { width: 18px; height: 18px; border-radius: 50%; background: #fff; }
   #cta { position: absolute; left: 70px; width: 880px; top: 1500px; display: none; }
   #endcard { position: absolute; left: 70px; width: 880px; top: 1262px; height: 210px; border-radius: 52px; display: flex; align-items: center; gap: 34px; padding: 0 44px; font: 800 58px/1.12 InterV; letter-spacing: -1.2px; }
-  #endcard img { height: 132px; }
 </style>
 <div id="stage">
-  <div class="blob" id="b1" style="width:900px;height:900px;background:#1fae6c"></div><div class="blob" id="b2" style="width:760px;height:760px;background:#c7f36a;opacity:.55"></div><div class="blob" id="b3" style="width:900px;height:900px;background:#06583a"></div>
+  <div class="blob" id="b1" style="width:900px;height:900px;background:#00B85C"></div><div class="blob" id="b2" style="width:760px;height:760px;background:#2BFF9C;opacity:.5"></div><div class="blob" id="b3" style="width:900px;height:900px;background:#054a2d"></div>
   <div id="title"></div>
   <div id="card" class="glass"><div id="art"></div><div id="file"><span id="fname"></span><span id="fver"></span></div></div>
   <div id="chat"><div id="list"></div></div>
-  <div id="endcard" class="glass"><img src="../assets/snaker_white.svg"><div id="ctat"></div></div>
+  <div id="endcard" class="glass"><div id="mk0"></div><div id="ctat"></div></div>
 </div>
 <script type="module">
+import { mark as snaker } from './brand.js';
 import { $, p, lerp, clamp, outCubic, outExpo, back, show, el, assetsReady, rng } from './lib.js';
 const I = window.ITEM, P = I.punch; window.DURATION = I.duration;
-$('#title').innerHTML = I.title; $('#ctat').innerHTML = I.cta;
+$('#title').innerHTML = I.title; $('#ctat').innerHTML = I.cta; $('#mk0').innerHTML = snaker({ eye: '#04140c', style: 'height:136px' });
 const NS = 'viewBox="0 0 836 470"';
 const flame = (x, h, c) => `<path fill="${c}" d="M${x - 62} 470C${x - 70} ${470 - h * .4} ${x - 22} ${470 - h * .5} ${x - 14} ${470 - h}C${x + 22} ${470 - h * .72} ${x + 66} ${470 - h * .5} ${x + 62} 470Z"/>`;
 $('#art').innerHTML = `<svg ${NS}><defs>

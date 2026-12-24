@@ -6,19 +6,20 @@
   .g { position: absolute; border-radius: 48px; background: linear-gradient(165deg, rgba(255,255,255,.34), rgba(255,255,255,.12)); backdrop-filter: blur(28px) saturate(1.6); color: #fff;
     box-shadow: inset 0 2.5px 1px rgba(255,255,255,.75), inset 2px 0 1px rgba(255,255,255,.28), inset 0 -2px 2px rgba(255,255,255,.2), 0 30px 60px rgba(0,30,18,.28); }
   #offer { left: 60px; right: 60px; bottom: 60px; padding: 38px 44px 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
-  #offer ul { list-style: none; padding: 0; font: 700 44px/1.28 Schibsted; letter-spacing: -1px; }
-  #cta { flex: none; background: #fff; color: #07331f; border-radius: 30px; font: 900 44px/1 Schibsted; letter-spacing: -1px; padding: 28px 34px; }
-  #brand { left: 60px; top: 60px; padding: 18px 34px 18px 24px; display: flex; align-items: center; gap: 16px; border-radius: 60px; font: 900 42px/1 Schibsted; letter-spacing: -.8px; } #brand img { height: 62px; }
-  #date { right: 60px; top: 60px; padding: 30px 34px; border-radius: 60px; font: 700 38px/1 Schibsted; letter-spacing: -.6px; color: #06281a; background: linear-gradient(165deg, rgba(255,255,255,.72), rgba(255,255,255,.42)); }
+  #offer ul { list-style: none; padding: 0; font: 700 48px/1.24 Familjen; letter-spacing: -.8px; }
+  #cta { flex: none; background: #fff; color: #0A0A0A; border-radius: 30px; font: 400 54px/1.1 Anton; padding: 20px 34px 24px; }
+  #brand { left: 60px; top: 60px; padding: 18px 32px 18px 26px; border-radius: 60px; background: rgba(4,20,12,.78); }
+  #date { font: 700 44px/1 Familjen; letter-spacing: -.5px; margin-bottom: 20px; text-align: right; }
 </style>
-<div id="stage"><div class="g" id="brand"><img src="../assets/snaker_white.svg">Snaker</div><div class="g" id="date"></div><div class="g" id="offer"><ul></ul><div id="cta"></div></div></div>
+<div id="stage"><div class="g" id="brand"></div><div class="g" id="offer"><ul></ul><div><div id="date"></div><div id="cta"></div></div></div></div>
 <script type="module">
 import * as THREE from '../assets/three.module.min.js';
-import { loadMark } from './mark3d.js';
+import { loadMark, snakeTube, diamondShape } from './mark3d.js';
+import { lockup } from './brand.js';
 import { $, assetsReady } from './lib.js';
 const I = window.ITEM, W = 1080, H = 1350; let R3, scene, cam;
 window.ready = (async () => {
-  await assetsReady(); $('#offer ul').innerHTML = I.items.map((x) => `<li>${x}</li>`).join(''); $('#cta').textContent = I.cta; $('#date').textContent = I.date;
+  await assetsReady(); $('#offer ul').innerHTML = I.items.map((x) => `<li>${x}</li>`).join(''); $('#cta').textContent = I.cta; $('#date').textContent = I.date; $('#brand').innerHTML = lockup(62);
   const mark = await loadMark(), [a, b, c] = I.tint;
   R3 = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R3.setPixelRatio(2); R3.setSize(W, H); R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.12; R3.transmissionResolutionScale = 1.6; $('#stage').prepend(R3.domElement);
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(24, W / H, .1, 100); cam.position.set(0, 0, 26);
@@ -27,16 +28,18 @@ window.ready = (async () => {
   const bg = g.createLinearGradient(0, 0, W * .5, H); bg.addColorStop(0, a); bg.addColorStop(.55, b); bg.addColorStop(1, c); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   for (const [x, y, r, col] of I.glows) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, col.slice(0, 7) + '00'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   g.fillStyle = '#fff'; g.textBaseline = 'alphabetic'; g.font = '400 100px Anton'; I.words.forEach((w, i) => { const s = (W - 110) / g.measureText(w).width; g.save(); const h = I.rows[i]; g.translate(55, h[0]); g.scale(s, h[1] / 73); g.fillText(w, 0, 0); g.restore(); });
-  g.save(); g.filter = 'blur(44px)'; g.translate(575, 625); g.scale(1.17, 1.29); g.translate(-331, -446); g.fillStyle = 'rgba(0,45,26,.50)'; g.fill(new Path2D(mark.d)); g.restore();   // soft shadow of the glass on the type
+  g.save(); g.filter = 'blur(44px)'; g.translate(575, 600); g.scale(1.42, 1.46); g.translate(-350, -450); g.fillStyle = 'rgba(0,45,26,.50)'; g.fill(new Path2D(mark.d.body)); g.restore();   // soft shadow of the glass on the type
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const Z = -5, hh = 2 * Math.tan(12 * Math.PI / 180) * (26 - Z);
   const back = new THREE.Mesh(new THREE.PlaneGeometry(hh * W / H, hh), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); back.position.z = Z; scene.add(back);
   // studio environment: soft boxes for crisp highlights
   const env = new THREE.Scene(); env.background = new THREE.Color(b).multiplyScalar(.55); const box = (x, y, z, w, h, k, col = '#ffffff') => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-  box(-8, 9, 7, 7, 3, 14); box(9, 3, 5, 2, 11, 9); box(-10, -2, 2, 2, 9, 6, '#d6ffe6'); box(0, -10, 4, 12, 3, 4, '#c7f36a'); box(3, 10, -6, 10, 2, 8);
+  box(-8, 9, 7, 7, 3, 14); box(9, 3, 5, 2, 11, 9); box(-10, -2, 2, 2, 9, 6, '#d6ffe6'); box(0, -10, 4, 12, 3, 4, '#2BFF9C'); box(3, 10, -6, 10, 2, 8);
   scene.environment = new THREE.PMREMGenerator(R3).fromScene(env, .02).texture; scene.environmentIntensity = 1.9;
-  const geo = new THREE.ExtrudeGeometry(mark.shape, { depth: .5, curveSegments: 40, bevelEnabled: true, bevelThickness: .42, bevelSize: .2, bevelOffset: -.12, bevelSegments: 24 }); geo.center();
-  const glass = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 2.6, ior: 1.42, roughness: .015, dispersion: 3.5, attenuationColor: new THREE.Color(I.glass || '#9af0c4'), attenuationDistance: 7, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .02 }));
-  glass.scale.setScalar(1.06); glass.position.set(.1, .95, 0); glass.rotation.set(I.turn[0], I.turn[1], I.turn[2] || 0); scene.add(glass);
+  const ext = (sh, depth, bt, bs) => new THREE.ExtrudeGeometry(sh, { depth, curveSegments: 40, bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelOffset: -bs * .6, bevelSegments: 24 }).translate(0, -4.5, -depth / 2);
+  const gm = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 2.6, ior: 1.42, roughness: .015, dispersion: 3.5, attenuationColor: new THREE.Color(I.glass || '#9af0c4'), attenuationDistance: 7, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .02 });
+  const glass = new THREE.Group(); glass.add(new THREE.Mesh(snakeTube(1.14).translate(0, -4.5, 0), gm), new THREE.Mesh(ext(mark.tongue, .1, .05, .02), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .15, clearcoat: 1 })), new THREE.Mesh(ext(mark.diamond, .1, .06, .03).translate(0, 0, .36), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .2, clearcoat: 1, emissive: 0x777777 })),
+    new THREE.Mesh(ext(diamondShape(161.25, 37.25, 3.9), .08, .04, .02).translate(0, 0, .38), new THREE.MeshPhysicalMaterial({ color: 0x0a0a0a, roughness: .15, clearcoat: 1 })));
+  glass.scale.setScalar(1.17); glass.position.set(.05, 1.0, 0); glass.rotation.set(I.turn[0], I.turn[1], I.turn[2] || 0); scene.add(glass);
   const l = new THREE.DirectionalLight(0xffffff, 2.4); l.position.set(-6, 9, 12); scene.add(l);
 })();
 window.DURATION = 1; window.CUES = []; window.seek = () => R3.render(scene, cam);

@@ -1,10 +1,9 @@
-@font-face { font-family: Schibsted; font-weight: 500; src: url(../fonts/schibsted-grotesk-latin-500-normal.woff2); }
-@font-face { font-family: Schibsted; font-weight: 700; src: url(../fonts/schibsted-grotesk-latin-700-normal.woff2); }
-@font-face { font-family: Schibsted; font-weight: 900; src: url(../fonts/schibsted-grotesk-latin-900-normal.woff2); }
+@font-face { font-family: 'Big Shoulders'; font-weight: 900; src: url(../fonts/big-shoulders-display-latin-900-normal.woff2); }
+@font-face { font-family: Familjen; font-weight: 500; src: url(../fonts/familjen-grotesk-latin-500-normal.woff2); }
+@font-face { font-family: Familjen; font-weight: 700; src: url(../fonts/familjen-grotesk-latin-700-normal.woff2); }
 @font-face { font-family: Anton; src: url(../fonts/anton-latin-400-normal.woff2); }
 @font-face { font-family: InterV; font-weight: 100 900; src: url(../fonts/inter-latin-wght-normal.woff2); }
 /* Safe area for Reels: keep words inside x 70-950, y 230-1480 (the app covers the rest with its own buttons and caption). */
 * { box-sizing: border-box; margin: 0; }
-html, body { width: 1080px; height: 1920px; overflow: hidden; background: #101216; color: #f2f3f5; font-family: Schibsted, sans-serif; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0A0A0A; color: #eceee8; font-family: Familjen, sans-serif; }
 #stage { position: absolute; inset: 0; overflow: hidden; }
-.abs { position: absolute; }

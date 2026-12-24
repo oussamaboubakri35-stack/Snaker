@@ -3,7 +3,8 @@
 A 30-second vertical 3D reel (1080×1920, 24 fps) for Snaker. The green snake climbs a Tunisian shopfront tower and
 acts out one branding tip per floor, then becomes the S of "SNAKE".
 
-- Video: `build/snaker_reel.mp4`
+- Video: [`build/snaker_reel.mp4`](build/snaker_reel.mp4)
+- Storyboard: [`storyboard.jpg`](storyboard.jpg)
 - What the reference reel does, its tools, skills and sound: [`ANALYSIS.md`](ANALYSIS.md)
 - The checklist promised at the end: [`build/snaker_checklist.pdf`](build/snaker_checklist.pdf), text in [`CHECKLIST.md`](CHECKLIST.md)
 

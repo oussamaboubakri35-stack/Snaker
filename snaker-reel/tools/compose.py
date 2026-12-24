@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from timeline import CAP, DEFLATE, DURATION, FPS, GROW, LETTERS, NFRAMES, SIGN, VOICE, clamp, ease, spring
 
+cv2.setNumThreads(1)                                         # before any cv2 call: its thread pool does not survive a fork
 W, H = 1080, 1920
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, "assets", "fonts", "SchibstedGroteskwght800.ttf")
@@ -22,7 +23,7 @@ WHITE, RED, YEL = (255, 252, 244), (255, 84, 66), (255, 211, 63)
 
 # block: (first voice line, last voice line, hide time, top y, [(text, size, colour)], options)
 BLOCKS = [
-    (0, 0, 2.88, 236, [("Snaker! I don't want", 66, WHITE), ("my brand looking", 98, WHITE), ("cheap", 128, RED)], {"ghost": True}),
+    (0, 0, 2.80, 236, [("Snaker! I don't want", 66, WHITE), ("my brand looking", 98, WHITE), ("cheap", 128, RED)], {"ghost": True}),
     (1, 1, 3.92, 330, [("So, please:", 112, WHITE)], {}),
     (2, 2, 5.98, 290, [("Pick", 70, WHITE), ("one font.", 128, WHITE)], {}),
     (3, 3, 8.34, 290, [("Two colors.", 124, WHITE), ("Not seven.", 76, WHITE)], {}),
@@ -30,8 +31,8 @@ BLOCKS = [
     (5, 5, 12.98, 290, [("Never write", 70, WHITE), ("\u201cDM for price.\u201d", 112, WHITE)], {}),
     (6, 6, 15.20, 290, [("Put captions", 122, WHITE), ("on every reel.", 76, WHITE)], {}),
     (7, 7, 17.54, 262, [("And keep the", 62, WHITE), ("same look,", 126, WHITE), ("everywhere.", 76, WHITE)], {}),
-    (8, 8, 19.26, 290, [("And most", 70, WHITE), ("importantly,", 122, WHITE)], {}),
-    (9, 9, 21.36, 214, [("make the logo", 72, WHITE), ("BIGGER.", 118, YEL)], {"grow": 1}),
+    (8, 8, 19.10, 290, [("And most", 70, WHITE), ("importantly,", 122, WHITE)], {}),
+    (9, 9, 21.20, 214, [("make the logo", 72, WHITE), ("BIGGER.", 118, YEL)], {"grow": 1}),
     (10, 10, 22.84, 290, [("Kidding.", 124, WHITE), ("Please don\u2019t.", 76, WHITE)], {}),
     (12, 12, 26.34, 500, [("Design and video,", 64, WHITE), ("without the cheap look.", 64, WHITE)], {}),
     (13, 13, 99, 560, [("Comment", 150, WHITE)], {}),
@@ -161,11 +162,11 @@ def frame(i):
 
 def main():
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", sound, "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high",
+           "-i", sound, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709",
            "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", f"{DURATION}", out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    with mp.get_context("fork").Pool(int(os.environ.get("JOBS", os.cpu_count())), cv2.setNumThreads, (1,)) as pool:
+    with mp.get_context("fork").Pool(int(os.environ.get("JOBS", os.cpu_count()))) as pool:
         for data in pool.imap(frame, range(NFRAMES), 4):
             ff.stdin.write(data)
     ff.stdin.close()

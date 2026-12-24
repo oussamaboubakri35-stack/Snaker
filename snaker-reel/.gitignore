@@ -1,0 +1,4 @@
+build/frames/
+*.blend
+*.pc2
+__pycache__/

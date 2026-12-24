@@ -24,7 +24,7 @@ def one(s):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    k = 0
+    k, done = 0, 0.0
     for a, b in take:                                                # each part on its own, so a cut stays a cut
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src, "-vf",
@@ -34,6 +34,10 @@ def one(s):
                 if k < s["n"]:
                     shutil.move(f, out / f"{k:03d}.jpg")
                     k += 1
+        done += (b - a) * slow * 30
+        while k < min(s["n"], round(done)):                          # the interpolation drops a few frames per part: hold the last one, so cuts stay on time
+            shutil.copy(out / f"{k - 1:03d}.jpg", out / f"{k:03d}.jpg")
+            k += 1
     for i in range(k, s["n"]):                                       # hold the last frame if the clip ends a little early
         shutil.copy(out / f"{k - 1:03d}.jpg", out / f"{i:03d}.jpg")
     return f"{out.name}: {good:.2f} s x{slow:.2f}, {k} frames of {s['n']}"

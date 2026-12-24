@@ -2,7 +2,7 @@
  "style": "Frame from a stylised 3D animated feature film, computer animation render, soft subsurface skin, large expressive eyes, exaggerated cartoon proportions, detailed cloth and hair, cinematic lighting, shallow depth of field, rich colours. Plain walls and plain objects.",
  "who": {
   "salah": "an old Tunisian doughnut maker about 65 years old, tall and very thin, long narrow face, big ears, long hooked nose, short white beard, thick white eyebrows, small dark red felt chechia cap, faded sky-blue work jacket over a white shirt, long white apron dusted with sugar",
-  "young": "a friendly young man in his twenties with short spiky black hair, thick black eyebrows, wearing a plain black hoodie with one single wide neon green band running down each sleeve",
+  "young": "Snaker, exactly the young man of the reference picture: same face, slim long face with a narrow chin, light tan skin, short messy spiky dark brown hair falling a little on the forehead, thick straight black eyebrows, big round ears that stick out, long straight nose, dark brown eyes, small confident half smile, black hoodie with a thin lime-yellow piping line along the shoulders and sleeves and a lime-yellow lining inside the hood",
   "kiosk": "a tiny street doughnut kiosk built into a white-washed wall on a narrow old Tunisian lane, blue wooden shutters, worn wooden counter, wide round pan of hot golden oil, big metal tray of white sugar, one hanging light bulb, bougainvillea, stone paving"
  },
  "shots": {
@@ -45,10 +45,14 @@
   },
   "s5": {
    "p": "Medium close-up of {young}, leaning into the warm light of a small street kiosk window at night, one hand holding the edge of a blue wooden shutter, the other hand raising a small black mirrorless camera on a gimbal, confident warm smile, looking at the viewer. Amber light on his face, deep blue night lane with a white wall behind him.",
-   "m": "The young man in the black hoodie leans forward into the warm light, smiles, blinks, and raises his black camera to his chest. The camera pushes in slowly."
+   "m": "The young man in the black hoodie leans forward into the warm light, smiles, blinks, and raises his black camera to his chest. The camera pushes in slowly.",
+   "ref": [
+    "ref_snaker",
+    "ref_snaker_face"
+   ]
   },
   "s6": {
-   "p": "Close-up over the shoulder of the young man from the reference picture, seen from behind, with short spiky black hair, in a plain black hoodie with one single wide neon green band down the sleeve, filming with a small plain black camera. On the camera's flip-out screen, sharp and bright, a big rustic hand-made Tunisian bambalouni: a ring-shaped fried doughnut, irregular and puffy, deep golden brown crust with small crispy blisters and a paler line around the side, thickly coated with coarse white sugar. Beyond the camera, slightly blurred, the same ring doughnut on a wooden skewer with sugar falling over it, a bright round ring light glowing behind it, dark night kiosk.",
+   "p": "Close-up over the shoulder of the young man from the reference picture, seen from behind, with short messy spiky dark brown hair and big round ears, in a black hoodie with a thin lime-yellow piping line down the sleeve, filming with a small plain black camera. On the camera's flip-out screen, sharp and bright, a big rustic hand-made Tunisian bambalouni: a ring-shaped fried doughnut, irregular and puffy, deep golden brown crust with small crispy blisters and a paler line around the side, thickly coated with coarse white sugar. Beyond the camera, slightly blurred, the same ring doughnut on a wooden skewer with sugar falling over it, a bright round ring light glowing behind it, dark night kiosk.",
    "m": "The young man's hands hold the camera steady and move it slowly around the doughnut. White sugar falls over the ring doughnut in front of the bright ring light, sparkling. The picture on the small screen moves too. Slow camera move to the right.",
    "ref": [
     "s5"
@@ -83,7 +87,7 @@
   "s11": {
    "ref": [
     "s10",
-    "s5"
+    "ref_snaker"
    ],
    "p": "Medium shot at golden hour in front of a tiny street doughnut kiosk with blue wooden shutters in a white-washed lane, framed from the knees up. Two friends side by side: on the left the old man from the first reference picture, {salah}, on the right the young man from the second reference picture, {young}, holding his small plain black camera. The old man laughs out loud with a big open smile and happy squeezed eyes, one arm around the young man's shoulders, and holds up a sugared golden brown ring doughnut with an open hole. The young man laughs too. Warm sunlight, bougainvillea.",
    "m": "The old man and the young man laugh together, their shoulders shaking. The old man pats the young man's shoulder and lifts the doughnut towards the viewer. The young man nods and smiles. Bougainvillea leaves move in the wind. The camera pushes in slowly."

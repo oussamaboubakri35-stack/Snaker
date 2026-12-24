@@ -28,10 +28,15 @@ The "3am" stories are drawn and animated on this computer with open models, with
     cd reels-studio
     python ai/stills.py story/3am_salah ref_salah s1 s2        # 1. pictures, from story/<name>/shots.json. Look at each one, change the seed or the words
     python ai/motion.py story/3am_salah s1 s2                  # 2. clips, saved as story/<name>/<shot>.mp4. Look for faces that melt
+    python3 story/3am_salah/make.py days/2026-12-24.json       #    timing from the voice, writes the reel into the day file
     python3 story/prep.py days/2026-12-24.json 5_3am_salah     # 3. frames at the length of each shot; "take" keeps only the good seconds
     node render.mjs days/2026-12-24.json --only 5_3am_salah    # 4. captions, hooks, sound
 
-The recipe, and why the first 3am reel worked, is in `ANALYSIS.md`. Draw the character once (`ref_...`) and give that picture as `ref` to every other shot, so the face stays the same. A recorded voice goes in as `"voice": {"file": "story/<name>/voice.wav"}` (48 kHz, mono, 16-bit); the music steps back under it. Every story says in its caption that it is fiction made with AI.
+The recipe, and why the first 3am reel worked, is in `ANALYSIS.md`. Draw the character once (`ref_...`) and give that picture as `ref` to every other shot, so the face stays the same. Every story says in its caption that it is fiction made with AI.
+
+**Snaker is always the same person**: the one from the owner's café reel, in `story/cast/snaker.png` and `snaker_face.png` (short messy spiky hair, thick straight eyebrows, big ears, black hoodie with thin lime piping and a lime hood lining). Copy both into the work folder's `img/` and use them as `ref` in every shot where Snaker appears. Do not invent another one.
+
+**Voice first.** A story is never delivered without its voice. Voice: "Adel" on ElevenLabs (Tunisian accent, model eleven_v4), text in Arabic letters, one take of about 440 credits for 29 seconds. The voice sets the timing: `story/3am_salah/make.py` cuts it in its pauses, then places every cut, caption and sound on the word times. Copy it for the next episode.
 
 ## Rules for a new day
 

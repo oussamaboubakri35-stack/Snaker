@@ -79,12 +79,11 @@ async function renderReel(item) {
   }
 
   const mp4 = path.join(OUT, `${item.id}.mp4`);
-  // item.low: decibels taken off the bass, which phone speakers cannot play and which only eats the loudness
-  const SOUND = ['-af', (item.low ? `lowshelf=g=${item.low}:f=150,` : '') + 'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.74:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-t', String(total / FPS), '-movflags', '+faststart'];
+  const SOUND = ['-af', 'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.74:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-t', String(total / FPS), '-movflags', '+faststart'];
   const mix = () => {
     const cueFile = path.join(tmp, 'cues.json'); const wav = path.join(tmp, 'sound.wav');
     const voice = item.voice && { ...item.voice, file: path.join(HERE, item.voice.file) }; // optional recorded voice, 48 kHz mono 16-bit wav
-    fs.writeFileSync(cueFile, JSON.stringify({ duration: total / FPS, cues, voice }));
+    fs.writeFileSync(cueFile, JSON.stringify({ duration: total / FPS, cues, voice, low: item.low }));
     if (spawnSync('python3', [path.join(HERE, 'sound.py'), cueFile, wav], { stdio: 'inherit' }).status !== 0) throw new Error('sound.py failed');
     return wav;
   };

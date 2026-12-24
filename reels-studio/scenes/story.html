@@ -51,7 +51,7 @@ const DRAW = {
 };
 const over = (I.over || []).map((o) => ({ ...o, e: DRAW[o.type](o) }));
 const ANIM = {
-  hook(o, k) { const b = o.e.querySelector('b'); o.e.style.top = `${o.y ?? 270}px`; o.e.style.opacity = k.in < .02 ? 0 : k.out; b.style.transform = `rotate(-4deg) scale(${lerp(1.7, 1, outExpo(p(k.t, .12, .22)))})`; b.style.opacity = p(k.t, .12, .05); },
+  hook(o, k) { const b = o.e.querySelector('b'); o.e.style.top = `${o.y ?? 270}px`; o.e.style.opacity = k.in < .02 ? 0 : k.out; b.style.transform = `rotate(-4deg) scale(${lerp(1.7, 1, outExpo(p(k.t, o.lag ?? .12, .22)))})`; b.style.opacity = p(k.t, o.lag ?? .12, .05); },
   x(o, k) { o.e.style.left = `${o.x - 150}px`; o.e.style.top = `${o.y - 150}px`; o.e.style.opacity = k.out; o.e.querySelector('.a').style.strokeDashoffset = 1 - p(k.t, 0, .12); o.e.querySelector('.b').style.strokeDashoffset = 1 - p(k.t, .13, .12); o.e.querySelector('.b').style.opacity = k.t > .13 ? 1 : 0; },
   arrow(o, k) { const w = Math.sin(k.t * 9) * 12, r = (o.rot || 0) * Math.PI / 180; o.e.style.left = `${o.x - 95 - Math.sin(r) * w}px`; o.e.style.top = `${o.y - 95 + Math.cos(r) * w}px`; o.e.style.opacity = k.out; o.e.style.transform = `scale(${back(k.in)})`; },
   ring(o, k) { const s = o.size || 1; o.e.style.left = `${o.x - 190}px`; o.e.style.top = `${o.y - 190}px`; o.e.style.transform = `scale(${s})`; o.e.style.opacity = k.out; o.e.querySelector('ellipse').style.strokeDashoffset = 1 - inOut(p(k.t, 0, .35)); },

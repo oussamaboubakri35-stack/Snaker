@@ -302,6 +302,8 @@ def main():
         buf[i:i + len(s), 0] += s * (1 - pan)
         buf[i:i + len(s), 1] += s * (1 + pan)
     buf = np.tanh(1.5 * buf / (np.percentile(np.abs(buf), 99.7) * 1.6 + 1e-9)) * .82
+    if spec.get("low"):                                    # less bass: phone speakers cannot play it, it only eats the loudness
+        buf -= (1 - 10 ** (spec["low"] / 20)) * np.stack([filt(buf[:, k], "low", 160) for k in (0, 1)], 1)
     if spec.get("voice"):
         with wave.open(spec["voice"]["file"]) as w:       # 48 kHz mono 16 bit
             v = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768

@@ -247,36 +247,57 @@
   {
    "id": "5_3am_salah",
    "scene": "story",
-   "coverAt": 3.6,
+   "coverAt": 4.6,
    "workers": 4,
    "low": -9,
+   "voice": {
+    "file": "story/3am_salah/voice.wav",
+    "gain": 0.9
+   },
    "shots": [
     {
      "clip": "story/3am_salah/frames/s1",
-     "n": 78,
-     "d": 2.6,
+     "n": 88,
+     "d": 2.9333,
      "z": [
       1.0,
       1.08
      ],
-     "words": [
-      "3AM",
-      "SALAH",
-      "YA3MEL",
-      "ATYAB",
-      "BAMBALOUNI",
-      "FEL",
-      "7OUMA"
-     ],
-     "say": [
-      0.1,
-      2.15
+     "lines": [
+      {
+       "words": [
+        [
+         0.22,
+         "3AM"
+        ],
+        [
+         0.46,
+         "SALAH"
+        ],
+        [
+         0.74,
+         "YA3MEL"
+        ],
+        [
+         1.22,
+         "ATYAB"
+        ],
+        [
+         1.58,
+         "BAMBALOUNI"
+        ],
+        [
+         2.06,
+         "FEL 7OUMA"
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s2",
-     "n": 60,
-     "d": 2.0,
+     "n": 70,
+     "d": 2.3333,
      "z": [
       1.02,
       1.12
@@ -290,8 +311,8 @@
     },
     {
      "clip": "story/3am_salah/frames/s3",
-     "n": 120,
-     "d": 4.0,
+     "n": 146,
+     "d": 4.8667,
      "z": [
       1.06,
       1.0
@@ -299,123 +320,186 @@
      "lines": [
       {
        "words": [
-        "30",
-        "SNA",
-        "FI NAFS",
-        "EL BLASA..."
-       ],
-       "say": [
-        0.1,
-        1.6
+        [
+         0.123,
+         "30"
+        ],
+        [
+         0.633,
+         "SNA"
+        ],
+        [
+         0.923,
+         "FI NAFS"
+        ],
+        [
+         1.323,
+         "EL BLASA..."
+        ]
        ]
       },
       {
        "words": [
-        "W EL",
-        "3BED",
-        "TET3ADDA,",
-        "3INEHA",
-        "FEL",
-        "TÉLÉPHONE"
-       ],
-       "say": [
-        1.75,
-        3.7
+        [
+         2.123,
+         "W EL 3BED"
+        ],
+        [
+         2.563,
+         "TET3ADDA,"
+        ],
+        [
+         3.283,
+         "3INEHA"
+        ],
+        [
+         3.683,
+         "FEL TÉLÉPHONE"
+        ]
        ]
       }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s4",
-     "n": 78,
-     "d": 2.6,
+     "n": 71,
+     "d": 2.3667,
      "z": [
       1.0,
       1.06
      ],
-     "words": [
-      "CHADD",
-      "EL BAB",
-      "BECH",
-      "YSAKKER",
-      "LEL",
-      "E5ER",
-      "MARRA..."
-     ],
-     "say": [
-      0.1,
-      2.15
+     "lines": [
+      {
+       "words": [
+        [
+         0.107,
+         "CHADD"
+        ],
+        [
+         0.367,
+         "EL BAB"
+        ],
+        [
+         0.687,
+         "BECH"
+        ],
+        [
+         0.847,
+         "YSAKKER"
+        ],
+        [
+         1.247,
+         "LEL E5ER"
+        ],
+        [
+         1.567,
+         "MARRA..."
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s5",
-     "n": 72,
-     "d": 2.4,
+     "n": 76,
+     "d": 2.5333,
      "z": [
-      1.08,
+      1.06,
       1.0
      ],
      "take": [
       [
        0,
-       1.95
-      ]
-     ],
-     "words": [
-      "W9EF",
-      "3LIH",
-      "WA7ED,",
-      "9ALLOU :",
-      "STANNA !"
-     ],
-     "say": [
-      0.1,
-      1.95
-     ]
-    },
-    {
-     "clip": "story/3am_salah/frames/s6",
-     "n": 96,
-     "d": 3.2,
-     "z": [
-      1.0,
-      1.07
-     ],
-     "take": [
-      [
-       0,
-       1.6
+       0.98
       ]
      ],
      "lines": [
       {
        "words": [
-        "SAWWARLOU",
-        "BAMBALOUNIYA",
-        "WA7DA."
-       ],
-       "say": [
-        0.1,
-        1.45
+        [
+         0.15,
+         "W9EF"
+        ],
+        [
+         0.36,
+         "3LIH"
+        ],
+        [
+         0.6,
+         "WA7ED,"
+        ],
+        [
+         1.08,
+         "9ALLOU :"
+        ],
+        [
+         1.62,
+         "STANNA !"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "story/3am_salah/frames/s6",
+     "n": 99,
+     "d": 3.3,
+     "z": [
+      1.13,
+      1.19
+     ],
+     "pan": [
+      null,
+      [
+       -120,
+       -170
+      ]
+     ],
+     "take": [
+      [
+       0,
+       1.25
+      ]
+     ],
+     "lines": [
+      {
+       "words": [
+        [
+         0.087,
+         "SAWWARLOU"
+        ],
+        [
+         0.527,
+         "BAMBALOUNIYA"
+        ],
+        [
+         1.067,
+         "WA7DA."
+        ]
        ]
       },
       {
        "words": [
-        "10",
-        "SWANI,",
-        "AKAHAW !"
-       ],
-       "say": [
-        1.65,
-        2.7
+        [
+         1.617,
+         "10"
+        ],
+        [
+         2.027,
+         "SWANI,"
+        ],
+        [
+         2.517,
+         "AKAHAW !"
+        ]
        ]
       }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s7",
-     "n": 54,
-     "d": 1.8,
+     "n": 60,
+     "d": 2.0,
      "z": [
       1.0,
       1.03
@@ -434,39 +518,60 @@
        2.041
       ]
      ],
-     "words": [
-      "EL SBA7,",
-      "7ALL",
-      "EL BAB..."
-     ],
-     "say": [
-      0.1,
-      1.35
+     "lines": [
+      {
+       "words": [
+        [
+         0.217,
+         "EL SBA7,"
+        ],
+        [
+         0.917,
+         "7ALL"
+        ],
+        [
+         1.177,
+         "EL BAB..."
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s8",
-     "n": 84,
-     "d": 2.8,
+     "n": 83,
+     "d": 2.7667,
      "z": [
       1.0,
       1.08
      ],
-     "words": [
-      "EL SAFF",
-      "WSEL",
-      "L5ER",
-      "EL CHERI3 !"
-     ],
-     "say": [
-      0.1,
-      2.3499999999999996
+     "lines": [
+      {
+       "words": [
+        [
+         0.167,
+         "EL SAFF"
+        ],
+        [
+         0.607,
+         "WSEL"
+        ],
+        [
+         1.007,
+         "L5ER"
+        ],
+        [
+         1.407,
+         "EL CHERI3 !"
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s9",
-     "n": 60,
-     "d": 2.0,
+     "n": 68,
+     "d": 2.2667,
      "z": [
       1.05,
       1.05
@@ -477,19 +582,25 @@
        1.0
       ]
      ],
-     "words": [
-      "W M3A",
-      "EL 3ACHRA..."
-     ],
-     "say": [
-      0.1,
-      1.55
+     "lines": [
+      {
+       "words": [
+        [
+         0.12,
+         "W M3A"
+        ],
+        [
+         0.38,
+         "EL 3ACHRA..."
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s10",
-     "n": 78,
-     "d": 2.6,
+     "n": 65,
+     "d": 2.1667,
      "z": [
       1.0,
       1.07
@@ -500,53 +611,82 @@
        2.1
       ]
      ],
-     "words": [
-      "5ATER",
-      "KOL",
-      "CHAY",
-      "TBE3 !"
-     ],
-     "say": [
-      0.1,
-      2.15
+     "lines": [
+      {
+       "words": [
+        [
+         0.253,
+         "5ATER"
+        ],
+        [
+         0.583,
+         "KOL"
+        ],
+        [
+         0.813,
+         "CHAY"
+        ],
+        [
+         1.053,
+         "TBE3 !"
+        ]
+       ]
+      }
      ]
     },
     {
      "clip": "story/3am_salah/frames/s11",
-     "n": 114,
-     "d": 3.8,
+     "n": 117,
+     "d": 3.9,
      "z": [
       1.0,
-      1.06
+      1.05
      ],
      "take": [
       [
        0,
-       2.2
+       2.6
       ]
      ],
      "lines": [
       {
        "words": [
-        "EL CLIENT",
-        "MA YA3RAFCH",
-        "CHKOUN",
-        "EL A7SEN..."
-       ],
-       "say": [
-        0.1,
-        1.75
+        [
+         0.177,
+         "EL CLIENT"
+        ],
+        [
+         0.717,
+         "MA YA3RAFCH"
+        ],
+        [
+         1.237,
+         "CHKOUN"
+        ],
+        [
+         1.467,
+         "EL A7SEN..."
+        ]
        ]
       },
       {
        "words": [
-        "YA3RAF",
-        "KEN",
-        "LI YCHOUFOU."
-       ],
-       "say": [
-        2.0,
-        3.2
+        [
+         2.137,
+         "YA3RAF"
+        ],
+        [
+         2.537,
+         "KEN"
+        ],
+        [
+         2.717,
+         "LI"
+        ],
+        [
+         2.867,
+         "YCHOUFOU."
+        ]
        ]
       }
      ]
@@ -555,56 +695,58 @@
    "over": [
     {
      "type": "hook",
-     "t": 2.7,
-     "d": 1.85,
+     "t": 2.993,
+     "d": 2.273,
      "small": "W GHODWA...",
      "big": "YSAKKER ?!",
-     "y": 1070
+     "y": 1070,
+     "lag": 1.087
     },
     {
      "type": "arrow",
-     "t": 4.85,
-     "d": 1.4,
+     "t": 5.567,
+     "d": 1.5,
      "x": 540,
      "y": 560,
      "rot": 0
     },
     {
      "type": "x",
-     "t": 7.5,
-     "d": 1.0,
-     "x": 540,
-     "y": 860
+     "t": 8.95,
+     "d": 1.183,
+     "x": 560,
+     "y": 880
     },
     {
      "type": "flash",
-     "t": 13.6,
+     "t": 15.033333333333333,
      "d": 0.18
     },
     {
      "type": "flash",
-     "t": 14.6,
+     "t": 16.221,
      "d": 0.15
     },
     {
      "type": "rec",
-     "t": 13.7,
-     "d": 3.0,
+     "t": 15.133,
+     "d": 3.15,
      "x": 96,
      "y": 300,
      "count": 10
     },
     {
      "type": "hook",
-     "t": 21.95,
-     "d": 1.4,
+     "t": 24.16,
+     "d": 1.207,
      "small": "",
      "big": "SAKKER ?!",
-     "y": 330
+     "y": 330,
+     "lag": 0
     }
    ],
    "end": {
-    "d": 3.0,
+    "d": 2.7333,
     "small": "Écris",
     "big": "VIDEO",
     "after": "en DM"
@@ -613,20 +755,20 @@
     {
      "t": 0,
      "type": "sizzle",
-     "dur": 2.7,
-     "gain": 1.1
+     "dur": 2.8,
+     "gain": 1.0
     },
     {
      "t": 0,
      "type": "street",
-     "dur": 11.3,
+     "dur": 12.5,
      "gain": 0.5
     },
     {
      "t": 0,
      "type": "oud",
      "f": 146.83,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -640,7 +782,7 @@
      "t": 0.36,
      "type": "oud",
      "f": 185.0,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -654,7 +796,7 @@
      "t": 0.72,
      "type": "oud",
      "f": 196.0,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -668,7 +810,7 @@
      "t": 1.08,
      "type": "oud",
      "f": 220.0,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -682,7 +824,7 @@
      "t": 1.62,
      "type": "oud",
      "f": 196.0,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -696,7 +838,7 @@
      "t": 1.98,
      "type": "oud",
      "f": 185.0,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
@@ -707,267 +849,273 @@
      "pan": 0.12
     },
     {
-     "t": 2.25,
+     "t": 2.3,
      "type": "oud",
      "f": 155.56,
-     "gain": 0.75,
+     "gain": 0.7,
      "pan": -0.1
     },
     {
-     "t": 2.26,
+     "t": 2.31,
      "type": "oud",
      "f": 77.78,
      "gain": 0.35,
      "pan": 0.12
     },
     {
-     "t": 2.6,
+     "t": 2.933,
      "type": "hit",
-     "gain": 0.95
+     "gain": 0.8
     },
     {
-     "t": 3.62,
+     "t": 4.1,
      "type": "hit",
-     "gain": 0.6
+     "gain": 0.9
     },
     {
-     "t": 2.6,
+     "t": 2.933,
      "type": "pad",
-     "dur": 8.8,
+     "dur": 9.766666666666666,
      "notes": [
       146.83,
       220.0,
       293.66
      ],
-     "gain": 0.2
+     "gain": 0.22
     },
     {
-     "t": 3.5,
+     "t": 3.833,
      "type": "piano",
      "f": 587.33,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 4.6,
+     "t": 4.933,
      "type": "piano",
      "f": 440.0,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 5.4,
+     "t": 5.733,
      "type": "piano",
      "f": 523.25,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 6.2,
+     "t": 6.533,
      "type": "piano",
      "f": 466.16,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 7.0,
+     "t": 7.333,
      "type": "piano",
      "f": 440.0,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 7.8,
+     "t": 8.133,
      "type": "piano",
      "f": 392.0,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 8.7,
+     "t": 9.033,
      "type": "piano",
      "f": 440.0,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 9.5,
+     "t": 9.933,
+     "type": "piano",
+     "f": 392.0,
+     "gain": 0.6
+    },
+    {
+     "t": 10.833,
      "type": "piano",
      "f": 311.13,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 10.3,
+     "t": 11.733,
      "type": "piano",
      "f": 293.66,
-     "gain": 0.62
+     "gain": 0.6
     },
     {
-     "t": 6.6,
+     "t": 7.267,
      "type": "whoosh",
      "dur": 0.5,
      "gain": 0.3
     },
     {
-     "t": 7.2,
+     "t": 8.067,
      "type": "whoosh",
      "dur": 0.5,
      "gain": 0.3,
      "pan": 0.4
     },
     {
-     "t": 8.8,
+     "t": 10.333,
      "type": "creak",
-     "dur": 2.1,
+     "dur": 1.9,
      "gain": 0.8
     },
     {
-     "t": 11.2,
+     "t": 12.5,
      "type": "slam",
-     "gain": 1.4
+     "gain": 1.2
     },
     {
-     "t": 12.75,
-     "type": "hit",
-     "gain": 0.5
-    },
-    {
-     "t": 11.4,
-     "type": "riser",
-     "dur": 2.2,
-     "gain": 1.0
-    },
-    {
-     "t": 13.65,
-     "type": "shutter",
-     "gain": 0.8
-    },
-    {
-     "t": 14.6,
-     "type": "shutter",
-     "gain": 0.8
-    },
-    {
-     "t": 15.35,
-     "type": "shutter",
-     "gain": 0.8
-    },
-    {
-     "t": 15.9,
-     "type": "shutter",
-     "gain": 0.8
-    },
-    {
-     "t": 13.6,
+     "t": 14.12,
      "type": "hit",
      "gain": 0.7
     },
     {
-     "t": 13.6,
+     "t": 13.433,
+     "type": "riser",
+     "dur": 1.6,
+     "gain": 0.9
+    },
+    {
+     "t": 15.099,
+     "type": "shutter",
+     "gain": 0.8
+    },
+    {
+     "t": 16.221,
+     "type": "shutter",
+     "gain": 0.8
+    },
+    {
+     "t": 17.079,
+     "type": "shutter",
+     "gain": 0.8
+    },
+    {
+     "t": 17.937,
+     "type": "shutter",
+     "gain": 0.8
+    },
+    {
+     "t": 15.033,
+     "type": "hit",
+     "gain": 0.7
+    },
+    {
+     "t": 15.033,
      "type": "groove",
-     "end": 16.8,
+     "end": 18.333333333333332,
      "bpm": 112,
      "feel": "maqsum",
-     "gain": 1.9
-    },
-    {
-     "t": 16.05,
-     "type": "ding",
-     "gain": 0.4,
-     "f": 1174.7
-    },
-    {
-     "t": 16.8,
-     "type": "creak",
-     "dur": 0.6,
-     "gain": 1.2
-    },
-    {
-     "t": 17.25,
-     "type": "slam",
-     "gain": 1.1
+     "gain": 1.7
     },
     {
      "t": 17.9,
+     "type": "ding",
+     "gain": 0.45,
+     "f": 1174.7
+    },
+    {
+     "t": 18.333,
+     "type": "creak",
+     "dur": 0.6,
+     "gain": 1.1
+    },
+    {
+     "t": 18.733,
+     "type": "slam",
+     "gain": 0.8
+    },
+    {
+     "t": 19.533,
      "type": "hit",
      "gain": 0.55
     },
     {
-     "t": 18.22,
+     "t": 19.867,
      "type": "hit",
-     "gain": 0.8
+     "gain": 0.85
     },
     {
-     "t": 17.3,
+     "t": 19.133,
      "type": "riser",
-     "dur": 1.3,
+     "dur": 1.2,
      "gain": 0.9
     },
     {
-     "t": 18.6,
+     "t": 20.333,
      "type": "hit",
      "gain": 1.0
     },
     {
-     "t": 18.6,
+     "t": 20.333,
      "type": "crowd",
-     "dur": 2.8,
-     "gain": 1.1
+     "dur": 2.7666666666666693,
+     "gain": 1.2
     },
     {
-     "t": 18.6,
+     "t": 20.333,
      "type": "groove",
-     "end": 21.4,
+     "end": 23.1,
      "bpm": 112,
      "feel": "maqsum",
      "gain": 1.9
     },
     {
-     "t": 21.45,
+     "t": 24.16,
      "type": "slam",
      "gain": 1.3
     },
     {
-     "t": 21.45,
+     "t": 24.16,
      "type": "hit",
      "gain": 0.7
     },
     {
-     "t": 21.9,
+     "t": 24.7,
      "type": "sad",
-     "gain": 0.55
+     "gain": 0.6
     },
     {
-     "t": 23.4,
+     "t": 25.367,
      "type": "ding",
      "gain": 0.7,
      "f": 1174.7
     },
     {
-     "t": 23.52,
+     "t": 25.487,
      "type": "ding",
      "gain": 0.5,
      "f": 1568
     },
     {
-     "t": 23.4,
+     "t": 25.367,
      "type": "crowd",
-     "dur": 2.2,
-     "gain": 0.6
+     "dur": 2.166666666666668,
+     "gain": 0.7
     },
     {
-     "t": 23.4,
+     "t": 25.367,
      "type": "groove",
-     "end": 32.199999999999996,
+     "end": 33.666666666666664,
      "bpm": 112,
      "feel": "maqsum",
-     "gain": 1.9
+     "gain": 1.8
     },
     {
-     "t": 29.8,
+     "t": 31.433,
      "type": "hit",
      "gain": 0.8
     },
     {
-     "t": 29.85,
+     "t": 31.483,
      "type": "pop",
      "gain": 0.6
     },
     {
-     "t": 31.9,
+     "t": 33.267,
      "type": "sizzle",
      "dur": 0.9,
      "gain": 0.8
@@ -984,7 +1132,7 @@
      "Storytelling",
      "Concept"
     ],
-    "description": "A 33-second story in Tunisian Derja. Everyone walks past the best doughnuts in the neighbourhood, eyes on their phones, until one short video fills the street. Fiction, characters and shots made with AI."
+    "description": "A 34-second story told in Tunisian Derja. Everyone walks past the best doughnuts in the neighbourhood, eyes on their phones, until one short video fills the street. Fiction, characters and shots made with AI."
    }
   }
  ],

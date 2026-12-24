@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- STYLE 2 "Chat": comedy sketch on a frosted-glass phone chat. The logo gets worse with every message.
+     ITEM: {title, client, status, steps:[{t, say, edit, file}], punch:{t, say, file}, cta}
+     edits available: grow crown fire gold lion phone qr extrude -->
+<style>
+  body { font-family: InterV; background: #0a2a1c; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .glass { background: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,.10)); backdrop-filter: blur(34px) saturate(1.5);
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -2px 2px rgba(255,255,255,.12), inset 2px 0 1px rgba(255,255,255,.18), 0 30px 70px rgba(0,20,10,.35); }
+  #title { position: absolute; left: 70px; right: 110px; top: 226px; font: 800 66px/1.14 InterV; letter-spacing: -1.6px; }
+  #card { position: absolute; left: 70px; width: 880px; top: 420px; height: 590px; border-radius: 56px; padding: 22px; }
+  #art { position: relative; width: 836px; height: 470px; border-radius: 38px; background: #F6F0E4; overflow: hidden; }
+  #art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #file { position: absolute; left: 40px; right: 40px; bottom: 26px; display: flex; justify-content: space-between; font: 600 31px/1 InterV; color: #fff; }
+  #file span:last-child { opacity: .75; font-weight: 500; }
+  #chat { position: absolute; left: 70px; width: 880px; top: 1040px; height: 440px; overflow: hidden; -webkit-mask: linear-gradient(180deg, transparent 0, #000 70px); }
+  #list { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; transform-origin: 0 100%; } .row.me { justify-content: flex-end; transform-origin: 100% 100%; }
+  .b { font: 560 46px/1.2 InterV; letter-spacing: -.6px; padding: 24px 34px 26px; border-radius: 44px 44px 44px 14px; max-width: 760px; color: #fff; }
+  .me .b { background: #52c98f; color: #06281a; border-radius: 44px 44px 14px 44px; box-shadow: inset 0 2px 1px rgba(255,255,255,.5); }
+  .dots { display: flex; gap: 12px; padding: 34px 36px; } .dots i { width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  #cta { position: absolute; left: 70px; width: 880px; top: 1500px; display: none; }
+  #endcard { position: absolute; left: 70px; width: 880px; top: 1262px; height: 210px; border-radius: 52px; display: flex; align-items: center; gap: 34px; padding: 0 44px; font: 800 58px/1.12 InterV; letter-spacing: -1.2px; }
+  #endcard img { height: 132px; }
+</style>
+<div id="stage">
+  <div class="blob" id="b1" style="width:900px;height:900px;background:#1fae6c"></div><div class="blob" id="b2" style="width:760px;height:760px;background:#c7f36a;opacity:.55"></div><div class="blob" id="b3" style="width:900px;height:900px;background:#06583a"></div>
+  <div id="title"></div>
+  <div id="card" class="glass"><div id="art"></div><div id="file"><span id="fname"></span><span id="fver"></span></div></div>
+  <div id="chat"><div id="list"></div></div>
+  <div id="endcard" class="glass"><img src="../assets/snaker_white.svg"><div id="ctat"></div></div>
+</div>
+<script type="module">
+import { $, p, lerp, clamp, outCubic, outExpo, back, show, el, assetsReady, rng } from './lib.js';
+const I = window.ITEM, P = I.punch; window.DURATION = I.duration;
+$('#title').innerHTML = I.title; $('#ctat').innerHTML = I.cta;
+const NS = 'viewBox="0 0 836 470"';
+const flame = (x, h, c) => `<path fill="${c}" d="M${x - 62} 470C${x - 70} ${470 - h * .4} ${x - 22} ${470 - h * .5} ${x - 14} ${470 - h}C${x + 22} ${470 - h * .72} ${x + 66} ${470 - h * .5} ${x + 62} 470Z"/>`;
+$('#art').innerHTML = `<svg ${NS}><defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".3" stop-color="#ffe58a"/><stop offset=".5" stop-color="#c78a10"/><stop offset=".72" stop-color="#fff3b8"/><stop offset="1" stop-color="#9a6500"/></linearGradient>
+  <linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b0a0a"/><stop offset="1" stop-color="#120303"/></linearGradient></defs>
+  <rect id="bg2" width="836" height="470" fill="url(#gbg)"/>
+  <g id="fire"></g>
+  <g id="lionL"><text font-size="170" x="118" y="300" text-anchor="middle">🦁</text></g><g id="lionR"><text font-size="170" x="718" y="300" text-anchor="middle">🦁</text></g>
+  <g id="ext"></g>
+  <g id="mk"></g>
+  <g id="crown"><path d="M-92 40V-34l46 34L0-62l46 62 46-34v74Z" fill="#F4B728" stroke="#9a6500" stroke-width="6" stroke-linejoin="round"/><circle cx="-92" cy="-42" r="11" fill="#e2231a"/><circle cx="0" cy="-70" r="12" fill="#e2231a"/><circle cx="92" cy="-42" r="11" fill="#e2231a"/></g>
+  <g id="phone"><rect x="24" y="398" width="560" height="58" fill="#e2231a"/><text x="42" y="441" font-family="Anton" font-size="42" fill="#ffee32">TEL: 00 000 000  (WhatsApp)</text></g>
+  <g id="qr"></g></svg>`;
+// the clean mark: a medina door with a coffee bean (Medina Roast, from ../logos)
+const mark = (a, b) => `<g transform="scale(.40) translate(-500 -530)"><path d="M270 840V589.7A280 280 0 1 1 730 589.7V840Z" fill="none" stroke="${a}" stroke-width="16"/><path d="M320 840V573.2A230 230 0 1 1 680 573.2V840Z" fill="${a}"/><g transform="translate(500 560) rotate(-18)"><ellipse rx="96" ry="148" fill="${b}"/><path d="M-6-138C52-62-52 58 6 138" fill="none" stroke="${a}" stroke-width="24" stroke-linecap="round"/></g><rect x="250" y="832" width="500" height="16" fill="${a}"/></g>`;
+const r = rng(4); let q = '<rect x="650" y="292" width="164" height="164" fill="#fff"/>';
+for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) { const f = (a, b) => x >= a && x < a + 4 && y >= b && y < b + 4; const eye = f(0, 0) || f(9, 0) || f(0, 9);
+  const on = eye ? !((x % 9 === 1 || x % 9 === 2) && (y % 9 === 1 || y % 9 === 2)) : r() > .5; if (on) q += `<rect x="${660 + x * 11}" y="${302 + y * 11}" width="11.4" height="11.4" fill="#111"/>`; }
+$('#qr').innerHTML = q;
+const at = Object.fromEntries(I.steps.filter((s) => s.edit).map((s) => [s.edit, s.t + .42])), on = (k, t) => (at[k] !== undefined && t >= at[k] && t < P.t + .45 ? t - at[k] : -1);
+// chat rows
+const rows = [{ t: -1, who: 'c', say: I.first }, ...I.steps.map((s) => ({ t: s.t, who: s.me ? 'm' : 'c', say: s.say })), { t: P.dots, end: P.t, who: 'c', dots: 1 }, { t: P.t, who: 'c', say: P.say }];
+for (const x of rows) { x.e = el('div', 'row' + (x.who === 'm' ? ' me' : ''), x.dots ? '<div class="b glass dots"><i></i><i></i><i></i></div>' : `<div class="b ${x.who === 'c' ? 'glass' : ''}">${x.say}</div>`, $('#list')); }
+window.seek = (t) => {
+  const m = t * .5;
+  $('#b1').style.transform = `translate(${-200 + 90 * Math.sin(m)}px,${120 + 80 * Math.cos(m * .8)}px)`; $('#b2').style.transform = `translate(${560 + 80 * Math.cos(m)}px,${900 + 120 * Math.sin(m * .9)}px)`; $('#b3').style.transform = `translate(${200 + 60 * Math.sin(m * 1.2)}px,${1250 + 60 * Math.cos(m)}px)`;
+  const back2 = t >= P.t + .45, chaos = back2 ? 0 : clamp(I.steps.filter((s) => s.edit && t >= s.t + .42).length / 8);
+  // artwork
+  const g = (k) => on(k, t), A = (id, k, f) => { const d = g(k), e = $(id); show(e, d >= 0); if (d >= 0) f(e, d); };
+  const gold = g('gold') >= 0, ext = g('extrude'), big = g('grow') >= 0 ? lerp(1, 1.34, back(p(g('grow'), 0, .3), 3)) : 1;
+  const wob = ext >= 0 ? 10 * Math.sin(ext * 7) : 0, sq = back2 ? back(p(t, P.t + .45, .3), 1.2) : 1;
+  const mk = $('#mk'), key = gold ? 'g' : 'n'; if (mk.dataset.k !== key) { mk.dataset.k = key; mk.innerHTML = gold ? mark('url(#gold)', '#4a0d0d') : mark('#0F4C8A', '#F6F0E4'); }
+  const y = 235 + (g('crown') >= 0 ? 26 : 0), tf = `translate(418 ${y}) rotate(${wob}) scale(${big * (back2 ? lerp(.7, 1, sq) : 1)})`; mk.setAttribute('transform', tf);
+  const ex = $('#ext'); show(ex, ext >= 0); if (ext >= 0) { if (!ex.innerHTML) ex.innerHTML = Array.from({ length: 9 }, (_, i) => `<g class="x">${mark('#7a3d00', '#7a3d00')}</g>`).join(''); const n = outExpo(p(ext, 0, .3)); [...ex.children].forEach((c, i) => c.setAttribute('transform', `translate(${418 + (9 - i) * 4 * n} ${y + (9 - i) * 4 * n}) rotate(${wob}) scale(${big})`)); }
+  $('#bg2').style.opacity = g('gold') >= 0 ? 1 : g('fire') >= 0 ? .0 : 0;
+  A('#crown', 'crown', (e, d) => e.setAttribute('transform', `translate(418 ${lerp(-120, 74, outCubic(p(d, 0, .22)))}) rotate(${wob + 14 * Math.sin(d * 18) * Math.exp(-d * 5)}) scale(1.02)`));
+  A('#fire', 'fire', (e, d) => { const k = back(p(d, 0, .35)); const f = (x, h, c, s) => flame(x, Math.max(10, h * k * (1 + .13 * Math.sin(t * 17 + s))), c); let o = ''; for (let i = 0; i < 9; i++) o += f(20 + i * 100, 300 + 60 * ((i * 7) % 3), '#d8261a', i); for (let i = 0; i < 9; i++) o += f(60 + i * 95, 190 + 50 * ((i * 5) % 3), '#ff7a1a', i + 4); for (let i = 0; i < 9; i++) o += f(24 + i * 102, 95 + 34 * ((i * 4) % 3), '#ffd23c', i + 9); e.innerHTML = o; });
+  A('#lionL', 'lion', (e, d) => e.setAttribute('transform', `translate(${lerp(-260, 0, back(p(d, 0, .3)))} ${6 * Math.sin(t * 9)})`)); A('#lionR', 'lion', (e, d) => e.setAttribute('transform', `translate(${lerp(260, 0, back(p(d, 0, .3)))} ${6 * Math.cos(t * 9)})`));
+  A('#phone', 'phone', (e, d) => e.setAttribute('transform', `translate(${lerp(-600, 0, outExpo(p(d, 0, .3)))} 0)`));
+  A('#qr', 'qr', (e, d) => { const k = back(p(d, 0, .22), 3); e.setAttribute('transform', `translate(${732 * (1 - k)} ${374 * (1 - k)}) scale(${k})`); });
+  // card reaction: a kick on each edit, constant shake at peak chaos
+  const last = Math.max(-9, ...Object.values(at).filter((x) => x <= t)), kick = Math.exp(-(t - last) * 9), sh = back2 ? 0 : chaos > .85 ? 5 : 0;
+  $('#card').style.transform = `translate(${sh * Math.sin(t * 71)}px,${sh * Math.cos(t * 63) + (back2 ? 0 : 14 * kick)}px) scale(${1 + (back2 ? 0 : .022 * kick)})`;
+  const cur = back2 ? P : [...I.steps].reverse().find((s) => s.file && t >= s.t + .42); $('#fname').textContent = cur?.file || I.file; $('#fver').textContent = cur?.note || I.note;
+  // chat
+  for (const x of rows) { const vis = t >= x.t && !(x.end && t >= x.end); x.e.style.display = vis ? 'flex' : 'none'; if (!vis) continue; const k = back(p(t, x.t, .24), 1.6); x.e.style.transform = `scale(${lerp(.7, 1, k)})`; x.e.style.opacity = p(t, x.t, .08); x.e.style.marginBottom = `${lerp(-90, 0, outCubic(p(t, x.t, .18)))}px`; if (x.dots) [...x.e.querySelectorAll('i')].forEach((d, i) => (d.style.opacity = .35 + .65 * Math.max(0, Math.sin(t * 9 - i * .9)))); }
+  if (t >= I.ctaAt) for (const x of rows.slice(0, -1)) x.e.style.display = 'none';
+  const E = $('#endcard'), k = back(p(t, I.ctaAt, .35), 1.3); show(E, t >= I.ctaAt); E.style.transform = `translateY(${lerp(260, 0, k)}px)`; $('#chat').style.transform = `translateY(${lerp(0, -232, outCubic(p(t, I.ctaAt, .3)))}px)`;
+};
+const c = (t, type, o = {}) => ({ t, type, ...o });
+const peak = P.dots - .1;
+window.CUES = [c(0, 'pop', { gain: .8 }), { type: 'groove', t: 0, end: peak, bpm: 125, feel: 'funny' }];
+let n = 0; for (const s of I.steps) { CUES.push(c(s.t, 'pop', { pitch: s.me ? 5 : 0, gain: .8 })); if (s.edit) { CUES.push(c(s.t + .34, 'whoosh', { dur: .25, gain: .35 }), c(s.t + .42, s.edit === 'gold' ? 'ding' : 'hit', { gain: .4 + .05 * n }), c(s.t + .42, 'pop', { pitch: 3 + 2 * n, gain: .7 })); n++; } }
+CUES.push(c(peak - 1.0, 'riser', { dur: 1.0, gain: .9 }), c(P.t, 'pop', { gain: 1 }), c(P.t + .45, 'sad', { gain: 1 }), c(I.ctaAt, 'whoosh', { dur: .3, gain: .5 }), c(I.ctaAt + .12, 'ding', { gain: .45 }));
+window.ready = assetsReady();
+</script>

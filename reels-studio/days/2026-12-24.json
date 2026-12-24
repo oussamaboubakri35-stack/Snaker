@@ -1,0 +1,305 @@
+{
+ "date": "2026-12-24",
+ "reels": [
+  {
+   "id": "1_avant_apres",
+   "scene": "beforeafter",
+   "coverAt": 2.1,
+   "hook": "Nafs<br>el 7anout.",
+   "reveal": "Chouf<br><b>el far9.</b>",
+   "shots": [
+    {
+     "before": "rimontada/photos/storefront_front.jpg",
+     "after": "rimontada/mockups/storefront_after.jpg",
+     "focus": [
+      0.52,
+      0.42,
+      0.42
+     ]
+    },
+    {
+     "before": "rimontada/photos/interior_wall.jpg",
+     "after": "rimontada/mockups/interior_after.jpg",
+     "focus": [
+      0.54,
+      0.45,
+      0.33
+     ],
+     "text": "El 7it <b>zeda.</b>",
+     "over": 230
+    }
+   ],
+   "closeups": [
+    {
+     "img": "rimontada/mockups/storefront_after.jpg",
+     "focus": [
+      0.51,
+      0.32,
+      0.42
+     ],
+     "zoom": 1.5,
+     "text": "L'enseigne"
+    },
+    {
+     "img": "rimontada/mockups/storefront_after.jpg",
+     "focus": [
+      0.27,
+      0.5,
+      0.36
+     ],
+     "zoom": 1.45,
+     "text": "El menu"
+    }
+   ],
+   "extra": [
+    {
+     "img": "rimontada/packaging/packaging_hero.png",
+     "focus": [
+      0.3,
+      0.62,
+      0.4
+     ],
+     "zoom": 1.0
+    },
+    {
+     "img": "rimontada/packaging/packaging_bag.png",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0
+    }
+   ],
+   "extraText": "W el<br><b>packaging.</b>",
+   "end": "W 7anoutek<br><b>enti?</b>",
+   "cta": "Ab3ath AVANT fel DM",
+   "tag": "Concept design",
+   "caption": "Nafs el 7anout, nafs el blasa. Chouf el far9 👀\nEnseigne, menu, 7it w packaging (concept design).\n3andek 7anout? Ab3ath AVANT fel DM m3a taswira mte3 el wajha.\n#tunisie #logo #branding #enseigne #snaker",
+   "site": {
+    "title": "Rimontada: before and after",
+    "category": "video",
+    "description": "One shop, two looks. A slider wipes the old sign away on the beat, then the menu panels, the wall and the packaging. Real photos, concept design.",
+    "tags": [
+     "Reel 9:16",
+     "Before / after",
+     "Sound design",
+     "Concept"
+    ],
+    "client": "Rimontada Fast Food"
+   }
+  },
+  {
+   "id": "2_client_simple",
+   "scene": "chat",
+   "coverAt": 8.4,
+   "duration": 13.2,
+   "ctaAt": 11.9,
+   "title": "Ki el client y9ollek:<br>“n7eb 7aja simple” 🙂",
+   "first": "N7eb logo simple 🙂",
+   "file": "logo.svg",
+   "note": "v1",
+   "steps": [
+    {
+     "t": 1.3,
+     "say": "Mezyen! Ama akber chwaya",
+     "edit": "grow",
+     "file": "logo_v2.svg",
+     "note": "v2"
+    },
+    {
+     "t": 2.6,
+     "say": "Zid couronne 👑",
+     "edit": "crown",
+     "file": "logo_v5.svg",
+     "note": "v5"
+    },
+    {
+     "t": 3.7,
+     "say": "W ennar 🔥",
+     "edit": "fire",
+     "file": "logo_v9.svg",
+     "note": "v9"
+    },
+    {
+     "t": 4.7,
+     "say": "El kol bel dheb ✨",
+     "edit": "gold",
+     "file": "logo_FINAL.svg",
+     "note": "v14"
+    },
+    {
+     "t": 5.6,
+     "say": "Zid zouz sbou3a 🦁🦁",
+     "edit": "lion",
+     "file": "logo_FINAL_2.svg",
+     "note": "v18"
+    },
+    {
+     "t": 6.4,
+     "say": "W noumrou el téléphone",
+     "edit": "phone",
+     "file": "logo_FINAL_FINAL.svg",
+     "note": "v22"
+    },
+    {
+     "t": 7.1,
+     "say": "W QR code",
+     "edit": "qr",
+     "file": "logo_FINAL_vrai.svg",
+     "note": "v25"
+    },
+    {
+     "t": 7.7,
+     "say": "W ykoun 3D!!",
+     "edit": "extrude",
+     "file": "logo_FINAL_vrai_3D.svg",
+     "note": "v27"
+    }
+   ],
+   "punch": {
+    "dots": 9.2,
+    "t": 10.2,
+    "say": "Taw rajja3li el loula 🙂",
+    "file": "logo.svg",
+    "note": "v1"
+   },
+   "cta": "Tag el client hedha 😂",
+   "caption": "V27 w rja3na lel v1 🙂\nTag el client hedha, walla sa7bek el designer 😂\n#designer #tunisie #logo #graphicdesign #snaker",
+   "site": {
+    "title": "“Something simple”: client sketch",
+    "category": "motion",
+    "description": "A comedy reel told in a chat: a clean logo collects a crown, fire, gold, two lions and a QR code, then goes back to version 1.",
+    "tags": [
+     "Reel 9:16",
+     "Comedy",
+     "Glass UI",
+     "Concept"
+    ],
+    "client": "Snaker"
+   }
+  },
+  {
+   "id": "3_logo_flou",
+   "scene": "explainer3d",
+   "coverAt": 2.0,
+   "lines": [
+    {
+     "t": 0,
+     "html": "3lech el logo mte3ek yban <s>flou?</s>"
+    },
+    {
+     "t": 2.3,
+     "html": "El PNG ma3moul bel mrabba3at."
+    },
+    {
+     "t": 5.2,
+     "html": "Tkabbrou?<br><s>Yetkassar.</s>"
+    },
+    {
+     "t": 6.7,
+     "html": "El SVG?<br><em>5tout.</em>"
+    },
+    {
+     "t": 9.2,
+     "html": "Kabbrou 9ad ma t7eb. <em>Yo93od ndhif.</em>"
+    },
+    {
+     "t": 11.6,
+     "html": "Otlob dima<br>el <em>SVG.</em>"
+    }
+   ],
+   "cta": "Save 9bal ma totlob logo",
+   "caption": "El PNG ma3moul bel mrabba3at, el SVG bel 5tout.\nKi totlob logo, otlob el SVG m3ah: enseigne, t-shirt, karhba… kol chay yo93od ndhif.\nSave el video 📌\n#logo #svg #tunisie #business #snaker",
+   "site": {
+    "title": "Why is your logo blurry?",
+    "category": "motion",
+    "description": "A 14-second 3D explainer. A PNG logo breaks into blocks when you enlarge it; the SVG version is drawn as a line and stays sharp.",
+    "tags": [
+     "Reel 9:16",
+     "3D",
+     "Explainer",
+     "Concept"
+    ],
+    "client": "Snaker"
+   }
+  },
+  {
+   "id": "4_logo_14_blasa",
+   "scene": "tickcut",
+   "coverAt": 0.05,
+   "l1": "Logo wa7ed.",
+   "l2": "{n} blasa.",
+   "cta": "Win t7eb tchouf logo mte3ek?",
+   "caption": "Logo wa7ed, 14 blasa.\nEnti, win t7eb tchouf logo mte3ek? Ekteb fel commentaires 👇\n#logo #branding #tunisie #motiondesign #snaker",
+   "site": {
+    "title": "One logo, 14 places",
+    "category": "motion",
+    "description": "The Snaker mark stays locked in the centre while the world around it changes on a slowing tick: icon, sign, website, cup, box. It loops.",
+    "tags": [
+     "Reel 9:16",
+     "Loop",
+     "Brand system",
+     "Concept"
+    ],
+    "client": "Snaker"
+   }
+  }
+ ],
+ "posts": [
+  {
+   "id": "post_glass_pack",
+   "scene": "glasspost",
+   "words": [
+    "LOGO",
+    "MOTION",
+    "POSTS"
+   ],
+   "rows": [
+    [
+     480,
+     330
+    ],
+    [
+     790,
+     250
+    ],
+    [
+     1040,
+     190
+    ]
+   ],
+   "tint": [
+    "#0fae69",
+    "#07804b",
+    "#053d28"
+   ],
+   "glows": [
+    [
+     930,
+     140,
+     620,
+     "#c7f36acc"
+    ],
+    [
+     80,
+     900,
+     560,
+     "#19d98acc"
+    ]
+   ],
+   "turn": [
+    -0.08,
+    -0.42,
+    0.05
+   ],
+   "items": [
+    "Pack Logo",
+    "+ logo animé",
+    "+ 3 posts"
+   ],
+   "date": "7atta 31/12",
+   "cta": "DM “2027”",
+   "caption": "Pack fin d'année 🎁\nLogo + logo animé + 3 posts.\nL'offre tsakkar 31/12. Ab3ath “2027” fel DM.\n#logo #tunisie #branding #snaker"
+  }
+ ]
+}

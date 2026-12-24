@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- STYLE 1 "Split": real photos, hard cuts on a 120 BPM beat, a slider that teases before it reveals.
+     ITEM: {hook, reveal, shots:[{before, after, focus:[x,y,screenY], text, over: px the photo may slide up}], closeups:[{img, focus, zoom}], extra:[{img, focus, zoom}], extraText, end, cta, tag} -->
+<style>
+  .ph { position: absolute; inset: 0; background-repeat: no-repeat; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,9,.62) 0%, rgba(8,8,9,0) 24%, rgba(8,8,9,0) 46%, rgba(8,8,9,.86) 78%, #080809 91%); }
+  .big { position: absolute; left: 70px; right: 130px; bottom: 430px; font: 400 176px/1.02 Anton; text-transform: uppercase; letter-spacing: -.5px; color: #fff; }
+  .big b { font-weight: 400; color: #F4B728; }
+  .tag { position: absolute; left: 70px; top: 236px; font: 700 34px/1 Schibsted; padding: 16px 24px; background: #fff; color: #0c0c0d; }
+  .tag.on { background: #F4B728; }
+  .concept { position: absolute; right: 70px; top: 236px; font: 700 34px/1 Schibsted; padding: 16px 24px; color: #fff; background: rgba(8,8,9,.72); }
+  #line { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #fff; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+  #knob { position: absolute; top: 960px; left: 50%; width: 116px; height: 116px; margin: -58px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  #lineh { position: absolute; left: 0; right: 0; height: 8px; margin-top: -4px; background: #fff; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+  #end { position: absolute; inset: 0; }
+  #end .cta { position: absolute; left: 70px; top: 1290px; font: 900 58px/1 Schibsted; color: #0c0c0d; background: #F4B728; padding: 26px 34px; }
+  #end .by { position: absolute; left: 70px; top: 236px; display: flex; gap: 22px; align-items: center; font: 900 46px/1 Schibsted; }
+  #end .by img { height: 92px; }
+</style>
+<div id="stage">
+  <div class="ph" id="A"></div><div class="ph" id="B"></div><div class="shade"></div>
+  <div id="line"><div id="knob"><svg width="62" height="40" viewBox="0 0 62 40" fill="none" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5 5 20l15 15M42 5l15 15-15 15"/></svg></div></div>
+  <div id="lineh"></div>
+  <div class="tag" id="tag"></div><div class="concept" id="concept"></div>
+  <div class="big" id="txt"></div>
+  <div id="end"><div class="by"><img src="../assets/snaker.svg">Snaker</div><div class="cta"></div></div>
+</div>
+<script type="module">
+import { $, p, lerp, outExpo, outCubic, inOut, back, show, loadImg, assetsReady } from './lib.js';
+const I = window.ITEM, R = '../../';
+const [s1, s2] = I.shots;
+// beat grid 0.5 s: hook 0-1.5 | tease+reveal 1.5-3 | closeups 3-5 | wall 5-7 | extra 7-8.5 | end 8.5-10.5
+window.DURATION = 10.5;
+const W = 1080, H = 1920, size = {};
+function put(e, img, focus, zoom, over = 0) {                      // cover-fit photo, focus point kept at screen centre
+  const { w, h } = size[img], s = Math.max(W / w, H / h) * zoom;
+  const x = Math.min(0, Math.max(W - w * s, W / 2 - focus[0] * w * s)), y = Math.min(0, Math.max(H - h * s - over, H * (focus[2] ?? .5) - focus[1] * h * s));
+  e.style.backgroundImage = `url(${R + img})`; e.style.backgroundSize = `${w * s}px ${h * s}px`; e.style.backgroundPosition = `${x}px ${y}px`;
+}
+function text(html, t, at, out = 99) {
+  const e = $('#txt'); if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+  const k = at === 0 ? 1 : back(p(t, at, .2), 1.4), o = p(t, out, .12);
+  e.style.transform = `translateY(${lerp(70, 0, k)}px)`; e.style.opacity = Math.min(1, p(t, at, .08) + (at === 0 ? 1 : 0)) * (1 - o);
+}
+window.seek = (t) => {
+  const A = $('#A'), B = $('#B'), line = $('#line'), lh = $('#lineh'), tag = $('#tag');
+  show(line, false); show(lh, false); show(B, false); show($('#end'), false); show(tag, true); show($('#concept'), true); show($('#txt'), true);
+  B.style.clipPath = 'none'; let after = false;
+  if (t < 3) {
+    const z = lerp(1.0, 1.09, inOut(p(t, 0, 3))) + .05 * (1 - outExpo(p(t, 1.5, .5))) * (t >= 1.5);
+    put(A, s1.before, s1.focus, z); put(B, s1.after, s1.focus, z);
+    // slider: idle nudge at 0.9 s (a reason to keep watching), then tease to 45 %, back, and through
+    let x = 0;
+    if (t < 1.5) x = .10 * Math.sin(Math.PI * p(t, .85, .5)) ** 2;
+    else if (t < 2.0) x = lerp(0, .62, outCubic(p(t, 1.5, .42)));
+    else if (t < 2.4) x = lerp(.62, .3, inOut(p(t, 2.0, .38)));
+    else x = lerp(.3, 1.02, outExpo(p(t, 2.4, .5)));
+    show(B, true); show(line, x > .002 && x < 1); B.style.clipPath = `inset(0 ${(1 - x) * 100}% 0 0)`; line.style.left = `${x * W}px`;
+    after = x > .5;
+    t < 1.5 ? text(I.hook, t, 0, 1.42) : text(I.reveal, t, 1.5);
+  } else if (t < 5) {
+    const i = Math.min(I.closeups.length - 1, Math.floor((t - 3) / (2 / I.closeups.length))), c = I.closeups[i], d = 2 / I.closeups.length;
+    put(A, c.img, c.focus, c.zoom * lerp(1.0, 1.1, p(t, 3 + i * d, d)) ); after = true;
+    text(c.text || I.reveal, t, c.text ? 3 + i * d : 1.5);
+  } else if (t < 7) {
+    const z = lerp(1.02, 1.12, p(t, 5, 2)), y = t < 5.75 ? 0 : outExpo(p(t, 5.75, .55)) * 1.02;
+    put(A, s2.before, s2.focus, z, s2.over); put(B, s2.after, s2.focus, z, s2.over); show(B, true);
+    B.style.clipPath = `inset(0 0 ${(1 - y) * 100}% 0)`; show(lh, y > .002 && y < 1); lh.style.top = `${y * H}px`; after = y > .5;
+    text(s2.text, t, 5);
+  } else if (t < 8.5) {
+    const d = 1.5 / I.extra.length, i = Math.min(I.extra.length - 1, Math.floor((t - 7) / d)), c = I.extra[i];
+    put(A, c.img, c.focus, c.zoom * lerp(1.12, 1.0, outCubic(p(t, 7 + i * d, d)))); after = true; show(tag, false);
+    text(I.extraText, t, 7);
+  } else {
+    put(A, s1.after, s1.focus, lerp(1.16, 1.0, inOut(p(t, 8.5, 2)))); after = true;
+    show($('#end'), true); show(tag, false); text(I.end, t, 8.5);
+    const k = back(p(t, 9, .28)); $('#end .cta').style.transform = `scale(${lerp(.6, 1, k)})`; $('#end .cta').style.transformOrigin = '0 50%'; $('#end .cta').style.opacity = p(t, 9, .06);
+  }
+  $('#txt').style.bottom = t >= 8.5 ? '660px' : '430px';
+  tag.textContent = after ? 'Ba3d' : '9bal'; tag.className = 'tag' + (after ? ' on' : '');
+};
+const c = (t, type, o = {}) => ({ t, type, ...o });
+window.CUES = [c(0, 'hit', { gain: .55 }), c(0, 'pad', { dur: 2.4, notes: [110, 164.8, 220], gain: 1.2 }), c(.85, 'whoosh', { dur: .4, gain: .3 }), c(.6, 'riser', { dur: .9, gain: .8 }),
+  c(1.42, 'whoosh', { gain: .9 }), c(1.98, 'whoosh', { dur: .35, gain: .6 }), c(2.36, 'whoosh', { gain: 1 }), c(2.5, 'hit', { gain: .8 }),
+  { type: 'groove', t: 3, end: 8.5, bpm: 120, feel: 'house' }, c(5.7, 'whoosh', { gain: 1 }), c(6.0, 'hit', { gain: .6 }), c(7.9, 'riser', { dur: .6, gain: .7 }),
+  c(8.5, 'hit', { gain: 1 }), c(8.5, 'pad', { dur: 2, notes: [110, 138.6, 164.8], gain: 1.2 }), c(9.0, 'pop', { gain: .9 }), c(10.05, 'whoosh', { dur: .44, gain: .5 })];
+window.ready = (async () => {
+  const all = [...I.shots.flatMap((s) => [s.before, s.after]), ...I.closeups.map((x) => x.img), ...I.extra.map((x) => x.img)];
+  await Promise.all(all.map(async (f) => { const i = await loadImg(R + f); size[f] = { w: i.naturalWidth, h: i.naturalHeight }; }));
+  $('#concept').textContent = I.tag; $('#end .cta').textContent = I.cta; await assetsReady();
+})();
+</script>

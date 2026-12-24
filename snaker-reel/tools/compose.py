@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from timeline import CAP, DEFLATE, DURATION, FPS, GROW, LETTERS, NFRAMES, SIGN, VOICE, clamp, ease, spring
+from timeline import CAP, DEFLATE, DURATION, FPS, GROW, LANG, LETTERS, NFRAMES, SIGN, VOICE, clamp, ease, spring
 
 cv2.setNumThreads(1)                                         # before any cv2 call: its thread pool does not survive a fork
 W, H = 1080, 1920
@@ -22,7 +22,7 @@ timing = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
 WHITE, RED, YEL = (255, 252, 244), (255, 84, 66), (255, 211, 63)
 
 # block: (first voice line, last voice line, hide time, top y, [(text, size, colour)], options)
-BLOCKS = [
+BLOCKS = {"en": [
     (0, 0, 2.80, 236, [("Snaker! I don't want", 66, WHITE), ("my brand looking", 98, WHITE), ("cheap", 128, RED)], {"ghost": True}),
     (1, 1, 3.92, 330, [("So, please:", 112, WHITE)], {}),
     (2, 2, 5.98, 290, [("Pick", 70, WHITE), ("one font.", 128, WHITE)], {}),
@@ -37,7 +37,22 @@ BLOCKS = [
     (12, 12, 26.34, 500, [("Design and video,", 64, WHITE), ("without the cheap look.", 64, WHITE)], {}),
     (13, 13, 99, 560, [("Comment", 150, WHITE)], {}),
     (14, 14, 99, 1330, [("and I\u2019ll send you", 62, WHITE), ("the full checklist", 100, WHITE), ("6 of 20 shown here", 50, YEL)], {}),
-]
+], "tn": [
+    (0, 0, 2.80, 236, [("Snaker! Ma n7ebbech", 66, WHITE), ("el brand mte3i yodhher", 82, WHITE), ("r5is", 132, RED)], {"ghost": True}),
+    (1, 1, 3.96, 330, [("Y3aychek:", 112, WHITE)], {}),
+    (2, 2, 6.02, 290, [("A5tar", 70, WHITE), ("5att wa7ed.", 128, WHITE)], {}),
+    (3, 3, 8.40, 290, [("Zouz alwen.", 124, WHITE), ("Mouch sab3a.", 76, WHITE)], {}),
+    (4, 4, 10.60, 300, [("Jarreb el logo", 118, WHITE), ("s8ir.", 56, WHITE)], {}),
+    (5, 5, 13.04, 290, [("3omrek ma tekteb", 70, WHITE), ("\u201cEs-soum fel DM.\u201d", 100, WHITE)], {}),
+    (6, 6, 15.28, 290, [("7ott captions", 118, WHITE), ("fi kol reel.", 76, WHITE)], {}),
+    (7, 7, 17.62, 262, [("W 5alli", 62, WHITE), ("nafs el look,", 124, WHITE), ("fi kol blasa.", 76, WHITE)], {}),
+    (8, 8, 19.10, 290, [("W ahamm", 70, WHITE), ("7aja,", 122, WHITE)], {}),
+    (9, 9, 21.20, 214, [("kabber", 72, WHITE), ("EL LOGO!", 118, YEL)], {"grow": 1}),
+    (10, 10, 23.10, 290, [("Nfadlek.", 124, WHITE), ("Barbi la.", 76, WHITE)], {}),
+    (12, 12, 26.34, 500, [("Tasmim w video,", 64, WHITE), ("men 8ir el look er-r5is.", 64, WHITE)], {}),
+    (13, 13, 99, 560, [("Ekteb", 150, WHITE)], {}),
+    (14, 14, 99, 1330, [("fi commentaire, w nab3athlek", 58, WHITE), ("el lista kemla", 100, WHITE), ("6 men 20 houni", 50, YEL)], {}),
+]}[LANG]
 
 
 def sprite(word, size, colour):
@@ -77,7 +92,7 @@ def layout():
                     t = a + (b - a) * n / tot * .96 - .04
                     n += len(w) + 1
                 items.append(dict(spr=sprite(w, s, c), x=x, y=rows[li], t=t, hide=hide, opt=opt, size=s, word=w,
-                                  ghost=opt.get("ghost"), red=c == RED))
+                                  ghost=opt.get("ghost"), red=c == RED, yellow=c == YEL))
                 x += f.getlength(w) + sp
     return items
 
@@ -153,9 +168,11 @@ def frame(i):
         if t < t0:
             continue
         sc = 1.0
-        if it["opt"].get("grow") and it["word"].startswith("BIG"):
+        if it["opt"].get("grow") and it["yellow"]:
             sc = 1 + .16 * spring(t, GROW[1], 3, 8) + .26 * spring(t, GROW[2], 3, 7)
-        blend(img, it["spr"], it["x"], it["y"] + 16 * (1 - u) + (22 * (sc - 1) * 2), u * fade, 9 * (1 - u) + 5 * (1 - fade), sc)
+        wide = it["spr"][0].shape[1] / 2 - it["spr"][3]
+        x = it["x"] + (it["x"] + wide - W / 2) * (sc - 1)         # a growing line spreads from its centre
+        blend(img, it["spr"], x, it["y"] + 16 * (1 - u) + (22 * (sc - 1) * 2), u * fade, 9 * (1 - u) + 5 * (1 - fade), sc)
     img = img + grain[i % 5]
     return np.clip(img, 0, 255).astype(np.uint8).tobytes()
 

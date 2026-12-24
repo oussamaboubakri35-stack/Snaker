@@ -21,6 +21,7 @@ the shape in 3D is the real one.
 | `tools/build_scene.py` | The set, props, light and camera, as a Blender file |
 | `tools/render_frames.py` | Renders the frames, and skips those already done |
 | `tools/make_voice.py` | The AI voice (Kokoro-82M, Apache-2.0), run locally |
+| `tools/split_voice.py` | Cuts one long voice recording into lines and fits them to the video |
 | `tools/make_sound.py` | Sound effects, and the mix with the voice |
 | `tools/compose.py` | Captions, color and the final MP4 |
 | `tools/make_checklist.py` | The checklist page, to print to PDF |
@@ -40,3 +41,14 @@ The 3D render takes most of the time: about 4 to 6 seconds per frame on 4 CPU co
 - **Another voice:** download another `<voice>.bin` from the same model page and pass its name to `make_voice.py`.
 - **Your own voice:** record `v00.wav` to `v14.wav`, one per line of `VOICE`, and pass that folder to `make_sound.py`.
 - **Colors of the set and props:** the `mat(...)` lines at the top of `tools/build_scene.py`.
+
+## Tunisian version
+
+`REEL_LANG=tn` switches the voiceover script and the captions to Tunisian Derja. The 3D frames stay the same.
+
+```bash
+export REEL_LANG=tn
+python3 tools/split_voice.py TAKE.mp3 build/voice_tn      # one recording of all 15 lines, with a pause between lines
+python3 tools/make_sound.py build/sound_tn.wav build/voice_tn
+python3 tools/compose.py build/frames build/sound_tn.wav build/snaker_reel_tn.mp4 build/voice_tn/timing.json
+```

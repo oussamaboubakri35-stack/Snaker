@@ -1,4 +1,6 @@
-build/frames/
+build/*
+!build/snaker_reel.mp4
+!build/snaker_checklist.pdf
 *.blend
 *.pc2
 __pycache__/

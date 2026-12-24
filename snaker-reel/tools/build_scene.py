@@ -91,8 +91,9 @@ CARD = mat("card", "#C79A63", .9, bump=.2, scale=40)
 INK = mat("ink", "#14181d", .5)
 FLOOR = mat("floor", "#8C5A43", .30, bump=.06, scale=2.2, var=.14)
 TILE = mat("tile", rough=.22, coat=.6, image="tile.png")
-MARK_B = mat("brandgreen", "#043624", .45, coat=.2)          # exact colour of the Snaker logo
-BRAND = mat("brandpanel", "#0A4A30", .38, coat=.4)
+# the two colours of the Snaker logo (snaker/public/favicon.svg)
+MARK_B = mat("brandink", "#101216", .40, coat=.3)
+MARK_G = mat("brandmint", "#52C98F", .42, coat=.2, emit=.22)
 
 
 # ---------------------------------------------------------------- geometry
@@ -192,10 +193,20 @@ def arch(w, z0, spring_z, top, n=28, horseshoe=.0):
 SNK = json.load(open(os.path.join(TEX, "snaker_mark.json")))
 
 
-def brand_mark(parent, height, fg, depth=.03, loc=(0, 0, 0)):
-    """The Snaker logo, traced from ../snaker/public/images/snaker-mark.png, extruded. Height in scene units."""
-    k = height / .88
-    return shape("snaker_mark", [[(x * k, z * k) for x, z in lp] for lp in SNK], depth, fg, parent, loc, bevel=min(.004, depth * .2))
+def rounded(w, r, n=12):
+    """Rounded square outline."""
+    k = w / 2 - r
+    return [(sx * k + r * math.cos(a), sz * k + r * math.sin(a)) for sx, sz, a0 in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3))
+            for a in np.linspace(a0 * math.pi / 2, (a0 + 1) * math.pi / 2, n)]
+
+
+def brand_mark(parent, size, depth=.03, loc=(0, 0, 0)):
+    """The Snaker logo: ink tile with rounded corners (radius 14/64, as in the SVG) and the mint S raised on it.
+    size: side of the tile. loc: centre of the tile's back face."""
+    e = empty("logo_", loc, parent)
+    shape("logo_tile", [rounded(size, size * 14 / 64)], depth, MARK_B, e, (0, -depth / 2, 0), bevel=min(.006, depth * .2))
+    shape("logo_s", [[(x * size, z * size) for x, z in lp] for lp in SNK], depth, MARK_G, e, (0, -depth, 0), bevel=min(.006, depth * .2))
+    return e
 
 
 # ---------------------------------------------------------------- animation
@@ -440,7 +451,7 @@ for i, (ch, f, bgc, fgc) in enumerate(blk):
     bake(e, bl, br, lambda t, i=i: max(.0001, spring(t, ARRIVE[1] + .05 * i, 2.6, 8)))
 
 # --- 2: seven paint cans
-cans = ["#0E8A52", "#F3EBDD", "#FF3D9A", "#B6F000", "#FF7A00", "#8B3DFF", "#00C2C7"]
+cans = ["#52C98F", "#F3EBDD", "#FF3D9A", "#B6F000", "#FF7A00", "#8B3DFF", "#00C2C7"]
 RIS = .30
 rs = empty("riser", (-.42, -.02, Z[2]))
 box("riserb", (1.78, .36, RIS), CREAM, rs, (0, 0, RIS / 2), bevel=.02)
@@ -476,7 +487,7 @@ for x, s, t0 in ((.76, .72, POPS[0]), (.17, .40, POPS[1]), (-.17, .20, POPS[2]))
     e = empty("plq", (x, -.02, Z[3]))
     c = empty("plqc", (0, 0, s / 2 + .01), e)
     box("plaque", (s, .09 * (.5 + s), s), CREAM, c, bevel=.05 * s + .01)
-    brand_mark(c, s * .82, MARK_B, .03 * (.4 + s), (0, -.045 * (.5 + s) - .006, 0))
+    brand_mark(c, s * .80, .03 * (.4 + s), (0, -.045 * (.5 + s) + .001, 0))
     bake(e, scale=lambda t, t0=t0: max(.0001, spring(t, t0, 3.0, 8)))
 
 # --- 4: the price tag
@@ -528,7 +539,7 @@ SWAP = SPIN + .24
 
 
 def pack(parent, matched):
-    c1, c2, c3 = ("#F6EFDF", "#0A4A30", "#F6EFDF") if matched else ("#FF3D9A", "#B6F000", "#FF7A00")
+    c1, c2, c3 = ("#F6EFDF", "#52C98F", "#F6EFDF") if matched else ("#FF3D9A", "#B6F000", "#FF7A00")
     A, B, C = mat("pk" + c1, c1, .5), mat("pk" + c2, c2, .5), mat("pk" + c3, c3, .5)
     bag = empty("bag", (-.26, .04, .065), parent)
     box("bagb", (.36, .20, .56), A, bag, (0, 0, .28), bevel=.012)
@@ -540,9 +551,9 @@ def pack(parent, matched):
     bx = empty("bx", (.36, .02, .065), parent)
     box("boxb", (.32, .24, .24), C if matched else mat("pkbox", "#FF7A00", .5), bx, (0, 0, .12), bevel=.012)
     if matched:
-        brand_mark(bag, .36, MARK_B, .012, (0, -.105, .28))
-        brand_mark(cu, .20, CREAM, .012, (0, -.108, .165)).rotation_euler[0] -= .10
-        brand_mark(bx, .185, MARK_B, .012, (0, -.125, .122))
+        brand_mark(bag, .27, .012, (0, -.099, .28))
+        brand_mark(cu, .135, .012, (0, -.094, .165)).rotation_euler[0] = .10
+        brand_mark(bx, .175, .012, (0, -.119, .122))
     else:
         text("brand", "Pacifico", .15, mat("cwht", "#ffffff", .5), bag, (0, -.104, .28), (0, -.15, 0), .008, .001)
         text("BRAND", "Bangers", .105, INK, cu, (0, -.112, .16), depth=.012, bevel=.001)
@@ -560,9 +571,8 @@ lg = empty("logo", (.62, -.12, Z[7]))
 lathe("post", [(.05, 0), (.05, .22)], METAL, lg, n=20)
 lathe("base", [(.20, 0), (.20, .035), (.17, .05)], BLUE, lg, n=32)
 ld = empty("disc", (0, 0, .20), lg)
-lathe("round", [(.41, -.05), (.44, -.035), (.44, .035), (.41, .05)], BRAND, ld, (0, 0, .44), (math.pi / 2, 0, 0), 64)
-lathe("rim", [(.425, .040), (.44, .060), (.47, .052), (.47, -.05), (.44, -.058)], CREAM, ld, (0, 0, .44), (math.pi / 2, 0, 0), 64, caps=False)
-brand_mark(ld, .70, CREAM, .035, (0, -.065, .44))
+shape("rim", [rounded(.94, .215)], .10, CREAM, ld, (0, 0, .47), bevel=.014)
+brand_mark(ld, .86, .035, (0, -.049, .47))
 
 
 def grow(t):
@@ -578,12 +588,12 @@ bake(ld, lambda t: (0, 0, .20), lambda t: (0, .05 * math.sin(30 * t) * (GROW[2] 
 bake(lg, lambda t: (.62 + .10 * (grow(t) - 1), -.12, Z[7]))
 
 # --- the Snaker sign
-DARK = mat("snkboard", "#0A2A1E", .35, coat=.5)
+DARK = mat("snkboard", "#101216", .35, coat=.5)
 MINT = mat("mint", "#F4F5EF", .4, emit=.55)
 sn = empty("snk")
 box("board", (7.0, .30, 1.95), DARK, sn, bevel=.08)
-box("bframe", (7.2, .22, 2.15), mat("snkframe", "#26B05C", .35, coat=.4), sn, (0, .06, 0), bevel=.08)
-shape("snkmark", json.load(open(os.path.join(TEX, "snaker_mark.json"))), .08 / 1.6, mat("snkgreen", "#52C98F", .4, emit=.7), sn, (-2.45, -.19, 0), bevel=.004).scale = (1.62, 1.62, 1.62)
+box("bframe", (7.2, .22, 2.15), mat("snkframe", "#52C98F", .35, coat=.4), sn, (0, .06, 0), bevel=.08)
+shape("snkmark", [[(x * 2.05, z * 2.05) for x, z in lp] for lp in SNK], .08, mat("snkgreen", "#52C98F", .4, emit=.7), sn, (-2.42, -.19, 0), bevel=.01)
 text("Snaker", UNI, 1.55, MINT, sn, (.72, -.19, .06), depth=.08, bevel=.01, space=.95)
 for sx in (-1, 1):
     lathe("rod", [(.035, 0), (.035, 14)], METAL, sn, (sx * 2.6, 0, 1.0), n=10)

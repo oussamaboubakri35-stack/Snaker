@@ -5,7 +5,7 @@ By Snaker, design and video. The first six are the ones in the reel.
 ## In the reel
 1. **Pick one font.** One family, two weights: bold for titles, regular for the rest.
 2. **Two colors, not seven.** One main color, one accent, plus black and white.
-3. **Test your logo small.** Shrink it to the size of a profile picture on a phone. If you can't recognise it, simplify it.
+3. **Test your logo small.** Shrink it to the size of a profile picture on a phone. If you can't recognize it, simplify it.
 4. **Never write "DM for price".** Show the price, or at least "from … DT".
 5. **Put captions on every reel.** Many people watch without sound.
 6. **Keep the same look everywhere.** Bag, cup, box, page, storefront: same logo, same colors.
@@ -20,7 +20,7 @@ By Snaker, design and video. The first six are the ones in the reel.
 11. One message per post. If there are two, make two posts.
 12. Make the text readable on a phone at arm's length.
 13. Use your own photos, taken in good daylight, before stock photos.
-14. Use the same two or three layouts every time, so people recognise you before reading the name.
+14. Use the same two or three layouts every time, so people recognize you before reading the name.
 15. Read every word out loud before posting. Check the spelling in every language you use.
 
 ## Video

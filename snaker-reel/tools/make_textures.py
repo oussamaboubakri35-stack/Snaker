@@ -2,10 +2,13 @@
 import json
 import math
 import os
+import re
+import sys
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from shapely.geometry import LineString, Point
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "textures")
@@ -60,26 +63,35 @@ def tiles():
 
 
 def snaker_mark():
-    src = os.path.join(ROOT, "..", "snaker", "public", "images", "snaker-mark.png")
-    a = np.array(Image.open(src).convert("RGBA"))
-    ink = (255 - a[..., :3].mean(-1)) * (a[..., 3] / 255.0)
-    big = cv2.resize(ink.astype(np.float32), None, fx=10, fy=10, interpolation=cv2.INTER_CUBIC)
-    big = cv2.GaussianBlur(big, (0, 0), 7)
-    m = (big > big.max() * .5).astype(np.uint8)
-    cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
-    h, w = m.shape
-    out = []
-    for c in cs:
-        if cv2.contourArea(c) < 900:
+    """The Snaker logo (the S of favicon.svg), read straight from the SVG: the stroked path plus the head dot.
+    Units: the icon square is 1 x 1, centred on 0, z up."""
+    svg = open(os.path.join(ROOT, "..", "snaker", "public", "favicon.svg")).read()
+    size = float(re.search(r'viewBox="0 0 ([\d.]+)', svg)[1])
+    width = float(re.search(r'stroke-width="([\d.]+)"', svg)[1])
+    tok = re.findall(r"[Mcs]|-?\d*\.?\d+", re.search(r' d="([^"]+)"', svg)[1])
+    cur, last, cmd, pts, i = np.zeros(2), np.zeros(2), "", [], 0
+    while i < len(tok):
+        if tok[i] in "Mcs":
+            cmd, i = tok[i], i + 1
+        n = {"M": 2, "c": 6, "s": 4}[cmd]
+        v = np.array(tok[i:i + n], float).reshape(-1, 2)
+        i += n
+        if cmd == "M":
+            cur = last = v[0]
             continue
-        p = c[:, 0, :].astype(float)
-        n = max(40, len(p) // 22)
-        k = np.linspace(0, len(p), n, endpoint=False).astype(int)
-        ker = np.ones(15) / 15
-        sm = np.stack([np.convolve(np.r_[p[-7:, i], p[:, i], p[:7, i]], ker, "valid") for i in range(2)], 1)
-        out.append(((sm[k] - (w / 2, h / 2)) / h * (1, -1)).round(4).tolist())
+        c1 = cur + v[0] if cmd == "c" else 2 * cur - last
+        c2, end = cur + v[-2], cur + v[-1]
+        t = np.linspace(0, 1, 40)[:, None]
+        pts += list((1 - t) ** 3 * cur + 3 * (1 - t) ** 2 * t * c1 + 3 * (1 - t) * t ** 2 * c2 + t ** 3 * end)
+        cur, last = end, c2
+    cx, cy, r = (float(re.search(rf'<circle[^>]* {k}="([\d.]+)"', svg)[1]) for k in ("cx", "cy", "r"))
+    s = LineString(pts).buffer(width / 2, quad_segs=24).union(Point(cx, cy).buffer(r, quad_segs=24)).simplify(.01)
+    out = [[[round(x / size - .5, 5), round(.5 - y / size, 5)] for x, y in ring.coords[:-1]] for ring in (s.exterior, *s.interiors)]
     json.dump(out, open(os.path.join(OUT, "snaker_mark.json"), "w"))
-    print("snaker mark:", len(out), "contours")
+    print("snaker mark:", [len(o) for o in out])
 
 
-skin(); tiles(); snaker_mark()
+if __name__ == "__main__":
+    if "mark" not in sys.argv:
+        skin(); tiles()
+    snaker_mark()

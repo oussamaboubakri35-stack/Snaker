@@ -1,0 +1,8 @@
+bpy
+numpy
+scipy
+opencv-python-headless
+pillow
+shapely
+soundfile
+kokoro-onnx

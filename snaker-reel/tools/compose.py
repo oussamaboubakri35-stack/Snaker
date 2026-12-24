@@ -2,6 +2,7 @@
 Usage: python3 compose.py FRAMES_DIR SOUND.wav OUT.mp4 [VOICE_TIMING.json]"""
 import json
 import math
+import multiprocessing as mp
 import os
 import subprocess
 import sys
@@ -119,49 +120,54 @@ def grade(x):
     return np.clip(l + (x - l) * 1.10, 0, 1) * 255
 
 
+ITEMS = layout()
+
+
+def frame(i):
+    t = i / FPS
+    j = next(j for j in range(i, -1, -1) if os.path.exists(os.path.join(frames, f"f_{j:04d}.jpg")))    # hold the last frame if one is missing
+    src = cv2.cvtColor(cv2.imread(os.path.join(frames, f"f_{j:04d}.jpg")), cv2.COLOR_BGR2RGB)
+    img = cv2.resize(src, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    soft = cv2.GaussianBlur(img, (0, 0), 1.6)
+    img += .45 * (img - soft)                                # bring back edge contrast lost in the upscale
+    k = 1 - ease((t - 17.9) / .4)                            # tower shots: upper floor falls out of focus
+    if k > 0:
+        top = img[:TOP]
+        b = cv2.resize(cv2.GaussianBlur(cv2.resize(top, (W // 4, TOP // 4), interpolation=cv2.INTER_AREA), (0, 0), 3.2), (W, TOP))
+        m = mask * k
+        img[:TOP] = (top * (1 - m) + b * m) * (1 - .42 * m)
+    else:
+        img[:TOP] *= 1 - .16 * mask
+    img = grade(img * VIG)
+    for it in ITEMS:
+        t0, hide = it["t"], it["hide"]
+        if t > hide + .16:
+            continue
+        u = ease((t - t0) / .20, "out")
+        fade = 1 - clamp((t - hide) / .14)
+        if it["ghost"]:                                       # hook: readable from the very first frame
+            a = 1.0 if it["red"] else .46 + .54 * u
+            blend(img, it["spr"], it["x"], it["y"], a * fade)
+            continue
+        if t < t0:
+            continue
+        sc = 1.0
+        if it["opt"].get("grow") and it["word"].startswith("BIG"):
+            sc = 1 + .16 * spring(t, GROW[1], 3, 8) + .26 * spring(t, GROW[2], 3, 7)
+        blend(img, it["spr"], it["x"], it["y"] + 16 * (1 - u) + (22 * (sc - 1) * 2), u * fade, 9 * (1 - u) + 5 * (1 - fade), sc)
+    img = img + grain[i % 5]
+    return np.clip(img, 0, 255).astype(np.uint8).tobytes()
+
+
 def main():
-    items = layout()
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", sound, "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-vf", "scale=out_color_matrix=bt709",
            "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", f"{DURATION}", out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    last = None
-    for i in range(NFRAMES):
-        t = i / FPS
-        p = os.path.join(frames, f"f_{i:04d}.jpg")
-        if os.path.exists(p):
-            last = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
-        img = cv2.resize(last, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
-        soft = cv2.GaussianBlur(img, (0, 0), 1.6)
-        img += .45 * (img - soft)                                # bring back edge contrast lost in the upscale
-        k = 1 - ease((t - 17.9) / .4)                            # tower shots: upper floor falls out of focus
-        if k > 0:
-            top = img[:TOP]
-            b = cv2.resize(cv2.GaussianBlur(cv2.resize(top, (W // 4, TOP // 4), interpolation=cv2.INTER_AREA), (0, 0), 3.2), (W, TOP))
-            m = mask * k
-            img[:TOP] = (top * (1 - m) + b * m) * (1 - .42 * m)
-        else:
-            img[:TOP] *= 1 - .16 * mask
-        img = grade(img * VIG)
-        for it in items:
-            t0, hide = it["t"], it["hide"]
-            if t > hide + .16:
-                continue
-            u = ease((t - t0) / .20, "out")
-            fade = 1 - clamp((t - hide) / .14)
-            if it["ghost"]:                                       # hook: readable from the very first frame
-                a = 1.0 if it["red"] else .46 + .54 * u
-                blend(img, it["spr"], it["x"], it["y"], a * fade)
-                continue
-            if t < t0:
-                continue
-            sc = 1.0
-            if it["opt"].get("grow") and it["word"].startswith("BIG"):
-                sc = 1 + .16 * spring(t, GROW[1], 3, 8) + .26 * spring(t, GROW[2], 3, 7)
-            blend(img, it["spr"], it["x"], it["y"] + 16 * (1 - u) + (22 * (sc - 1) * 2), u * fade, 9 * (1 - u) + 5 * (1 - fade), sc)
-        img = img + grain[i % 5]
-        ff.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
+    with mp.get_context("fork").Pool(int(os.environ.get("JOBS", os.cpu_count())), cv2.setNumThreads, (1,)) as pool:
+        for data in pool.imap(frame, range(NFRAMES), 4):
+            ff.stdin.write(data)
     ff.stdin.close()
     sys.exit(ff.wait())
 

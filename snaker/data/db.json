@@ -21,6 +21,105 @@
   },
   "projects": [
     {
+      "id": "96f372cfe51f",
+      "title": "Don't open this profile",
+      "category": "motion",
+      "year": 2026,
+      "description": "A 15-second reel about our own Instagram. The profile bursts open in 3D, the snake in the logo comes alive and wraps the phone, then the words move on the beat. Picture and music are made by Snaker.",
+      "tags": [
+        "Reel 9:16",
+        "3D",
+        "Kinetic type"
+      ],
+      "cover": "/work/reels/2026-12-25_6_profil.jpg",
+      "video": "/work/reels/2026-12-25_6_profil.mp4",
+      "embed": "",
+      "client": "Snaker",
+      "concept": false,
+      "gallery": [],
+      "createdAt": "2026-12-25T12:00:00.000Z"
+    },
+    {
+      "id": "5aa964d5c86c",
+      "title": "Rimontada: before and after",
+      "category": "video",
+      "year": 2026,
+      "description": "One shop, two looks. A slider wipes the old sign away on the beat, then the menu panels, the wall and the packaging. Real photos, concept design.",
+      "tags": [
+        "Reel 9:16",
+        "Before / after",
+        "Sound design",
+        "Concept"
+      ],
+      "cover": "/work/reels/2026-12-24_1_avant_apres.jpg",
+      "video": "/work/reels/2026-12-24_1_avant_apres.mp4",
+      "embed": "",
+      "client": "Rimontada Fast Food",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-24T12:00:00.000Z"
+    },
+    {
+      "id": "8d58d51a5566",
+      "title": "“Something simple”: client sketch",
+      "category": "motion",
+      "year": 2026,
+      "description": "A comedy reel told in a chat: a clean logo collects a crown, fire, gold, two lions and a QR code, then goes back to version 1.",
+      "tags": [
+        "Reel 9:16",
+        "Comedy",
+        "Glass UI",
+        "Concept"
+      ],
+      "cover": "/work/reels/2026-12-24_2_client_simple.jpg",
+      "video": "/work/reels/2026-12-24_2_client_simple.mp4",
+      "embed": "",
+      "client": "Snaker",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-24T11:59:59.000Z"
+    },
+    {
+      "id": "e6d7798b7f73",
+      "title": "Why is your logo blurry?",
+      "category": "motion",
+      "year": 2026,
+      "description": "A 14-second 3D explainer. A PNG logo breaks into blocks when you enlarge it; the SVG version is drawn as a line and stays sharp.",
+      "tags": [
+        "Reel 9:16",
+        "3D",
+        "Explainer",
+        "Concept"
+      ],
+      "cover": "/work/reels/2026-12-24_3_logo_flou.jpg",
+      "video": "/work/reels/2026-12-24_3_logo_flou.mp4",
+      "embed": "",
+      "client": "Snaker",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-24T11:59:58.000Z"
+    },
+    {
+      "id": "7d582440e9b5",
+      "title": "One logo, 14 places",
+      "category": "motion",
+      "year": 2026,
+      "description": "The Snaker mark stays locked in the centre while the world around it changes on a slowing tick: icon, sign, website, cup, box. It loops.",
+      "tags": [
+        "Reel 9:16",
+        "Loop",
+        "Brand system",
+        "Concept"
+      ],
+      "cover": "/work/reels/2026-12-24_4_logo_14_blasa.jpg",
+      "video": "/work/reels/2026-12-24_4_logo_14_blasa.mp4",
+      "embed": "",
+      "client": "Snaker",
+      "concept": true,
+      "gallery": [],
+      "createdAt": "2026-12-24T11:59:57.000Z"
+    },
+    {
       "id": "4fcd4705b83e",
       "title": "Rimontada: menu reel",
       "category": "video",

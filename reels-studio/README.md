@@ -4,9 +4,11 @@ Every day: 4 reels, each in its own style, and 1 glass feed post. All drawn and 
 
     node reels-studio/render.mjs reels-studio/days/2026-12-24.json                      # everything, about 3 minutes
     node reels-studio/render.mjs reels-studio/days/2026-12-24.json --only 2_client_simple --sheet   # quick look
-    python3 reels-studio/to_site.py reels-studio/days/2026-12-24.json                   # add the reels to the site
+    python3 reels-studio/to_site.py reels-studio/days/2026-12-24.json                   # makes 720p copies, and adds them to the OLD site
 
 Needs Node, Playwright with Chromium, ffmpeg, and Python with numpy and scipy. Results land in `reels-studio/out/<date>/` (not committed): MP4 1080x1920, a cover per reel, the post as PNG, and `captions.txt`.
+
+**Which site.** The owner's live site is the repository `personel-web-site`, published by Vercel at snakerstudio.vercel.app on every push to its `main`. The `snaker/` folder in this repository is an older site that is not online. To put a reel on the live site: copy the 720p MP4 and cover made by `to_site.py` into its `assets/work/`, add a `<figure class="shot r916">` in the `#work` section of `index.html` (French), and the English caption in `js/main.js`.
 
 | Style | Scene | Why people react |
 |---|---|---|

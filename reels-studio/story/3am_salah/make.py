@@ -92,7 +92,7 @@ over = [
 day = json.load(open(sys.argv[1]))
 old = next(r for r in day["reels"] if r["id"] == "5_3am_salah")
 item = dict(id="5_3am_salah", scene="story", coverAt=round(m(4.5), 2), workers=4, low=-9, voice=dict(file="story/3am_salah/voice.wav", gain=.9), shots=shots, over=over,
-            end=dict(d=round(T - end, 4), small="Écris", big="VIDEO", after="en DM"), cues=cues, caption=old["caption"], site=old["site"])
+            end=dict(d=round(T - end, 4), small="Écris", big="VIDEO", after="en DM"), cues=cues, caption=old["caption"], **{k: old[k] for k in ("site", "site_on_hold") if k in old})
 day["reels"] = [item if r["id"] == item["id"] else r for r in day["reels"]]
 json.dump(day, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 print({k: round(v, 2) for k, v in at.items()}, "total", round(T, 2))

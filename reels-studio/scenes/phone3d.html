@@ -1,0 +1,194 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- STYLE 6 "the profile that bites": a phone shows the real profile, it bursts into layers, the logo turns into a live snake, then type on the beat.
+     ITEM: {handle, name, role, bio, link, stats, posts, logos, sites, words}. 36 beats, 15.4 s. -->
+<style>canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }</style><div id="stage"></div>
+<script type="module">
+import * as THREE from '../assets/three.module.min.js';
+import { Post, studio } from './post.js';
+import { buildUI, markImg, SW, SH } from './phoneui.js';
+import { Snake } from './snake.js';
+import { NEON, INK, BONE, RED } from './brand.js';
+import { $, p, lerp, clamp, inOut, outExpo, outCubic, inCubic, back, assetsReady, loadImg, rng } from './lib.js';
+const I = window.ITEM, W = 1080, H = 1920, D = window.DURATION = 15.4, B = D / 36, b = (n) => n * B;               // b(n): time of beat n
+const X = (x) => (x - SW / 2) / 100, Y = (y) => (SH / 2 - y) / 100, C = (h) => new THREE.Color(h), TAU = Math.PI * 2;
+let R3, post, scene, cam, phone, snake, layers = [], bg, over, overC, cards, deck, env, img = {}, glint, endG, clips = [], flatScene, flatC, sweep, stageLights;
+const sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const tex = (src, o = {}) => { const t = src instanceof HTMLCanvasElement ? new THREE.CanvasTexture(src) : new THREE.Texture(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return Object.assign(t, o); };
+const rrShape = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
+const flat = (w, h, r) => { const g = new THREE.ShapeGeometry(rrShape(w, h, r), 24), a = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < a.count; i++) u.setXY(i, a.getX(i) / w + .5, a.getY(i) / h + .5); return g; };
+const slab = (w, h, r, d, bev = .03) => new THREE.ExtrudeGeometry(rrShape(w - bev * 2, h - bev * 2, r), { depth: d - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 6, curveSegments: 24 }).translate(0, 0, -d / 2 + bev);
+const neon = (t, k = 1.5) => new THREE.MeshBasicMaterial({ map: t, transparent: true, color: new THREE.Color(k, k, k), depthWrite: false, side: THREE.DoubleSide });
+// a film clip: 30 pictures at 15 per second on one sheet (6 x 5), drawn into a small canvas
+class Clip { constructor(im, crop) { Object.assign(this, { im, crop }); this.c = document.createElement('canvas'); this.c.width = 432; this.c.height = crop ? 576 : 768; this.g = this.c.getContext('2d'); this.t = tex(this.c); this.last = -1; this.at(0); }
+  at(t) { const f = Math.floor(((t * 15) % 30 + 30) % 30); if (f === this.last) return; this.last = f; const x = f % 6, y = Math.floor(f / 6); this.g.drawImage(this.im, x * 432, y * 768 + (this.crop ? 96 : 0), 432, this.c.height, 0, 0, 432, this.c.height); this.t.needsUpdate = true; } }
+function wordTex(s, size, { col = NEON, font = 'Anton', stroke = 0, pad = 40 } = {}) { const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = `${size}px ${font}`; const w = Math.ceil(g.measureText(s).width + pad * 2); c.width = w; c.height = Math.ceil(size * 1.25 + pad); g.font = `${size}px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'center'; if (stroke) { g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = '#000'; g.strokeText(s, w / 2, c.height / 2); } g.fillStyle = col; g.fillText(s, w / 2, c.height / 2); return c; }
+const plane = (c, wUnits, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(wUnits, wUnits * c.height / c.width), neon(tex(c), k)); return m; };
+
+const CLIP = [0, 1, 2].map(() => new THREE.Plane()), CL0 = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 4.21), new THREE.Plane(new THREE.Vector3(.7071, .7071, 0), 4.16), new THREE.Plane(new THREE.Vector3(-.7071, .7071, 0), 4.16)];
+function buildPhone(ui) {
+  phone = new THREE.Group(); const metal = new THREE.MeshStandardMaterial({ color: 0x9fb0a8, metalness: 1, roughness: .22, envMap: env, envMapIntensity: 1.5 }), glassB = new THREE.MeshPhysicalMaterial({ color: 0x07130d, metalness: .2, roughness: .32, clearcoat: 1, clearcoatRoughness: .12, envMap: env });
+  phone.add(new THREE.Mesh(slab(4.16, 8.7, .56, .38, .09), metal)); const add = (geo, mat, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); Object.assign(m, o); phone.add(m); return m; };
+  add(flat(4.0, 8.54, .56), new THREE.MeshBasicMaterial({ color: 0x000000 }), 0, 0, .191); const bk = add(flat(4.0, 8.54, .56), glassB, 0, 0, -.192); bk.rotation.y = Math.PI;
+  for (const [x, y, h] of [[-2.09, 2.3, .55], [-2.09, 1.45, .95], [-2.09, .3, .95], [2.09, 1.2, 1.35]]) add(slab(.08, h, .035, .14, .02), metal, x, y, 0);
+  const m = add(new THREE.PlaneGeometry(2.0, 2.0 * 150 / 160), neon(tex(img.mark), 1.25), 0, -.4, -.2); m.rotation.y = Math.PI;                                  // the logo on the back, instead of anyone else's
+  const isl = new THREE.Group(); isl.position.set(1.02, 3.2, -.2); isl.rotation.y = Math.PI; phone.add(isl); isl.add(new THREE.Mesh(slab(1.66, 1.66, .42, .16, .05), new THREE.MeshPhysicalMaterial({ color: 0x0d1a13, roughness: .3, metalness: .3, clearcoat: 1, envMap: env })));
+  for (const [x, y] of [[-.38, .38], [-.38, -.38], [.4, 0]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.3, .31, .14, 48), metal), g = new THREE.Mesh(new THREE.SphereGeometry(.26, 40, 24), new THREE.MeshPhysicalMaterial({ color: 0x050a12, roughness: .04, clearcoat: 1, envMap: env, envMapIntensity: 1.6 })); l.rotation.x = Math.PI / 2; l.position.set(x, y, .13); g.scale.z = .25; g.position.set(x, y, .19); isl.add(l, g); }
+  // screen layers
+  const sh = document.createElement('canvas'); sh.width = sh.height = 128; { const g = sh.getContext('2d'); g.filter = 'blur(12px)'; g.fillStyle = '#000'; g.fillRect(24, 24, 80, 80); } const shT = tex(sh);
+  ui.forEach((L, n) => {
+    const w = L.w / 100, h = L.h / 100, base = L.id === 'screen', clip = L.post?.clip ? new Clip(img[L.post.clip], true) : null; if (clip) clips.push(clip);
+    const geo = base ? flat(w, h, .5) : new THREE.PlaneGeometry(w, h, 14, 14), map = clip ? clip.t : tex(L.canvas || img[L.post.img]); if (L.post && !clip) { const a = map.image.width / map.image.height, k = (129 / 172) / a; if (k < 1) { map.repeat.x = k; map.offset.x = (1 - k) / 2; } else { map.repeat.y = 1 / k; map.offset.y = (1 - 1 / k) / 2; } }
+    const mat = new THREE.MeshBasicMaterial({ map, clippingPlanes: L.post ? CLIP : null, transparent: !base && !L.post, side: base ? THREE.FrontSide : THREE.DoubleSide }), me = new THREE.Mesh(geo, mat), x = X(L.x + L.w / 2), y = Y(L.y + L.h / 2);
+    const o = { ...L, me, x, y, base, home: .196 + n * .0012, flatPos: geo.attributes.position.array.slice(), gw: w, gh: h, order: L.post ? (L.y + L.x * .3) / 900 : L.y / 900 }; me.position.set(x, y, o.home); phone.add(me);
+    if (!base) { const s = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.6, h * 1.6), new THREE.MeshBasicMaterial({ map: shT, transparent: true, opacity: 0, depthWrite: false })); s.position.set(x, y, .2); s.renderOrder = 1; phone.add(s); o.sh = s; me.renderOrder = 2 + n * .01; }
+    layers.push(o);
+  });
+  const gl = add(flat(3.9, 8.44, .5), new THREE.MeshStandardMaterial({ color: 0x000000, roughness: .07, metalness: 0, envMap: env, envMapIntensity: .9, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, .235); gl.renderOrder = 1.5; phone.userData.glass = gl;
+}
+const bend = (o, k, ax = 0) => { const a = o.me.geometry.attributes.position, f = o.flatPos; for (let i = 0; i < a.count; i++) { const x = f[i * 3] / o.gw, y = f[i * 3 + 1] / o.gh; a.setZ(i, k * (x * x * 4 - .5) * .22 + k * ax * y * y * .6); } a.needsUpdate = true; };
+
+function buildDeck() {                                                                          // LOGO / VIDEO / SITE, three real shelves of work, one above the other
+  deck = new THREE.Group(); scene.add(deck); const [w1, w2, w3, w4] = I.words, mk = (s, y, u) => { const g = new THREE.Group(); g.position.y = y; deck.add(g); const t = plane(wordTex(s, 420), u, 1.7); g.add(t); g.userData.word = t; return g; };
+  const a = mk(w1, 0, 7.6), v = mk(w2, -30, 7.9), s = mk(w3, -60, 7.4); cards = { a, v, s, tiles: [], films: [], sites: [] };
+  const side = new THREE.MeshPhysicalMaterial({ color: 0x101a15, roughness: .25, clearcoat: 1, envMap: env });
+  I.logos.forEach((l, i) => { const g = new THREE.Group(), im = img['l' + i]; g.add(new THREE.Mesh(slab(2.5, 2.5, .56, .34, .07), side)); for (const z of [1, -1]) { const f = new THREE.Mesh(flat(2.42, 2.42, .56), new THREE.MeshPhysicalMaterial({ map: tex(im), roughness: .35, clearcoat: 1, clearcoatRoughness: .1, envMap: env, envMapIntensity: .8, emissive: 0xffffff, emissiveMap: tex(im), emissiveIntensity: .5 })); f.position.z = z * .175; if (z < 0) f.rotation.y = Math.PI; g.add(f); } a.add(g); cards.tiles.push(g); });
+  I.films.forEach((k, i) => { const c = new Clip(img[k], false); clips.push(c); c.film = i; const g = new THREE.Group(); g.add(new THREE.Mesh(slab(2.9, 5.06, .26, .16, .05), side)); const f = new THREE.Mesh(flat(2.8, 4.96, .26), new THREE.MeshBasicMaterial({ map: c.t })); f.position.z = .085; g.add(f); v.add(g); cards.films.push(g); });
+  I.sites.forEach((k, i) => { const g = new THREE.Group(), im = img['s' + i]; g.add(new THREE.Mesh(slab(7.2, 4.95, .24, .18, .05), side)); const f = new THREE.Mesh(flat(7.08, 4.42, .1), new THREE.MeshBasicMaterial({ map: tex(im) })); f.position.set(0, -.2, .095); g.add(f); [RED, '#ffbd2e', NEON].forEach((c, j) => { const d = new THREE.Mesh(new THREE.CircleGeometry(.075, 24), new THREE.MeshBasicMaterial({ color: c })); d.position.set(-3.3 + j * .24, 2.24, .096); g.add(d); }); s.add(g); cards.sites.push(g); });
+  const last = plane(wordTex(w4, 330, { col: '#fff' }), 8.2, 1.35); last.position.set(0, -85, 0); deck.add(last); cards.last = last;
+}
+
+window.ready = (async () => {
+  await assetsReady(); const A = '../assets/profile/', load = { ...Object.fromEntries([...new Set([...I.posts.map((q) => q.clip), ...I.films].filter(Boolean))].map((k) => [k, `v_${k}.jpg`])), ...Object.fromEntries(I.posts.filter((q) => q.img).map((q) => [q.img, q.img + '.jpg'])), ...Object.fromEntries(I.logos.map((l, i) => ['l' + i, `logo_${l}.png`])), ...Object.fromEntries(I.sites.map((l, i) => ['s' + i, l + '.jpg'])) };
+  await Promise.all(Object.entries(load).map(async ([k, f]) => { img[k] = await loadImg(A + f); })); { const im = await markImg({}), c = document.createElement('canvas'); c.width = 1024; c.height = 960; c.getContext('2d').drawImage(im, 0, 0, 1024, 960); img.mark = c; }
+  R3 = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R3.setPixelRatio(1); R3.setSize(W, H); R3.toneMapping = THREE.NoToneMapping; R3.localClippingEnabled = true; $('#stage').append(R3.domElement);
+  post = new Post(R3, W, H, 4); env = studio(R3); scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(32, W / H, .05, 400);
+  bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { c: { value: C('#04351f') }, k: { value: 1 }, o: { value: new THREE.Vector2(.5, .5) } }, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=vec4(position.xy,.9999,1.);}', fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float k; uniform vec2 o; void main(){ vec2 d=(u-o)*vec2(.62,1.); float r=length(d); gl_FragColor=vec4(vec3(.0012,.0022,.0017)+c*k*exp(-r*r*9.),1.);} ', depthTest: false, depthWrite: false })); bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
+  stageLights = new THREE.Group(); sweep = new THREE.PointLight(0xffffff, 0, 0, 2); const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-5, 8, 9); const rim = new THREE.DirectionalLight(0x2bff9c, 2.2); rim.position.set(6, 2, -7); stageLights.add(key, rim, sweep); scene.add(stageLights);
+  buildPhone(await buildUI({ ...I, logos: I.logos.map((l) => `${A}logo_${l}.png`) })); scene.add(phone);
+  const av = [X(62), Y(146), .196 + .02]; snake = new Snake({ at: av, k: .0037, R: .43, grow: 6.5, env, way: [[-.2, 2.99, .55], [1.1, 2.85, 1.2], [2.55, 2.45, .75], [2.75, 2.0, -.75], [.6, 1.45, -1.35], [-2.1, .95, -1.0], [-2.85, .55, .3], [-1.4, .05, 1.15], [.9, -.5, 1.2], [2.65, -.95, .6], [2.6, -1.45, -.8], [.3, -1.95, -1.35], [-2.2, -2.4, -.9], [-2.85, -2.85, .5], [-1.7, -3.3, 1.9], [-.1, -3.2, 3.3], [.75, -2.0, 4.6], [.35, -.35, 6.4], [.05, .35, 10], [0, .5, 15], [0, .5, 25]] });
+  const rest = (() => { let k = 0; snake.P.forEach((q, i) => { if (q.distanceTo(new THREE.Vector3(.35, -.35, 6.4)) < snake.P[k].distanceTo(new THREE.Vector3(.35, -.35, 6.4))) k = i; }); return snake.s[k]; })(); snake.rest = rest; snake.aim(rest, [0, 0, 1]); scene.add(snake.mesh);
+  buildDeck();
+  // end card: the mark, standing
+  endG = new THREE.Group(); scene.add(endG); const es = new Snake({ at: [0, 0, 0], k: .043, R: .35, way: [[6, 2.5, 0], [9, 2.5, 0]], env, ring: 40, seg: 360 }); es.set(es.sS, es.sS, {}); es.mat.emissiveIntensity = .16; endG.add(es.mesh); endG.userData.s = es;
+  overC = document.createElement('canvas'); overC.width = W; overC.height = H; over = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: tex(overC) } }, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=vec4(position.xy,-.999,1.);}', fragmentShader: 'varying vec2 u; uniform sampler2D a; void main(){ gl_FragColor=texture2D(a,u); }', transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor })); over.frustumCulled = false; over.renderOrder = 99; scene.add(over);
+  flatScene = new THREE.Scene(); flatScene.background = C(BONE); await window.extra?.();
+})();
+// ---------------------------------------------------------------------------------------------------- time
+const keys = (t, ks) => { let i = 0; while (i < ks.length - 2 && t >= ks[i + 1][0]) i++; const [a, A] = ks[i], [c, Z, f = inOut] = ks[i + 1], k = f(p(t, a, c - a)); return A.map((x, j) => lerp(x, Z[j], k)); };
+const quint = (k) => 1 - (1 - k) ** 5, soft = (k) => sm(k), pull = (k) => k ** 2.4;
+const CAM = [[b(0), [0, .3, 230, 0, .3, 0, 0]], [b(2.7), [0, 0, 36, 0, 0, 0, 0], (k) => 1 - (1 - k) ** 6], [b(3), [0, 0, 35.2, 0, 0, 0, 0]],
+  [b(3.75), [2.3, -7.6, 11.2, .05, -1.5, .6, .14], quint], [b(5.1), [1.7, -6.9, 9.6, -.05, -1.1, .7, .1], (k) => k], [b(6), [.4, -2.6, 6.6, -.35, 1.3, 1.0, -.06], inOut], [b(6.9), [-.5, .3, 5.0, -1.0, 2.35, .7, -.12], (k) => k],
+  [b(7.7), [-2.2, 1.7, 3.0, -1.31, 2.74, .5, -.1], quint], [b(9.4), [-.35, 1.55, 3.0, -1.25, 2.76, .45, .1], (k) => k], [b(10.8), [3.4, 4.4, 12, .3, 1.7, .5, .06], inOut], [b(12.2), [6.4, 2.6, 22.4, 0, .75, .2, .03], quint], [b(14), [-5.0, -.6, 22.6, .05, .8, .5, -.03], soft], [b(15.2), [0, .6, 23.2, .05, .85, .6, 0], soft], [b(36), [0, .7, 23.2, 0, .85, 0, 0]]];
+const rnd = rng(5), wob = Array.from({ length: 40 }, () => [rnd() - .5, rnd() - .5, rnd() - .5, rnd()]);
+const G2 = (cv2) => { const g = cv2.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); return g; };
+const fitSize = (g, s, w, font = 'Anton') => { g.font = `100px ${font}`; return 100 * w / g.measureText(s).width; };
+// letters one by one: each(i, n) returns {x, y, r, s, a}
+function word(g, s, cx, cy, size, { col = INK, font = 'Anton', each = null, stroke = 0, strokeCol = '#000', ls = 0 } = {}) {
+  g.font = `${size}px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left'; const W0 = g.measureText(s).width + ls * (s.length - 1); let x = cx - W0 / 2;
+  [...s].forEach((ch, i) => { const w = g.measureText(ch).width, pre = g.measureText(s.slice(0, i)).width + ls * i, e = each ? each(i, s.length) : null; if (ch !== ' ') { g.save(); g.translate(x + pre + w / 2 + (e?.x || 0), cy + (e?.y || 0)); if (e) { g.rotate(e.r || 0); g.scale(e.sx ?? e.s ?? 1, e.sy ?? e.s ?? 1); g.globalAlpha *= clamp(e.a ?? 1); } g.textAlign = 'center'; if (stroke) { g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = strokeCol; g.strokeText(ch, 0, 0); } g.fillStyle = col; g.fillText(ch, 0, 0); g.restore(); g.textAlign = 'left'; } });
+  return W0;
+}
+function slabWord(g, s, cx, cy, size, bgc, col, { rot = 0, k = 1, sx = 1, pad = .16 } = {}) { g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(k * sx, k); g.font = `${size}px Anton`; g.textBaseline = 'middle'; const w = g.measureText(s).width; g.fillStyle = bgc; g.fillRect(-w / 2 - size * pad, -size * .66, w + size * pad * 2, size * 1.3); g.textAlign = 'center'; g.fillStyle = col; g.fillText(s, 0, size * .02); g.restore(); }
+const beat = (t, n, d = .16) => { const x = t - b(n); return x < 0 ? 0 : Math.exp(-x / d); };
+const CX = 512;                                                                              // middle of the part of the screen that Instagram leaves free
+
+function drawOver(t) {
+  const g = G2(overC); g.globalAlpha = 1; g.clearRect(0, 0, W, H); let used = false; const [h1, h2, h3, h4] = I.hook;
+  if (t < b(3.9)) { used = true; const out = inCubic(p(t, b(3), b(.62))), k = 1 + .05 * beat(t, 1) + .05 * beat(t, 2) - .03 * p(t, b(2.6), b(.4)); if (out < 1) {
+    slabWord(g, h1, CX, 372 - out * 900, fitSize(g, h1, 760), RED, '#fff', { rot: -.035 - out * .3, k: k * lerp(1.12, 1, outExpo(p(t, 0, .22))) });
+    g.save(); g.translate(CX, 1420 + out * 900); g.rotate(-.035 + out * .25); g.scale(k, k); word(g, h2, 0, 0, fitSize(g, h2, 800), { col: '#fff', stroke: 22 }); g.restore(); } }
+  if (t >= b(11.5) && t < b(16)) { used = true; const out = inCubic(p(t, b(15.25), b(.6))), k1 = back(p(t, b(11.5), .2), 2.2), k2 = back(p(t, b(12), .22), 2.4); g.save(); g.translate(CX, 292 - out * 700);
+    if (k1 > 0) { g.save(); g.rotate(-.04); g.scale(k1, k1); word(g, h3, 0, 0, fitSize(g, h3, 400), { col: '#fff', stroke: 22 }); g.restore(); }
+    if (t >= b(12)) slabWord(g, h4, 0, 172, fitSize(g, h4, 740), RED, '#fff', { rot: -.04, k: k2 * (1 + .04 * beat(t, 13) + .05 * beat(t, 14)) }); g.restore(); }
+  if (t >= b(30.2) && t < b(32)) { used = true; const s = I.words[3], z = 1 + .5 * p(t, b(31.55), b(.45)) ** 3 * 14, a = 1; g.save(); g.translate(CX, 860); g.rotate(-.035); g.scale(z, z); word(g, s, 0, 0, fitSize(g, s, 860), { col: '#fff', each: (i) => { const e = back(p(t, b(30.35) + i * .02, .22), 2.2), f = Math.sin(t * 24 - i * .8); return { y: lerp(420, 0, e) + f * 42, r: f * .1, sx: 1 - f * .07, sy: Math.max(.01, e) * (1 + f * .16), a: e * 3 }; } }); g.restore(); }
+  if (t >= b(32)) { used = true; const f = 1 - p(t, b(35.55), b(.4)), k1 = outExpo(p(t, b(32.4), .35)), k2 = back(p(t, b(33), .24), 1.8), k3 = back(p(t, b(34), .24), 2); g.globalAlpha = f; const [e1, e2] = I.end;
+    g.save(); g.globalAlpha = f * k1; word(g, 'SNAKER', CX, 1000, 118, { col: BONE, font: '"Big Shoulders"', ls: lerp(60, 5, k1) }); g.restore();
+    if (t >= b(33)) { g.save(); g.translate(CX, 1178); g.scale(k2 * (1 + .04 * beat(t, 34)), k2 * (1 + .04 * beat(t, 34))); g.globalAlpha = f; word(g, e1, 0, 0, fitSize(g, e1, 840), { col: '#fff' }); g.restore(); }
+    if (t >= b(34)) { g.save(); g.translate(CX, 1380); const u = 1 + .035 * Math.sin((t - b(34)) * 9); g.scale(k3 * u, k3 * u); g.font = '700 52px InterV'; const w = g.measureText(e2).width + 110; g.beginPath(); g.roundRect(-w / 2, -52, w, 104, 52); g.fillStyle = NEON; g.fill(); g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e2, 0, 3); g.restore(); } }
+  over.visible = used; if (used) over.material.uniforms.a.value.needsUpdate = true;
+}
+
+// ---- the page of type (beats 16-24): one long poster, the camera reads it on the beat
+const FEED = 1000, STEP = 860, STOP = FEED + STEP * 9, LAST = STOP + 1500;
+const CAM2 = [[b(16), [0, 40, 1.35, .05]], [b(16.5), [0, 0, 1, -.02], quint], [b(17.85), [0, -20, 1.04, -.035], (k) => k], [b(18.1), [0, FEED, 1, 0], quint], [b(18.45), [0, FEED, 1.02, 0]], [b(18.75), [0, FEED + STEP * 2, 1, .02], quint], [b(18.95), [0, FEED + STEP * 2, 1, .02]], [b(19.25), [0, FEED + STEP * 4, 1, -.02], quint], [b(19.35), [0, FEED + STEP * 4, 1, -.02]], [b(20.02), [0, STOP, 1, 0], (k) => k ** 1.5], [b(21.45), [0, STOP, 1.16, 0], soft], [b(21.75), [0, LAST - 250, 1.0, -.03], quint], [b(22.9), [0, LAST - 110, .96, -.02], soft], [b(23.4), [0, LAST + 10, .94, .015], quint], [b(24), [38, LAST + 285, 7.5, .3], (k) => k ** 5]];
+function drawType(t) {
+  const g = G2(overC), [w1, w2, w3, w4, w5, w6] = I.type; g.globalAlpha = 1; g.fillStyle = BONE; g.fillRect(0, 0, W, H); const [x, y, z, r] = keys(t, CAM2); g.translate(CX, 830); g.rotate(r); g.scale(z, z); g.translate(-x, -y);
+  g.save(); g.translate(x * .4, y * .45); g.font = '300px Anton'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(10,10,10,.075)'; for (let i = Math.floor((y * .55 - 1500) / 350); i < (y * .55 + 1700) / 350; i++) g.strokeText(I.back[((i % 3) + 3) % 3], ((i % 2) ? 1 : -1) * (140 + (t - b(16)) * 90), i * 350); g.restore();
+  if (t < b(18.4)) word(g, w1, 0, 0, fitSize(g, w1, 800), { each: (i) => { const k = p(t, b(16) + i * .035, .26), e = back(k, 2.4); return { y: lerp(260, 0, e), r: lerp(.7 * (i % 2 ? 1 : -1), 0, e), s: Math.max(.01, e), a: k * 5 }; } });
+  if (t > b(17.7) && t < b(20.6)) for (let i = 0; i < 9; i++) { const Y0 = FEED + i * STEP; if (Math.abs(Y0 - y) > 2200) continue; if (i % 2 === 0) { const s = fitSize(g, w2, 840); word(g, w2, 0, Y0, s, i % 4 === 0 ? {} : { col: BONE, stroke: 14, strokeCol: INK }); } else { const q = I.posts[[0, 4, 1, 3][(i - 1) / 2]], im = q.clip ? img[q.clip] : img[q.img]; g.save(); g.beginPath(); g.roundRect(-255, Y0 - 340, 510, 680, 34); g.clip(); if (q.clip) g.drawImage(im, 0, 96, 432, 576, -255, Y0 - 340, 510, 680); else g.drawImage(im, -272, Y0 - 340, 544, 680); g.restore(); } }
+  if (t > b(19.3) && t < b(21.9)) { const k = beat(t, 20, .1); word(g, w3, 0, STOP + 26, fitSize(g, w3, 800), { each: () => ({ sx: 1 + .12 * k, sy: 1 - .25 * k }) }); }
+  if (t > b(21.3)) {
+    word(g, w4, 0, LAST - 330, fitSize(g, w4, 640), { each: (i) => { const e = back(p(t, b(21.5) + i * .02, .2), 1.6); return { y: lerp(-180, 0, e), a: e * 3 }; } });
+    if (t >= b(22)) slabWord(g, w5, 0, LAST - 20, 270, NEON, INK, { rot: -.045, k: Math.max(.01, back(p(t, b(22), .2), 2.2)) });
+    if (t >= b(22.95)) word(g, w6, 0, LAST + 300, fitSize(g, w6, 860), { each: (i, n) => { const e = back(p(t, b(23) + i * .022, .2), 2.6), u = p(t, b(23.2), .25), f = Math.sin(t * 26 - i * .95) * u; return { y: lerp(240, 0, e) + f * 34, r: f * .1 + lerp(.5, 0, e), sx: 1 - f * .07, sy: Math.max(.01, e) * (1 + f * .13), a: e * 3 }; } });
+  }
+  over.material.uniforms.a.value.needsUpdate = true;
+}
+
+function pose(t) {                                                                            // beats 0-16: the phone and the snake
+  const q = quint(p(t, 0, b(2.8))), late = p(t, b(2.2), b(1)); phone.rotation.set(lerp(1.5, 0, q) - .05 * Math.sin(late * 3), lerp(-TAU * 2.42, 0, q) + (t < b(3) ? .16 * sm(late) : lerp(.16, 0, quint(p(t, b(3), b(.8))))), lerp(1.9, 0, q) - .04 * sm(late));
+  phone.position.y = 0; phone.updateMatrix(); { const open = outExpo(p(t, b(3), b(.8))) * (1 - inOut(p(t, b(9.6), b(1.1)))); CLIP.forEach((c, i) => { c.copy(CL0[i]); c.constant += open * 14; c.applyMatrix4(phone.matrix); }); } clips.forEach((c, i) => c.at(t + (c.film ?? i) * .23));
+  for (const [i, o] of layers.entries()) {
+    if (o.base) continue; const d = o.order * .1, e = back(p(t, b(3) + d, b(1.5)), 1.5) * (1 - inOut(p(t, b(9.5) + (1 - o.order) * .12, b(1.2)))), w = wob[i], tl = o.tilt || [w[0] * .25, w[1] * .3, w[2] * .12], n = Math.sin(t * 1.7 + w[3] * 9) * .05 * e;
+    o.me.position.set(o.x * (1 + .22 * e) + (w[0] * .25 + (o.dx || 0)) * e, o.y * (1 + .1 * e) + n + (o.dy || 0) * e, o.home + (o.z ?? 1) * e); o.me.rotation.set(tl[0] * e + n * .6, tl[1] * e, tl[2] * e); if (o.id === 'avatar') { o.me.position.set(o.x, o.y, o.home); o.me.rotation.set(0, 0, 0); }
+    if (o.post) bend(o, e * (w[0] > 0 ? 1 : -1) * 1.5, w[1]); o.sh.material.opacity = .75 * clamp(e); o.sh.position.set(o.x * (1 + .1 * e), o.y - .22 * e, .2); o.sh.visible = e > .01 && o.id !== 'avatar';
+  }
+  phone.userData.glass.material.opacity = 1; phone.userData.glass.visible = t < b(3) || t > b(10.8);
+  const sS = snake.sS, tot = snake.rest - sS, k = p(t, b(8.7), b(5.7)); let h = sS + tot * (.12 * k + .88 * sm(k) ** 1.15); h -= 1.5 * sm(p(t, b(14.75), b(.5))); h = lerp(h, snake.len - .5, inCubic(p(t, b(15.25), b(.7))));
+  const lift = .14 * sm(p(t, b(7.7), b(1))); snake.set(h, Math.min(h, lerp(sS, 25, sm(p(t, b(8.7), b(4.6))))), { t, wave: .32 * p(t, b(10), 1) * (1 - p(t, b(15), .2)), tongue: t < b(13) ? 1 : .55 + .75 * Math.abs(Math.sin(t * 15)) * (Math.sin(t * 4) > -.2 ? 1 : .3), lift: lift ? (c, s) => { if (s < sS + .4) c.z += lift * (1 - sm((s - sS) / .4)); } : null });
+  snake.mat.emissiveIntensity = .22 - .19 * p(t, b(8.7), b(2.5)); snake.mat.envMapIntensity = 1.1 - .25 * p(t, b(8.7), b(2.5)); if (t < b(9.5)) { snake.mesh.matrixAutoUpdate = false; phone.updateMatrix(); snake.mesh.matrix.copy(phone.matrix); } else { snake.mesh.matrixAutoUpdate = true; snake.mesh.position.set(0, 0, 0); snake.mesh.rotation.set(0, 0, 0); }
+  const sw = p(t, .1, .75); sweep.intensity = 900 * Math.sin(Math.PI * sw) * (t < .85 ? 1 : 0); sweep.position.set(lerp(-9, 9, sw), 5, 11); sweep.decay = 1.6;
+  bg.material.uniforms.k.value = lerp(.35, 1, p(t, 0, .5)) * (1 + .5 * beat(t, 3) + .35 * beat(t, 12)); bg.material.uniforms.o.value.set(.5, .52);
+}
+const SHELF = [[b(24), [0, 1.5, 17, 0, 0, 0, .1]], [b(24.6), [0, .4, 26.5, 0, 0, 0, 0], quint], [b(25.8), [.5, .1, 25.2, 0, 0, 0, -.02], soft], [b(26.25), [0, -30, 26.5, 0, -30.2, 0, 0], inOut], [b(27.9), [-.5, -30.2, 25.4, 0, -30.2, 0, .02], soft], [b(28.35), [0, -60, 26.5, 0, -60, 0, 0], inOut], [b(30), [.5, -60, 25.4, 0, -60, 0, -.02], soft], [b(30.45), [0, -85, 30, 0, -85, 0, 0], inOut], [b(31.6), [0, -85, 27, 0, -85, 0, 0], soft], [b(32), [0, -85, 3, 0, -85, 0, .5], (k) => k ** 4]];
+function shelves(t) {
+  clips.forEach((c, i) => c.at(t + (c.film ?? i) * .31)); const pop = (n, d = 0) => Math.max(.001, back(p(t, b(n) + d, .3), 1.9)), on = (g, y) => { g.visible = Math.abs(cam.position.y - y) < 24; };
+  const { a, v, s, tiles, films, sites, last } = cards; on(a, 0); on(v, -30); on(s, -60); on(last, -85);
+  const r1 = (t - b(24)) * 2.1 + 3.2 * outExpo(p(t, b(24), .7)); tiles.forEach((g, i) => { const w = r1 + i * TAU / 4, z = Math.cos(w) * 4.3; g.position.set(Math.sin(w) * 2.5, -z * .9 - .1, z); g.rotation.set(.12, Math.sin(w) * .55 + Math.sin(t * 2 + i) * .12, Math.sin(w) * -.12); g.scale.setScalar(pop(24, i * .05) * 1.08); });
+  const wa = a.userData.word; wa.scale.setScalar(.8 * (1 + .1 * beat(t, 25) + .06 * beat(t, 24.5))); wa.position.set(-.1, 0, 0);
+  const r2 = -1.2 + 1.2 * outExpo(p(t, b(25.9), .5)) + outExpo(p(t, b(26.75), .3)) + outExpo(p(t, b(27.5), .3)) + (t - b(26)) * .06; films.forEach((g, i) => { const w = (i - r2) * TAU / films.length, z = Math.cos(w) * 4.4; g.position.set(Math.sin(w) * 4.5 - .1, -1.75 - z * .06, z - .6); g.rotation.set(0, Math.sin(w) * .7, .02 * Math.sin(t * 3 + i)); g.scale.setScalar(1.08); });
+  const wv = v.userData.word; wv.position.set(-.1, 3.75, 4.6); wv.scale.setScalar(.68 * (1 + .1 * beat(t, 27))); wv.renderOrder = 5;
+  sites.forEach((g, i) => { const e = back(p(t, b(28.3) + i * .11, .42), 1.3), f = i - 1; g.position.set(lerp(9 * (i % 2 ? 1 : -1), f * -.35, e), 1.5 - f * 1.75, -f * -1.7); g.rotation.set(-.12, lerp(1.4, -.32 + .1 * Math.sin(t * 1.6 + i), e), .03); g.scale.setScalar(.84); });
+  const ws = s.userData.word; ws.position.set(-.1, -4.15, 4); ws.scale.setScalar(.66 * (1 + .1 * beat(t, 29))); ws.renderOrder = 5;
+  last.visible = false;
+  bg.material.uniforms.k.value = .75 + .6 * beat(t, 24) + .4 * (beat(t, 26) + beat(t, 28)) + .5 * beat(t, 30.5); bg.material.uniforms.o.value.set(.5, .52);
+}
+function endPose(t) { const k = back(p(t, b(32), .5), 1.4), out = inCubic(p(t, b(35.5), b(.5))); endG.scale.setScalar(Math.max(.001, .74 * k * (1 - out * .97))); endG.position.set(lerp(-.05, 0, out), lerp(2.55, .3, out), 0); endG.rotation.set(.05 * Math.sin(t * 2), lerp(-2.4, 0, outExpo(p(t, b(32), .8))) + .38 * Math.sin((t - b(32)) * 1.9) + out * 3, 0); bg.material.uniforms.k.value = (.9 + .5 * beat(t, 32) + .25 * beat(t, 34)) * (1 - out * .65); bg.material.uniforms.o.value.set(.5, .58); }
+
+let part = '';
+function draw(t, jx, jy, target) {
+  const s = t < b(16) ? 'phone' : t < b(24) ? 'type' : t < b(32) ? 'deck' : 'end'; phone.visible = snake.mesh.visible = s === 'phone'; deck.visible = s === 'deck'; endG.visible = s === 'end'; part = s;
+  if (s === 'type') { drawType(t); over.visible = true; stageLights.visible = bg.visible = false; R3.render(scene, cam); stageLights.visible = bg.visible = true; return; }
+  const c = s === 'phone' ? keys(t, CAM) : s === 'deck' ? keys(t, SHELF) : [0, 0, 26, 0, 0, 0, 0]; let sh = 0; for (const [n, a] of [[3, .1], [12, .12], [24, .12], [32, .08]]) sh += a * beat(t, n, .1);
+  cam.position.set(c[0] + sh * Math.sin(t * 91) * c[2] * .03, c[1] + sh * Math.cos(t * 77) * c[2] * .03, c[2]); cam.up.set(Math.sin(c[6]), Math.cos(c[6]), 0); cam.lookAt(c[3], c[4], c[5]); cam.near = Math.max(.05, c[2] * .01); cam.setViewOffset(W, H, jx, jy, W, H); cam.updateProjectionMatrix();
+  if (s === 'phone') pose(t); if (s === 'deck') shelves(t); if (s === 'end') endPose(t);
+  drawOver(t); R3.render(scene, cam);
+}
+// how many instants are averaged into one frame: many where the picture is fast (a whip), few where it is calm
+const BLUR = [[0, 14], [b(1.2), 8], [b(2.2), 3], [b(3), 16], [b(3.9), 3], [b(5.1), 10], [b(7.8), 4], [b(9.4), 9], [b(12.2), 9], [b(15), 12], [b(16), 8], [b(16.8), 1], [b(17.8), 28], [b(18.1), 3], [b(18.4), 28], [b(18.75), 3], [b(18.95), 28], [b(19.25), 28], [b(20.1), 3], [b(21.3), 24], [b(21.8), 5], [b(22.9), 16], [b(23.5), 24], [b(24), 10], [b(24.8), 5], [b(25.75), 18], [b(26.3), 5], [b(26.7), 10], [b(27.1), 4], [b(27.45), 10], [b(27.85), 18], [b(28.4), 6], [b(29.2), 3], [b(29.95), 18], [b(30.45), 8], [b(31.5), 18], [b(32), 10], [b(32.7), 4], [b(32.95), 12], [b(33.5), 4], [b(33.95), 12], [b(34.5), 4], [b(35.4), 12]];
+window.seek = (t) => {
+  const n0 = [...BLUR].reverse().find(([a]) => t >= a - 1e-6)[1], n = Math.max(1, Math.round(n0 * (window.QUALITY ?? 1))), light = t >= b(16) && t < b(24), lin = [.0242, 1, .3325];
+  // one frame never mixes two scenes
+  const cut = [16, 24, 32].map(b).find((c) => c > t + 1e-6) ?? D, times = Array.from({ length: n }, (_, i) => Math.min(t + i / n * (.62 / 30), cut - 1e-4));
+  const bar = sm(p(t, b(20), .13)) * (1 - inOut(p(t, b(21.35), .2))), fl = t < b(16) ? inCubic(p(t, b(15.6), b(.38))) : t < b(17) ? 1 - p(t, b(16), .22) : t >= b(24) && t < b(25) ? .0 : 0;
+  post.frame({ times, draw, look: light ? { bloom: 0, lens: .16 + .25 * beat(t, 18, .2) + .3 * bar + .22 * beat(t, 23, .2), fringe: .012 + .03 * (beat(t, 16) + beat(t, 20) + beat(t, 23)), vig: .42, grain: .012, bar, frame: [.003, .003, .003], flash: [...lin, fl] }
+    : { bloom: t >= b(24) && t < b(32) ? 1.15 : t >= b(32) ? 1.0 : .95, threshold: 1.2, lens: (t < b(16) ? .1 : .14) + .22 * (beat(t, 3) + beat(t, 24) + beat(t, 26.1) + beat(t, 28.2)), fringe: .006 + .03 * (beat(t, 3) + beat(t, 12) + beat(t, 24) + beat(t, 30.5) + beat(t, 32)), vig: .5, flash: fl ? [...lin, fl] : [1, 1, 1, .0] } });
+};
+const q = (n, type, o = {}) => ({ t: Math.max(0, b(n)), type, ...o }), many = (n, f) => Array.from({ length: n }, (_, i) => f(i)), G = (from, to, parts, gain = 1) => ({ type: 'groove', feel: 'trap', t: b(from), end: b(to), bpm: 60 / B, parts, gain });
+window.CUES = [
+  // 0-4: the phone flies in, the hook
+  q(0, 'hit', { gain: .8 }), q(0, 'whoosh', { dur: .5, gain: .8 }), q(.75, 'whoosh', { dur: .35, gain: .5, pan: .4 }), q(1.4, 'whoosh', { dur: .35, gain: .35, pan: -.4 }), G(0, 3, 'oud hat bass'), q(1.6, 'riser', { dur: b(1.4), gain: .8 }),
+  q(3, 'hit', { gain: 1.1 }), q(3, 'clap', { gain: .9 }), q(3.02, 'whoosh', { dur: .5, gain: 1 }), ...many(11, (i) => q(3.1 + i * .11, 'pop', { pitch: [0, 1, 5, 7, 8, 12, 13, 17, 19, 20, 24][i], gain: .34, pan: (i % 3 - 1) * .5 })),
+  // 4-8: flying through the posts to the logo
+  G(4, 8, 'kick bass hat oud'), q(5, 'whoosh', { dur: .55, gain: .9, pan: -.3 }), q(6.8, 'whoosh', { dur: .5, gain: .9, pan: .3 }), q(7.7, 'ding', { f: 1174.7, gain: .5 }), q(7.7, 'pad', { dur: 2.2, notes: [146.8, 220, 311.1], gain: .9 }),
+  // 8-16: the snake
+  q(8.6, 'hiss', { dur: .9, gain: .7, pan: -.2 }), q(8.8, 'rattle', { dur: 1.0, gain: .5, pan: .2 }), G(8, 11.5, 'kick bass hat perc'), q(9.6, 'whoosh', { dur: .7, gain: .6 }), q(11.5, 'clap', { gain: .8 }), q(11.5, 'pop', { gain: .5 }), q(12, 'hit', { gain: 1 }), q(12, 'clap', { gain: .9 }), G(12, 14.75, 'kick bass hat perc oud'),
+  q(13, 'rattle', { dur: 1.1, gain: .7, pan: .3 }), q(13.2, 'riser', { dur: b(2.6), gain: 1 }), q(15.15, 'hiss', { dur: .42, gain: 1.5 }), q(15.45, 'whoosh', { dur: .28, gain: 1.2 }),
+  // 16-24: the poster of words
+  q(16, 'hit', { gain: 1.35 }), q(16, 'clap', { gain: .8 }), G(16, 20, 'kick bass hat clap perc oud'), ...many(5, (i) => q(16 + i * .085, 'key', { gain: .6 })), q(17.85, 'whoosh', { dur: .25, gain: .9 }), q(18.1, 'tick', { gain: .9 }), q(18.5, 'whoosh', { dur: .2, gain: .8 }), q(18.75, 'tick', { gain: .9, f: 2500 }), q(19, 'whoosh', { dur: .2, gain: .8 }), q(19.25, 'tick', { gain: .9, f: 2800 }), q(19.4, 'whoosh', { dur: .28, gain: 1.1 }),
+  q(20, 'tapestop', { gain: 1 }), q(20, 'slam', { gain: 1.1 }), q(20.75, 'heart', { gain: .8 }), q(21.1, 'riser', { dur: b(.4), gain: .5 }), q(21.5, 'clap', { gain: .9 }), q(21.5, 'kick', { gain: 1 }), q(21.75, 'tick', { gain: .7 }), q(22, 'hit', { gain: 1.1 }), q(22, 'clap', { gain: .9 }), G(22, 23, 'hat perc'), ...many(9, (i) => q(23 + i * .055, 'pop', { pitch: i * 2, gain: .5, pan: (i / 8 - .5) * .9 })), q(23, 'hit', { gain: .7 }), q(23.35, 'riser', { dur: b(.65), gain: 1 }),
+  // 24-32: logo, video, site
+  q(24, 'hit', { gain: 1.35 }), G(24, 31.5, 'kick bass hat clap perc oud high'), q(25.9, 'whoosh', { dur: .3, gain: 1 }), q(26.1, 'hit', { gain: .7 }), q(26.75, 'whoosh', { dur: .2, gain: .5 }), q(27.5, 'whoosh', { dur: .2, gain: .5 }), q(28, 'whoosh', { dur: .3, gain: 1 }), q(28.25, 'hit', { gain: .7 }), ...many(3, (i) => q(28.4 + i * .26, 'slam', { gain: .35, pan: i % 2 ? .3 : -.3 })), q(30.1, 'whoosh', { dur: .3, gain: 1 }), ...many(11, (i) => q(30.35 + i * .047, 'pop', { pitch: 24 - i, gain: .4, pan: (i / 10 - .5) * .9 })), q(31.4, 'riser', { dur: b(.6), gain: 1 }),
+  // 32-36: the mark, the answer to the hook, back to the start
+  q(32, 'hit', { gain: 1.2 }), q(32, 'pad', { dur: 1.5, notes: [146.8, 220, 293.7, 370], gain: 1.2 }), G(32, 35.4, 'kick bass hat oud perc'), q(33, 'clap', { gain: .9 }), q(33, 'hit', { gain: .6 }), q(34, 'ding', { f: 1174.7, gain: .7 }), q(34, 'pop', { gain: .7 }), q(34.6, 'rattle', { dur: .5, gain: .4 }), q(35.35, 'riser', { dur: b(.65), gain: .7 })];
+</script>

@@ -226,8 +226,54 @@ def crowd(c):
     return filt(filt(out, "band", [350, 1900]), "low", 2600) * .05 * np.minimum(1, t / .25) * np.minimum(1, (d - t) / .4)
 
 
+# ---- the trap kit: a long tuned bass drum with overtones a phone can play, and the snake ---------------
+def e808(c):
+    d, f = c.get("dur", .5), c["f"]
+    t = T(d)
+    g = f * 2 ** (c.get("slide", 0) / 12 * np.clip((t - d * .45) / (d * .25), 0, 1))
+    s = np.sin(2 * np.pi * np.cumsum(g + 130 * np.exp(-t / .016)) / SR)
+    return (np.tanh(3.2 * s) * .62 + .3 * s) * np.exp(-t / (d * .9)) * np.minimum(1, (d - t) / .02) * np.minimum(1, t / .002)
+
+
+def hiss(c):
+    d = c.get("dur", .7)
+    t = T(d)
+    n = noise(d)
+    return (filt(n, "band", [5200, 11000]) * .5 + filt(n, "band", [2600, 4600]) * .18) * np.sin(np.pi * np.clip(t / d, 0, 1) ** .6) * (1 + .25 * np.sin(2 * np.pi * 31 * t))
+
+
+def rattle(c):
+    """a rattlesnake: about 24 dry clicks a second, slightly uneven"""
+    d = c.get("dur", .9)
+    out, t0 = np.zeros(int((d + .05) * SR)), 0.0
+    while t0 < d:
+        t = T(.03)
+        s = filt(noise(.03), "band", [3200, 9500]) * np.exp(-t / .005) * rng.uniform(.5, 1) * np.sin(np.pi * min(1, t0 / d + .08)) ** .7
+        i = int(t0 * SR)
+        out[i:i + len(s)] += s
+        t0 += rng.uniform(.034, .046)
+    return out * .7
+
+
+def tapestop(c):
+    """the music dies like a record being stopped"""
+    t = T(.42)
+    f = 220 * (1 - t / .43) ** 1.6
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (sum(np.sin(ph * m) / m for m in (1, 2, 3, 5)) * .4 + filt(noise(.42), "low", 900) * .25) * (1 - t / .42)
+
+
+def heart(c):
+    out = np.zeros(int(.5 * SR))
+    for o, g in ((0, 1), (.17, .7)):
+        t = T(.22)
+        i = int(o * SR)
+        out[i:i + len(t)] += np.tanh(2 * sweep(95, 52, .22, .03)) * np.exp(-t / .06) * g
+    return out
+
+
 SHOTS = {f.__name__: f for f in (kick, clap, hat, hit, whoosh, pop, key, tick, ding, crumble, riser, sad, pluck, bass, pad,
-                              oud, piano, dum, tek, sizzle, street, creak, slam, shutter, crowd)}
+                              oud, piano, dum, tek, sizzle, street, creak, slam, shutter, crowd, e808, hiss, rattle, tapestop, heart)}
 A = 440.0
 
 
@@ -262,8 +308,37 @@ def maqsum(c):
     return [o for o in out if o["t"] < c["end"] - .01]
 
 
+def trap(c):
+    """half-time trap with a darbuka and an oud riff in D Hijaz; c["parts"] says which players are in. 16 steps to the bar, counted from the start of the film"""
+    s, out = 15 / c["bpm"], []
+    on = set(c["parts"].split())
+    for i in range(round(c["t"] / s), round(c["end"] / s)):
+        k, bar, t = i % 16, i // 16, i * s
+        root = HIJAZ[0] - 12 + (0, 0, 1, -2)[bar % 4]
+        if "kick" in on and k in ((0, 6, 10), (0, 3, 10, 14))[bar % 2]:
+            out.append(dict(type="kick", t=t, gain=.95))
+        if "bass" in on and k in ((0, 6, 10), (0, 3, 10, 14))[bar % 2]:
+            out.append(dict(type="e808", t=t, f=note(root + (12 if k == 14 else 0)), dur=s * (5.4 if k in (0, 10) else 3), slide=(0, 0, 0, 5)[bar % 4] if k == 10 else 0, gain=.62))
+        if "clap" in on and k == 8:
+            out += [dict(type="clap", t=t, gain=1.0), dict(type="tek", t=t, gain=.6)]
+        if "hat" in on:
+            if k % 2 == 0:
+                out.append(dict(type="hat", t=t, gain=.42 if k % 4 else .6, pan=.2, open=k == 14 and bar % 2 == 0))
+            if (bar % 2 and k in (12, 13)) or (bar % 4 == 2 and k == 7):
+                out += [dict(type="hat", t=t + s * j / 3, gain=.26 + .07 * j, pan=.2) for j in range(3)]
+        if "perc" in on and k in (0, 3, 6, 7, 11, 13):
+            out.append(dict(type="dum" if k in (0, 6) else "tek", t=t, gain={0: .7, 6: .55, 7: .3, 13: .35}.get(k, .55), pan=-.3))
+        riff = (0, None, 1, None, 2, None, 1, 0, None, None, 3, None, 2, 1, None, None, 0, None, 1, None, 2, None, 4, None, 3, 2, None, 1, 2, None, 0, None)
+        n = riff[i % 32]
+        if "oud" in on and n is not None:
+            out += [dict(type="oud", t=t, f=note(HIJAZ[n] + (12 if "high" in on else 0)), gain=.62, pan=-.12, dur=.9), dict(type="oud", t=t + .01, f=note(HIJAZ[n]), gain=.34, pan=.14, dur=.9)]
+    return [o for o in out if c["t"] - .001 <= o["t"] < c["end"] - .01]
+
+
 def groove(c):
     """expand {"type":"groove","t":a,"end":b,"bpm":120,"feel":"house|funny|deep|maqsum"} into one-shots"""
+    if c["feel"] == "trap":
+        return trap(c)
     if c["feel"] == "maqsum":
         return maqsum(c)
     spb, t, out, b = 60 / c["bpm"], c["t"], [], 0

@@ -46,10 +46,11 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.once('listening', r));
 const base = `http://127.0.0.1:${server.address().port}/reels-studio/scenes/`;
 
-const browser = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const launch = () => pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await launch();
 
-async function open(item, size) {
-  const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
+async function open(item, size, from = browser) {
+  const page = await from.newPage({ viewport: size, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => { console.error(`[${item.id}]`, e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (m.type() === 'error') console.error(`[${item.id}]`, m.text()); });
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) { console.error(`[${item.id}] missing ${r.url()}`); process.exitCode = 1; } });
@@ -94,8 +95,9 @@ async function renderReel(item) {
   }
 
   const workers = item.workers || 4;
-  const pages = [first];
-  while (pages.length < workers) pages.push(await open(item, size));
+  // one browser draws all its 3D on one thread, so each worker gets its own
+  const extra = await Promise.all(Array.from({ length: workers - 1 }, launch));
+  const pages = [first, ...await Promise.all(extra.map((b) => open(item, size, b)))];
   let next = 0; const t0 = Date.now();
   await Promise.all(pages.map(async (page) => {
     while (next < total) {
@@ -104,7 +106,7 @@ async function renderReel(item) {
       await page.screenshot({ path: path.join(tmp, `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 96 });
     }
   }));
-  await Promise.all(pages.map((p) => p.close()));
+  await Promise.all([first.close(), ...extra.map((b) => b.close())]);
 
   const wav = mix();
   const enc = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(tmp, '%05d.jpg'), '-i', wav,

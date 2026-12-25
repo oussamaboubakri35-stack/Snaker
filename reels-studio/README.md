@@ -15,6 +15,7 @@ Needs Node, Playwright with Chromium, ffmpeg, and Python with numpy and scipy. R
 | 3D explainer | `explainer3d` | A question about *your* logo, answered with something physical; worth saving |
 | Tick-cut | `tickcut` | Mark fixed in the centre, cuts slow down, last shot is the first one: it loops |
 | Story | `story` | A named person with a problem ("3am Salah"): you stay to see what happens to them, and you send it because you know one |
+| Profile in 3D | `phone3d` | The Instagram profile everyone knows bursts open and the logo comes alive: "how did they do that?", then "taw 7ellou" sends people to the profile |
 | Glass post | `glasspost` | Real refraction over big type |
 
 **The logo.** The only Snaker mark is the neon S-snake with the white keyframe diamond, from the owner's site. Flat use: `mark()` or `lockup()` in `scenes/brand.js`. 3D use: `loadMark()` or `snakeTube()` in `scenes/mark3d.js`, which read `assets/snaker.svg`. Do not redraw it, and do not take a mark from anywhere else. Colours: neon `#2BFF9C`, deep `#00B85C`, ink `#0A0A0A`, bone `#eceee8`. Type: Anton for hooks with the key word in a neon box, Big Shoulders Display for the wordmark, Familjen Grotesk for the rest.
@@ -38,6 +39,10 @@ The recipe, and why the first 3am reel worked, is in `ANALYSIS.md`. Draw the cha
 
 **Voice first.** A story is never delivered without its voice. Voice: "Adel" on ElevenLabs (Tunisian accent, model eleven_v4), text in Arabic letters, one take of about 440 credits for 29 seconds. **Rights:** a take made on the ElevenLabs free plan may not be used commercially, even after upgrading; before posting or publishing, make the take on a paid plan or let the owner record the text on a phone. The voice in `story/3am_salah` dated 24 Dec 2026 is a free-plan take, so it is a draft. The voice sets the timing: `story/3am_salah/make.py` cuts it in its pauses, then places every cut, caption and sound on the word times. Copy it for the next episode.
 
+## The 3D profile reel
+
+`scenes/phone3d.html` holds the film, cut on beats (`b(n)` is the time of beat n). `phoneui.js` draws the profile screen, `snake.js` the live logo, `post.js` the finish: real motion blur (up to 28 instants averaged into one frame), glow, lens, colour fringe. Words, posts, logos and handle are in the day file, so it can be made again with a client's own profile. Rendering takes much longer than the flat styles because of the blur; use `--sheet` first. The profile screen shows services in place of follower numbers: do not put invented numbers there.
+
 ## Rules for a new day
 
 1. **Four different styles, and no repeat of yesterday's idea.** Reuse a scene only with a new subject. Write at least one new scene each day.
@@ -54,6 +59,7 @@ The recipe, and why the first 3am reel worked, is in `ANALYSIS.md`. Draw the cha
 
 | Job | Hook |
 |---|---|
+| Profile visit | Ma t7ellech el profil hedha (made, 25 Dec) |
 | Send | Ki el client y9ollek: "n7eb 7aja simple" |
 | Send | Client: "site s8ir, juste page wa7da". 3 jem3at ba3d 😂 |
 | Send | POV: el client yab3athlek el logo screenshot |

@@ -75,6 +75,14 @@ def layout():
         b = timing.get(str(last), {}).get("end", a + .062 * sum(len(w[0]) + 1 for w in spoken))
         a = timing.get(str(first), {}).get("start", a)
         tot = sum(len(w[0]) + 1 for w in spoken)
+        said = timing.get(str(first), {}).get("words", [])        # real time of each spoken word, when known
+        slot, seen = [], 0                                        # "el" and "w" are part of the next word when spoken
+        for w in spoken:
+            slot.append(seen)
+            seen += w[0].lower() not in ("el", "w")
+        if said and seen > len(said):
+            sys.exit(f"captions of line {first} have more words than the voice: {[w[0] for w in spoken]}")
+        k = 0
         n, y, li0, rows = 0, top, None, {}
         for txt, s, c in lines:
             rows[len(rows)] = y
@@ -89,7 +97,8 @@ def layout():
                 if first == 14 and li == 2:
                     t = 29.15
                 else:
-                    t = a + (b - a) * n / tot * .96 - .04
+                    t = said[slot[k]] - .04 if said else a + (b - a) * n / tot * .96 - .04
+                    k += 1
                     n += len(w) + 1
                 items.append(dict(spr=sprite(w, s, c), x=x, y=rows[li], t=t, hide=hide, opt=opt, size=s, word=w,
                                   ghost=opt.get("ghost"), red=c == RED, yellow=c == YEL))

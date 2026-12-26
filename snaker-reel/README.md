@@ -52,3 +52,9 @@ python3 tools/split_voice.py TAKE.mp3 build/voice_tn      # one recording of all
 python3 tools/make_sound.py build/sound_tn.wav build/voice_tn
 python3 tools/compose.py build/frames build/sound_tn.wav build/snaker_reel_tn.mp4 build/voice_tn/timing.json
 ```
+
+If the voice service gives the time of each word, pass it as `WORDS.json` (see the top of `split_voice.py`) and the captions
+follow the voice word by word.
+
+The Tunisian video is not in this repo: its voice (Adel, ElevenLabs) was made on the free plan, which does not allow
+commercial use, and this repo is public.

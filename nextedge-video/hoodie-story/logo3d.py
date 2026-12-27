@@ -36,7 +36,7 @@ def shape(rings, depth, bevel=.007):
         sp = c.splines.new("POLY"); sp.points.add(len(q) - 1); sp.use_cyclic_u = True
         for a, p in zip(sp.points, q):
             a.co = (*p, 0, 1)
-    c.materials.append(bone); return link(bpy.data.objects.new("s", c), rot=(math.pi / 2, 0, 0))
+    c.materials.append(bone.copy()); return link(bpy.data.objects.new("s", c), rot=(math.pi / 2, 0, 0))
 
 
 pts = [p["pts"] for p in P]; holes = {24: 39}
@@ -88,8 +88,9 @@ soft = lambda x: 1 - (1 - min(1, max(0, x))) ** 4                               
 
 def state(f):
     b = f / FPS / BEAT                                                                              # time in beats
-    for o, t, d in T.values():
-        o.location.y = HIDE + (SHOW - HIDE) * soft((b - t) / (d * 1.6))
+    for o, t, d in T.values():                                                                      # each piece rises out of the black and lights up, instead of appearing at once
+        o.location.y = HIDE + (SHOW - HIDE) * ease(min(1, max(0, (b - t) / (d * 1.5))) ** .6); g = ease((b - t - .06) / .55)
+        o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = [x + (y - x) * g for x, y in zip((*lin("#0B0B0C"), 1), (*lin("#EDEBE4"), 1))]
     u = ease(b / 5.6); drift = f / 140                                                              # one long camera move, close on the N, then the whole badge
     a, r, h = math.radians(-48 + 44 * u + 7 * drift), 3.7 + 3.75 * u - .55 * drift, 2.3 - .5 * u; tx, tz = -.42 * (1 - u), 2.45 - .80 * u
     cam.location = (tx + r * math.sin(a), -r * math.cos(a), h); aim(cam, (tx, 0, tz)); cd.dof.focus_distance = (cam.location - __import__("mathutils").Vector((tx * .8, -.15, tz))).length
@@ -102,7 +103,7 @@ def state(f):
 for f in range(-1, last + 3):                                                                      # keys, so Blender blurs what moves
     state(f)
     for o, *_ in T.values():
-        o.keyframe_insert("location", index=1, frame=f)
+        o.keyframe_insert("location", index=1, frame=f); o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].keyframe_insert("default_value", frame=f)
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cd.dof.keyframe_insert("focus_distance", frame=f); sweep.keyframe_insert("location", frame=f); sweep.keyframe_insert("rotation_euler", frame=f)
     for l in (key, rim, rim2, back, sweep):
         l.data.keyframe_insert("energy", frame=f)

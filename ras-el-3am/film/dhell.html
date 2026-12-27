@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script type="module">
+import * as F from './fog.js';
+const { mix, ramp, rgb, NEON } = F;
+// 3. "Edh-dhell": 3D frames by tools/dhell_scene.py. A small thing on a table, and the big shadow that the right light gives it.
+const A = [0, 5.4, 9.2, 13.0, 16.4, 20.6], DIR = window.ITEM?.plates || 'out/plates/dhell';
+window.DURATION = 25;
+const beats = [0, 1.5 + .34, A[1], A[1] + 1.0, A[2], A[2] + .95, A[3] + 1.55, A[4] + 2.0, A[5]];
+window.CUES = [{ t: 0, type: 'groove', end: 13, bpm: 96, feel: 'maqsum', gain: .62 }, { t: 0, type: 'hit', gain: .8 }, { t: 1.2, type: 'whoosh', gain: .5 }, { t: 1.84, type: 'hit', gain: 1.1 }, { t: 1.84, type: 'ding', gain: .4, f: 1318 },
+  { t: A[1] - .25, type: 'whoosh', gain: .6 }, { t: A[1], type: 'hit', gain: .7 }, ...[0, 1, 2, 3, 4].map((i) => ({ t: A[1] + 1.05 + i * .57, type: 'whoosh', dur: .3, gain: .45 })), { t: A[2] - .25, type: 'whoosh', gain: .6 }, { t: A[2], type: 'hit', gain: .7 }, { t: A[2] + .95, type: 'crumble', dur: .7, gain: .5 }, { t: A[2] + 1.0, type: 'ding', gain: .4, f: 1174 },
+  { t: 13, type: 'tapestop', gain: .8 }, { t: 13.05, type: 'tick', gain: .8 }, { t: 13.2, type: 'pad', dur: 3.4, notes: [73.4, 110, 146.8], gain: 1.3 }, { t: 13.7, type: 'riser', dur: .85, gain: .6 }, { t: A[3] + 1.5, type: 'tick', gain: 1, f: 3000 }, { t: A[3] + 1.55, type: 'hit', gain: 1.2 }, { t: A[4] + .7, type: 'hiss', dur: 1.2, gain: .5 }, { t: A[4] + 2, type: 'hit', gain: 1 }, { t: A[4] + 2, type: 'ding', gain: .5, f: 1480 },
+  { t: A[4], type: 'groove', end: 24.6, bpm: 96, feel: 'maqsum', gain: .7, riff: [4, null, 3, 2, 3, null, 1, 2, 0, null, 1, 2, 3, 2, 1, null] }, { t: A[5], type: 'whoosh', gain: .6 }, { t: A[5] + 1.2, type: 'pop', gain: .7, pitch: 5 }];
+window.seek = async (t) => {
+  const im = await F.frame(DIR, Math.min(599, Math.round(t * 24))), cut = beats.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 7) : 0), 0);
+  const dead = t >= A[3] && t < A[4] ? (t < 14.5 ? 1 - ramp(t, 13, 13.08) : ramp(t, 14.5, 14.62)) : 1, neon = ramp(t, A[4] + 1.9, A[4] + 2.2) * (1 - ramp(t, A[5] - .1, A[5]));
+  F.plate(im, { light: [540 - 90 * Math.sin(t * 1.15), 900], col: rgb('#FFD293').map((v, i) => mix(v, rgb(NEON)[i], neon * .85)), amb: rgb('#1A1009'), power: mix(.15, .8, dead), front: .42, zoom: 1.01 + .018 * cut }, t);
+  F.say(t, 0, 5.2, [['BUSINESS S8IR.', { y: 340, size: 132, hold: 1 }], ['DHELL KBIR.', { y: 494, size: 132, box: NEON, at: 1.84 }]]);
+  F.say(t, 5.4, 9.05, [['BOUTIQUE', { y: 340, size: 96 }], ['EL SEBBAT YTIR.', { y: 484, size: 132, box: NEON, at: 1.0 }]]);
+  F.say(t, 9.2, 12.95, [['IMMOBILIER', { y: 340, size: 96 }], ['ED-DAR WALLET 9SAR.', { y: 484, size: 118, box: NEON, at: 1.0 }]]);
+  F.say(t, 13.15, 16.3, [['BLA DHAW? 7AD MA YRA.', { y: 372, size: 112 }], ['EDH-DHAW HOUWA EL BRANDING.', { y: 512, size: 100, box: NEON, at: 1.42 }]]);
+  F.say(t, 16.5, 20.45, [['A7NA NECH3LOU EDH-DHAW.', { y: 340, size: 108 }]]); F.lockup(t < 20.5 ? t : 0, 18.6, 456, 84);
+  F.say(t, 20.7, 24.85, [['W ENTI, CHNOUWA TA3MEL?', { y: 340, size: 108 }], ['EKTEB EL MÉTIER MTE3EK', { y: 482, size: 104, box: NEON, at: 1.2 }], ['FEL COMMENTAIRES', { y: 608, size: 74, at: 1.5 }]]);
+  F.finish(t, ramp(t, 24.8, 25) * .7);
+};
+window.ready = F.fonts();
+</script>

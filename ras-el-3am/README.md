@@ -1,6 +1,25 @@
 # Ras el 3am 2027: 5 videos and 4 posts
 
-Status: proposal, waiting for the owner's ok. `look/videos_look.jpg` shows one frame per video.
+Made on 27 December 2026. Offer: "Pack fin d'année", logo + logo animé + 3 posts, ends 31/12, keyword "2027". No price shown, by the owner's choice.
 
-- `look/fog.html`: moving fog, light rays and shadows, drawn in the browser. About 0.3 s per frame. Needs the fonts of `reels-studio/`.
-- `look/blender_fog.py`: the 3D logo in real volumetric fog. About 7 s per frame at 45% on 4 cores.
+All five videos are 3D (Blender, Cycles), 25 s, 1080x1920, 24 fps, with lamps that move so the reflections travel over the wet ground, the lacquer and the logo.
+
+| Video | 3D scene | Film (words, fog, sound) | Idea |
+|---|---|---|---|
+| 1 El 7nach | `tools/hnach_scene.py` | `film/hnach.html` | Something crawls in the fog. The light comes on: it is the logo |
+| 2 El 7anout | `tools/hanout_scene.py` | `film/hanout.html` | People walk past a dark shop until its sign lights up |
+| 3 Edh-dhell | `tools/dhell_scene.py` | `film/dhell.html` | Small things, big shadows. The light is the branding |
+| 4 El achbe7 | `tools/achbe7_scene.py` | `film/achbe7.html` | Three ghosts of 2026: blurry logo, 7 colours, empty bio |
+| 5 El beb | `tools/beb_scene.py` | `film/beb.html` | A great door closes on the offer, one push for each day |
+
+Posts are in `posts/`, texts to publish in `CAPTIONS.md`. The finished MP4 files are not in the repository (`out/` is ignored).
+
+    tools/plates.sh hanout 50 8                            # the 600 frames of one video, about 45 minutes on 4 cores
+    node tools/render.mjs films.json --only 2_el_7anout    # words, fog and sound. --sheet for a contact sheet, --audio for the sound only
+    python3 tools/hanout_scene.py /tmp/x 30 5 t1.2,t14.4   # quick look at two moments
+    for k in 1 2 3; do python3 tools/post${k}_scene.py PICS/p$k.jpg 150 36; done && node tools/posts.mjs PICS posts 2    # posts
+
+- `tools/kit3d.py`: the 3D logo (`snaker()`, built from the numbers of the logo SVG), toy people (`Person`), wet floor (`wet`), moving lamps (`strip`, `sweep`), lamps that light chosen things only (`only`).
+- `film/fog.js`: fog, words and logo on top of the frames (`plate()`, `say()`, `lockup()`).
+- `tools/sound.py` comes from `reels-studio`: every sound is synthesised, so there is no music licence to worry about. No voice.
+- Words stay between y 230 and 1480: Instagram covers the rest.

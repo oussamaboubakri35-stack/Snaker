@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script type="module">
+import * as F from './fog.js';
+const { ramp, rgb, NEON, RED } = F;
+// 1. "El 7nach": 3D frames by tools/hnach_scene.py. Something crawls in the fog; the light comes on at 14 s and it is the logo.
+const ON = 14, DIR = window.ITEM?.plates || 'out/plates/hnach';
+window.DURATION = 25;
+window.CUES = [{ t: 0, type: 'hit', gain: .9 }, { t: 0, type: 'pad', dur: 5.2, notes: [73.4, 77.8, 110], gain: 1.7 }, { t: 5, type: 'pad', dur: 4.2, notes: [69.3, 73.4, 103.8], gain: 1.8 }, { t: 9, type: 'pad', dur: 4.9, notes: [65.4, 77.8, 98], gain: 1.9 }, { t: .5, type: 'rattle', dur: 1.6, gain: .5 }, { t: 1, type: 'hit', gain: .6 }, { t: 3.2, type: 'hiss', dur: .9, gain: .5 }, { t: 5, type: 'whoosh', gain: .6 }, { t: 5.5, type: 'hiss', dur: 1.1, gain: .75 }, { t: 7.0, type: 'hit', gain: .6 }, { t: 7.6, type: 'rattle', dur: 1.2, gain: .6 },
+  ...[1.9, 2.9, 3.9, 5.9, 6.7, 7.5, 8.3, 9.4, 10.1, 10.8, 11.5, 12.1, 12.7].map((t, i) => ({ t, type: 'heart', gain: .4 + i * .035 })), { t: 9, type: 'whoosh', gain: .6 }, { t: 9.4, type: 'rattle', dur: 3.6, gain: .4 }, { t: 12.1, type: 'riser', dur: 1.75, gain: .9 }, { t: 13.45, type: 'tick', gain: .8, f: 3000 }, { t: ON, type: 'hit', gain: 1.4 }, { t: ON, type: 'ding', gain: .5, f: 1174.7 },
+  { t: 13.714, type: 'groove', end: 24.4, bpm: 140, feel: 'trap', parts: 'kick bass clap hat perc oud', gain: .75 }, ...[18.2, 19.1, 20.0].map((t, i) => ({ t, type: 'pop', pitch: i * 4, gain: .8 })), { t: 21.1, type: 'whoosh', gain: .6 }, { t: 22.1, type: 'ding', gain: .4, f: 1480 }, { t: 24.45, type: 'tapestop', gain: .7 }, { t: 24.5, type: 'hiss', dur: .5, gain: .6 }];
+window.seek = async (t) => {
+  const im = await F.frame(DIR, Math.min(599, Math.round(t * 24))), on = ramp(t, ON, ON + .1) * (1 - ramp(t, 24.4, 24.8));
+  F.plate(im, { light: [560, 1050], col: rgb('#19D98C'), amb: rgb('#06281B'), power: 1, front: .55 - .28 * on, zoom: 1.02 + .05 * Math.exp(-Math.max(0, t - ON) * 5) * (t > ON) }, t);
+  F.say(t, 0, 4.85, [['FAMA 7AJA', { y: 380, size: 160, hold: 1 }], ['JEYA FEL 2027', { y: 552, size: 142, box: NEON, at: 1.0 }]]);
+  F.say(t, 5.15, 8.85, [['TA9REB...', { y: 400, size: 170 }], ['MA T5AFCH.', { y: 566, size: 130, box: RED, at: 1.85 }]]);
+  F.say(t, 9.3, 11.4, [['CHNOUWA HEDHA?', { y: 440, size: 140 }]]);
+  F.say(t, 11.6, 13.95, [['CH3EL EDH-DHAW.', { y: 440, size: 140 }]]);
+  F.say(t, 14.25, 18.0, [['HEDHA SNAKER.', { y: 440, size: 160, box: NEON }]]);
+  ['LOGO', 'VIDÉO', 'MOTION'].forEach((w, i) => F.say(t, 18.2 + i * .9, i < 2 ? 19.07 + i * .9 : 21.0, [[w, { y: 460, size: 230 }]]));
+  F.say(t, 21.15, 24.5, [['NABDEW 2027 M3A B3ADHNA?', { y: 326, size: 108 }], ['AB3ATH “2027” FEL DM', { y: 462, size: 110, box: NEON, at: .95 }]]); if (t < 24.5) F.lockup(t, 22.4, 588, 80);
+  F.finish(t, ramp(t, 24.75, 24.95) * .6);
+};
+window.ready = F.fonts();
+</script>

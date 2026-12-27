@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script type="module">
+import * as F from './fog.js';
+const { mix, ramp, rgb, NEON, RED } = F;
+// 4. "El achbe7": 3D frames by tools/achbe7_scene.py. Three ghosts of 2026; the light turns each one into something funny.
+const G = [3.4, 8.2, 13.0], FIX = 2.45, END = 17.9, CTA = 21.6, DIR = window.ITEM?.plates || 'out/plates/achbe7';
+window.DURATION = 25;
+window.CUES = [{ t: 0, type: 'hit', gain: 1 }, { t: 0, type: 'pad', dur: 3.6, notes: [73.4, 77.8, 110], gain: 1.7 }, { t: .5, type: 'creak', dur: 1.3, gain: .5 }, { t: 1.0, type: 'hit', gain: .7 }, { t: 2.6, type: 'whoosh', dur: .8, gain: .7 }, ...[.3, 1.2, 2.1, 3.0].map((t) => ({ t, type: 'heart', gain: .7 })),
+  ...G.flatMap((a, i) => [{ t: a, type: 'hit', gain: .85 }, { t: a, type: 'pad', dur: FIX + .1, notes: [[69.3, 73.4, 103.8], [65.4, 69.3, 98], [61.7, 65.4, 92.5]][i], gain: 1.7 }, { t: a + .25, type: ['crumble', 'rattle', 'creak'][i], dur: 1.3, gain: .55 }, { t: a + .9, type: 'heart', gain: .6 }, { t: a + 1.6, type: 'heart', gain: .8 }, { t: a + FIX - .05, type: 'tick', gain: 1, f: 3000 }, { t: a + FIX, type: 'ding', gain: .6, f: [1046, 1174, 1318][i] }, { t: a + FIX, type: 'groove', end: a + 4.65, bpm: 120, feel: 'funny', gain: .7 }, { t: a + 4.55, type: 'whoosh', gain: .6 }]),
+  { t: END, type: 'hit', gain: 1.2 }, { t: END, type: 'groove', end: 24.5, bpm: 120, feel: 'house', gain: .8 }, { t: END, type: 'crowd', dur: 4, gain: .7 }, ...[0, .5, 1].map((d, i) => ({ t: END + .3 + d, type: 'pop', pitch: i * 4, gain: .7 })), { t: CTA, type: 'whoosh', gain: .6 }, { t: CTA + 1, type: 'ding', gain: .4, f: 1480 }, { t: 24.5, type: 'tapestop', gain: .8 }];
+window.seek = async (t) => {
+  const im = await F.frame(DIR, Math.min(599, Math.round(t * 24))), i = t < G[0] ? -1 : t < G[1] ? 0 : t < G[2] ? 1 : t < END ? 2 : 3, on = i >= 0 && i < 3 ? ramp(t - G[i], FIX, FIX + .14) : i === 3 ? 1 : 0;
+  const hits = [0, 1, ...G, ...G.map((x) => x + FIX), END, CTA].reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 7) : 0), 0);
+  F.plate(im, { light: [540, 1000], col: rgb('#8D6BFF').map((v, k) => mix(v, i === 3 ? rgb(NEON)[k] : 1, i === 3 ? .9 : .25 * on)), amb: rgb('#0F0A26'), power: .95, front: mix(.72, .36, on), zoom: 1.01 + .022 * hits }, t);
+  F.say(t, 0, 3.3, [['3 ACHBE7', { y: 372, size: 160, hold: 1 }], ['MTA3 2026', { y: 552, size: 160, box: RED, at: 1.0 }]]);
+  [['LOGO FLOU', 'SVG'], ['7 ALWEN', '2 ALWEN'], ['BIO FER8A', '3 KELMET']].forEach(([bad, good], n) => { F.say(t, G[n], G[n] + FIX - .05, [[`CHBA7 ${n + 1}`, { y: 330, size: 84 }], [bad, { y: 510, size: 168, box: RED, at: .3 }]]); F.say(t, G[n] + FIX, G[n] + 4.7, [['EL 7ALL', { y: 330, size: 84 }], [good, { y: 510, size: 168, box: NEON, at: .1 }]]); });
+  F.say(t, END, CTA - .1, [['2027', { y: 420, size: 260 }], ['BLA ACHBE7.', { y: 586, size: 128, box: NEON, at: .5 }]]);
+  F.say(t, CTA, 24.5, [['CHKOUN 3ANDOU CHBA7?', { y: 350, size: 118 }], ['TAGGIH HOUNI.', { y: 500, size: 128, box: NEON, at: .9 }]]); if (t < 24.5) F.lockup(t, CTA + 1.5, 640, 84);
+  F.finish(t, 0);
+};
+window.ready = F.fonts();
+</script>

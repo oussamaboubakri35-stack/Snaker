@@ -27,3 +27,16 @@ Posts are in `posts/`, texts to publish in `CAPTIONS.md`. The finished MP4 files
 - `tools/mix.py`: the sound of each video. A deep calm voice, real recordings (`sound/sfx/`, all CC0) and calm music played on a recorded piano, cello and strings. The times of every sound are in one function per video. Sources and licences: `sound/SOURCES.md`.
 - `tools/voice.py`: the voice (VoxCPM2, Apache-2.0, free for commercial use, invented voice). Its words are in `sound/voice/lines.txt`.
 - Words stay between y 230 and 1480: Instagram covers the rest.
+
+## Voice: on hold (27 December 2026)
+
+The user did not like the voice made with VoxCPM2: the Tunisian is not well pronounced and it has no soul. Do not post the videos with it.
+They received four samples saying "اسمع... الباب قاعد يتسكّر. نهار واحد وثلاثين، خلاص! هيّا، ادخل." and have not chosen yet:
+
+1. Wajdi (ElevenLabs library voice `Ba3JsQQHj7eeXb9do3WO`, model v4, tags `[slow, deep, emotional]` and `[warm]`)
+2. The same take, lowered: ffmpeg `rubberband=pitch=0.86:formant=preserved`
+3. Hamdi (ElevenLabs `ZWhs5vEgujuRm7OQfDCz`, same settings)
+4. Free model `bahaov11/tunisian-derja-tts-v3` (MIT, Chatterbox) with `sound/voice/reference.flac`, exaggeration 1.1, cfg 0.3, temperature 0.85: it sometimes gets words wrong
+
+1 to 3 are drafts until there is a paid ElevenLabs plan. The best idea for a voice with soul: the user or a friend records the lines on a phone.
+Next time, send samples and wait for the choice before putting a voice on all the videos. To change it: replace `sound/voice/<scene>_<line>.flac`, then `--audio`.

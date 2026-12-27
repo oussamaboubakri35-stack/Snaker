@@ -8,7 +8,7 @@ window.CUES = [{ t: 0, type: 'hit', gain: .9 }, { t: 0, type: 'pad', dur: 5.2, n
   ...[1.9, 2.9, 3.9, 5.9, 6.7, 7.5, 8.3, 9.4, 10.1, 10.8, 11.5, 12.1, 12.7].map((t, i) => ({ t, type: 'heart', gain: .4 + i * .035 })), { t: 9, type: 'whoosh', gain: .6 }, { t: 9.4, type: 'rattle', dur: 3.6, gain: .4 }, { t: 12.1, type: 'riser', dur: 1.75, gain: .9 }, { t: 13.45, type: 'tick', gain: .8, f: 3000 }, { t: ON, type: 'hit', gain: 1.4 }, { t: ON, type: 'ding', gain: .5, f: 1174.7 },
   { t: 13.714, type: 'groove', end: 24.4, bpm: 140, feel: 'trap', parts: 'kick bass clap hat perc oud', gain: .75 }, ...[18.2, 19.1, 20.0].map((t, i) => ({ t, type: 'pop', pitch: i * 4, gain: .8 })), { t: 21.1, type: 'whoosh', gain: .6 }, { t: 22.1, type: 'ding', gain: .4, f: 1480 }, { t: 24.45, type: 'tapestop', gain: .7 }, { t: 24.5, type: 'hiss', dur: .5, gain: .6 }];
 window.seek = async (t) => {
-  const im = await F.frame(DIR, Math.min(599, Math.round(t * 24))), on = ramp(t, ON, ON + .1) * (1 - ramp(t, 24.4, 24.8));
+  const im = await F.frame(DIR, Math.min(749, Math.round(t * 30))), on = ramp(t, ON, ON + .1) * (1 - ramp(t, 24.4, 24.8));
   F.plate(im, { light: [560, 1050], col: rgb('#19D98C'), amb: rgb('#06281B'), power: 1, front: .55 - .28 * on, zoom: 1.02 + .05 * Math.exp(-Math.max(0, t - ON) * 5) * (t > ON) }, t);
   F.say(t, 0, 4.85, [['FAMA 7AJA', { y: 380, size: 160, hold: 1 }], ['JEYA FEL 2027', { y: 552, size: 142, box: NEON, at: 1.0 }]]);
   F.say(t, 5.15, 8.85, [['TA9REB...', { y: 400, size: 170 }], ['MA T5AFCH.', { y: 566, size: 130, box: RED, at: 1.85 }]]);

@@ -1,24 +1,33 @@
 """Video 2, "El 7anout": people pass a dark shop on a wet street until its sign lights up. Usage: see frames() in kit3d.py"""
 import os
 import sys
-from kit3d import *
+from decor import *
 
-FPS, ON = 24, 11.6
+FPS, ON = 30, 11.6
 s = new_scene(1080, 1920, int(sys.argv[2]), int(sys.argv[3]), .35)
 quick(int(os.environ.get("THREADS", 4)))
 world("#141C30", .55)
-stucco, dark, blue = mat("stucco", "#C9BDAA", .8), mat("dark", "#14181C", .35, coat=.4), mat("blue", "#1C5C9C", .3, coat=1)
+stucco, dark, blue = rough_up(mat("stucco", "#D8CCB8", .8), 5, .4, .05), mat("dark", "#14181C", .35, coat=.4), textured("blue", "wood", (2.4, .6), "zx", .28, 1, .3, .015, flat="#1F66AD")[0]
 brass, white, red = mat("brass", "#D9A441", .2, metal=1), mat("white", BONE, .5, coat=.3), mat("red", RED, .4, coat=.6)
-FLOOR, RIPPLE = wet("street", "#15181C", .10, 1.7, .13)
+FLOOR, RIPPLE = textured("street", "cobbles", 3.4, "xy", .45, bump=.6, dist=.05, tint="#A8B2C4", wet=(.60, 1.7))
 mesh("street", [(-60, -40, 0), (60, -40, 0), (60, 1.2, 0), (-60, 1.2, 0)], [(0, 1, 2, 3)], FLOOR)
-box((60, 2.2, .16), mat("kerb", "#4B4F55", .5, coat=.4), .03, loc=(0, 1.35, .08))
+box((60, 3.2, .16), textured("kerb", "stone", 2.4, "xy", .4, .5, .3)[0], .03, loc=(0, .85, .08))
 
 # ---- the shop: 5.6 wide, front at y = .6
 W, FY = 5.6, .6
 for x, w in ((-W / 2 + .2, .4), (W / 2 - .2, .4), (.72, .22)):
     box((w, .4, 3.4), stucco, .03, loc=(x, FY + .2, 1.7))
 box((W, .4, 1.9), stucco, .03, loc=(0, FY + .2, 4.3))
-box((3.0, .4, .78), blue, .03, loc=(-.89, FY + .2, .39))
+box((3.0, .4, .78), textured("zel", "zellige", .39, "xz", .16, 1, .5, .015)[0], .02, loc=(-.89, FY + .2, .39))
+for x in (-W / 2 + .2, W / 2 - .2, .72):                                        # tiled feet of the pillars
+    box((.44 if abs(x) > 1 else .26, .46, .86), textured("zel3", "zellige", .43, "xz", .16, 1, .5, .015)[0], .01, loc=(x, FY + .2, .43)); box((.50 if abs(x) > 1 else .32, .52, .08), stucco, .02, loc=(x, FY + .2, .90))
+pot((-2.72, .05, .16), .52, .27, 26, .7, 1.05, seed=1); pot((2.74, .05, .16), .62, .30, 28, .6, 1.25, seed=2); pot((3.45, .2, .16), .42, .24, 20, .8, .8, "#8E4A2A", seed=3)
+crate((-1.95, .08, .16), "#F08A1D", 1, .06); crate((-1.22, .05, .16), "#F2C927", 2, -.05); crate((-1.58, .12, .50), "#D8362F", 3, .03)
+kit, ktail, khead = cat((.38, -.22, .16), 2.7, "#D9D2C6")
+bo = empty((3.3, -.45, .16)); bo.rotation_euler = (0, 0, -.35)                   # chalk board
+for d in (-1, 1):
+    b_ = empty((0, d * .16, 0), bo); b_.rotation_euler = (d * .20, 0, 0); box((.62, .04, .92), mat("bfr", "#7A4B26", .5), .01, loc=(0, 0, .48), parent=b_); box((.52, .045, .76), mat("chalk", "#1C2422", .8), 0, loc=(0, -.004 if d < 0 else 0, .50), parent=b_)
+b_ = empty((0, -.16, 0), bo); b_.rotation_euler = (-.20, 0, 0); text("2027", .24, mat("ck", BONE, .9), .004, 0, loc=(0, -.035, .58), parent=b_); box((.16, .01, .16), mat("ckn", NEON, .8, .3), 0, loc=(0, -.03, .38), rot=(0, math.pi / 4, 0), parent=b_)
 box((W + .5, .75, .18), stucco, .03, loc=(0, FY + .1, 5.3))
 for x in (-W / 2 - 5.2, W / 2 + 5.2):                                           # the neighbours, closed
     h = 4.2 if x < 0 else 6.0
@@ -72,16 +81,21 @@ for x, w, h in ((-9, 4, 8.2), (-5.2, 3.4, 10.4), (-1.6, 3.6, 8.8), (2.2, 3.2, 11
         if rnd.random() < .75:
             box((.32, .05, .46), win, 0, loc=(x + rnd.uniform(-w / 2 + .4, w / 2 - .4), 10.47, h - rnd.uniform(.7, 3.0)))
 ball(1.5, town, (-1.6, 12, 8.8)); lathe([(.001, 0), (.05, 0), (.02, .9), (.001, .92)], brass, 10, loc=(-1.6, 12, 10.25))
+GAR = garland((-3.9, -.55, 5.42), (3.5, -.4, 6.1), .55, 15, ("#FFC46B", "#FFE3B0")) + garland((3.5, -.4, 6.1), (9, -.6, 5.6), .5, 10, ("#FFC46B",))
+box((.07, .07, 6.2), dark, .02, loc=(3.5, -.4, 3.1))
+for x, z in ((-5.3, 2.9), (4.9, 3.6), (4.9, 4.9)):                                 # neighbours: shutters over small windows
+    box((.95, .08, .95), blue, .01, loc=(x, FY + .36, z)); box((.05, .1, .95), dark, 0, loc=(x, FY + .33, z)); box((1.1, .16, .07), stucco, .01, loc=(x, FY + .32, z - .52))
+dust = Dust(90, ((-5, -7, .3), (5, 1, 6)), mat("dust", "#FFE2B0", .5, 1.2), .012)
 # street lamp, left
 box((.09, .09, 5.4), dark, .03, loc=(-3.9, -.5, 2.7)); box((.9, .09, .09), dark, .03, loc=(-3.5, -.5, 5.4)); lathe([(.001, .16), (.07, .16), (.24, 0), (.001, 0)], dark, 24, loc=(-3.1, -.5, 5.2)); ball(.10, mat("bulb", "#FFC27A", .4, 14), (-3.1, -.5, 5.19))
 
-lamp = light("SPOT", (-3.1, -.5, 5.1), (-2.6, -1.2, 0), 420, "#FFB765", .1, 105, .7)
-moon = hidden(light("AREA", (7, -9, 11), (0, 0, 2), 1, "#7FA6FF", 5))
+lamp = light("SPOT", (-3.1, -.5, 5.1), (-2.6, -1.2, 0), 420, "#FFB765", .45, 105, .8)
+moon = hidden(light("AREA", (7, -9, 11), (0, 0, 2), 1, "#7FA6FF", 7))
 backg = hidden(light("AREA", (0, 5.5, 8.5), (0, -3, 0), 1, "#8FB2FF", 6))
 warm = hidden(light("AREA", (-.6, 2.2, 3.1), (-.6, 0, .6), 1, "#FFC07A", 2.2))
 spill = hidden(light("AREA", (-.6, FY - .2, 1.9), (-.8, -4, 0), 1, "#FFB45C", 2.2))
 neon = [hidden(light("AREA", (x, FY - .75, 4.4), (x * 1.3, -5, .6), 1, NEON, 1.4)) for x in (-1.5, 1.5)]
-car = [light("SPOT", (0, -8, .8), (0, 0, 1), 1, "#FFF0D0", .12, 34, .6) for _ in (0, 1)]
+car = [light("SPOT", (0, -8, .8), (0, 0, 1), 1, "#FFF0D0", .35, 34, .8) for _ in (0, 1)]
 sw = strip(1, "#E8FFF4", .5, 8)
 flash = hidden(light("POINT", (0, 0, 2), (0, 0, 0), 0, "#EAF4FF", .06))
 FLASH = [13.1, 14.3, 15.2, 18.3, 19.1, 21.3, 22.7, 23.6]
@@ -148,7 +162,10 @@ def frame(t):
     else:
         c = key_at(t, [(20, (-1.0, -12.6, 1.8, 0, 3.9, 58)), (25, (0, -14.2, 1.5, 0, 3.75, 60))])
     cam.location = c[:3]; aim(cam, c[3:5][:1] + [0] + c[4:5]); cam.data.lens = c[5]
-    RIPPLE.default_value = t * .6
+    RIPPLE.default_value = t * .6; dust.move(t)
+    ktail.rotation_euler = (0, 0, .5 * math.sin(t * 1.9)); khead.rotation_euler = (0, 0, .5 * math.sin(t * .8))
+    for i, g in enumerate(GAR):
+        g.default_value = (2.2 + 5.5 * on) * (.85 + .15 * math.sin(t * 2.6 + i * 2))
     moon.data.energy = 1500 - 300 * on; backg.data.energy = 700
     BK.default_value = .05 + 1.25 * warm_on; DG.default_value = .03 + 1.1 * warm_on
     warm.data.energy = 6 + 190 * warm_on; spill.data.energy = 150 * warm_on

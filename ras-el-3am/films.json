@@ -4,7 +4,7 @@
   {
    "id": "1_el_7nach",
    "scene": "hnach",
-   "fps": 24,
+   "fps": 30,
    "coverAt": 16.5,
    "workers": 4,
    "strict": true,
@@ -13,7 +13,7 @@
   {
    "id": "2_el_7anout",
    "scene": "hanout",
-   "fps": 24,
+   "fps": 30,
    "coverAt": 13.4,
    "workers": 4,
    "strict": true,
@@ -22,7 +22,7 @@
   {
    "id": "3_edh_dhell",
    "scene": "dhell",
-   "fps": 24,
+   "fps": 30,
    "coverAt": 3.0,
    "workers": 4,
    "strict": true,
@@ -31,7 +31,7 @@
   {
    "id": "4_el_achbe7",
    "scene": "achbe7",
-   "fps": 24,
+   "fps": 30,
    "coverAt": 2.0,
    "workers": 4,
    "strict": true,
@@ -40,7 +40,7 @@
   {
    "id": "5_el_beb",
    "scene": "beb",
-   "fps": 24,
+   "fps": 30,
    "coverAt": 2.5,
    "workers": 4,
    "strict": true,

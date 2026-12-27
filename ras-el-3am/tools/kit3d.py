@@ -167,7 +167,12 @@ def frames(argv, draw, fps):
             draw(float(q[1:]))
             render(os.path.join(out, q + ".jpg"))
         return
-    for i in range(int(a), int(argv[5]), int(argv[6])):
+    if a.startswith("@"):                                                       # @list.txt:worker:workers
+        f, k, n = a[1:].split(":")
+        todo = [int(x) for x in open(f).read().split()][int(k)::int(n)]
+    else:
+        todo = range(int(a), int(argv[5]), int(argv[6]))
+    for i in todo:
         p = os.path.join(out, f"{i:04d}.jpg")
         if not os.path.exists(p):
             draw(i / fps)
@@ -215,6 +220,7 @@ def fog(size, loc, density, aniso=.5, color="#FFFFFF"):
     o, v = nt.nodes.new("ShaderNodeOutputMaterial"), nt.nodes.new("ShaderNodeVolumeScatter")
     v.inputs["Density"].default_value, v.inputs["Anisotropy"].default_value, v.inputs["Color"].default_value = density, aniso, (*lin(color), 1)
     nt.links.new(v.outputs[0], o.inputs["Volume"])
+    m.cycles.volume_sampling = "EQUIANGULAR"
     return box(size, m, 0, loc=loc), v
 
 
@@ -293,6 +299,12 @@ class Person:
         capsule(.052, .052, .08, K, (0, 0, 1.50), parent=self.body)
         ball(.128, K, (0, 0, 1.635), (.93, 1.0, 1.12), self.body)
         ball(.018, K, (0, -.128, 1.625), (1, 1.2, 1), self.body, 12)
+        B, W = mat("btn", "#0B0C0E", .2, coat=1), mat("collar", BONE, .5)
+        for d in (-1, 1):
+            ball(.0155, B, (d * .046, -.117, 1.655), (1, .7, 1.25), self.body, 10); ball(.028, K, (d * .121, 0, 1.63), (.5, 1, 1.2), self.body, 10)
+        for z, y in ((1.27, -.136), (1.15, -.137), (1.03, -.140)):
+            ball(.013, B, (0, y, z), (1, .6, 1), self.body, 8)
+        lathe([(.105, 1.405), (.112, 1.43), (.075, 1.475), (.062, 1.47)], W if "scarf" not in kind else C, 20, scale=(1, .8, 1), parent=self.body)
         if "scarf" in kind:
             ball(.150, C, (0, .018, 1.65), (.98, 1.0, 1.10), self.body); lathe([(.15, 1.30), (.175, 1.36), (.12, 1.50), (.10, 1.56)], C, 24, scale=(1, .85, 1), parent=self.body)
         elif "hat" in kind:

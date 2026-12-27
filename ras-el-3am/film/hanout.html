@@ -9,7 +9,7 @@ window.CUES = [{ t: 0, type: 'street', dur: 11, gain: 1.4 }, { t: 0, type: 'pad'
   { t: 10.7, type: 'tick', gain: .8, f: 3200 }, { t: 11.0, type: 'tick', gain: .8, f: 2900 }, { t: 11.28, type: 'tick', gain: 1, f: 3400 }, { t: ON, type: 'hit', gain: 1.2 }, { t: ON, type: 'ding', gain: .5, f: 1174.7 }, { t: ON, type: 'groove', end: 24.5, bpm: 120, feel: 'house', gain: .62 }, { t: 12.2, type: 'crowd', dur: 9, gain: .8 }, { t: ON, type: 'pad', dur: 6, notes: [146.8, 185, 220], gain: 1.2 }, { t: 17.6, type: 'pad', dur: 6.6, notes: [130.8, 164.8, 220], gain: 1.2 },
   ...[16, 16.8, 17.6].map((t, i) => ({ t, type: 'pop', pitch: i * 4, gain: .8 })), ...[13.1, 14.3, 15.2, 18.3, 19.1, 21.3, 22.7, 23.6].map((t) => ({ t, type: 'shutter', gain: .4, pan: .3 * Math.sin(t * 9) })), { t: 20, type: 'whoosh', gain: .6 }, { t: 21, type: 'ding', gain: .4, f: 1480 }, { t: 24.5, type: 'tapestop', gain: .7 }];
 window.seek = async (t) => {
-  const im = await F.frame(DIR, Math.min(599, Math.round(t * 24))), on = flick(t), k = [ON, 16, 16.8, 17.6, 20.9].reduce((s, a) => s + (t > a ? Math.exp(-(t - a) * 7) : 0), 0);
+  const im = await F.frame(DIR, Math.min(749, Math.round(t * 30))), on = flick(t), k = [ON, 16, 16.8, 17.6, 20.9].reduce((s, a) => s + (t > a ? Math.exp(-(t - a) * 7) : 0), 0);
   F.plate(im, { light: [540, mix(1000, 860, on)], col: rgb('#FFB05C').map((v, i) => mix(v, rgb(NEON)[i], .85 * on)), amb: rgb('#131C38'), power: mix(.7, 1, on), front: mix(.62, .5, on), zoom: 1.01 + .025 * k }, t);
   F.say(t, 0, 3.3, [['YET3ADDEW.', { y: 380, size: 150, hold: 1 }], ['MA YRAWCH.', { y: 556, size: 150, box: RED, at: 1.1 }]]);
   F.say(t, 3.4, 7.5, [['EL PRODUIT BEHI.', { y: 372, size: 122 }], ['EL WAJHA MAYTA.', { y: 536, size: 122, box: RED, at: 1.8 }]]);

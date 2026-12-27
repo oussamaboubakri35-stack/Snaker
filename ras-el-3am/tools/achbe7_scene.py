@@ -1,9 +1,9 @@
 """Video 4, "El achbe7": three ghosts of 2026, and the light that fixes each one. Usage: see frames() in kit3d.py"""
 import os
 import sys
-from kit3d import *
+from decor import *
 
-FPS, G, FIX, END, CTA = 24, [3.4, 8.2, 13.0], 2.45, 17.9, 21.6
+FPS, G, FIX, END, CTA = 30, [3.4, 8.2, 13.0], 2.45, 17.9, 21.6
 s = new_scene(1080, 1920, int(sys.argv[2]), int(sys.argv[3]), .35)
 quick(int(os.environ.get("THREADS", 4)))
 world("#140E2E", .5)
@@ -26,6 +26,7 @@ def skin(name):
         r.elements[i].position = i / 7; r.elements[i].color = (*lin(c), 1)
     L = nt.links.new
     L(co.outputs["Object"], sep.inputs[0]); L(sep.outputs[2], ma.inputs[0]); L(ma.outputs[0], fr.inputs[0]); L(fr.outputs[0], cr.inputs[0])
+    rough_up(m, 7, .10, .05, 3)                                                  # cloth
     a, b = [x for x in mix.inputs if x.type == "RGBA"][:2]
     out = [x for x in mix.outputs if x.type == "RGBA"][0]
     L(cr.outputs[0], b); L(out, p.inputs["Base Color"]); L(out, p.inputs["Emission Color"])
@@ -60,6 +61,8 @@ class Ghost:
             decal(np.c_[.115 * np.cos(q), .175 * np.sin(q)], self.eye, self.good, 1.70, d * .30); decal(np.c_[.034 * np.cos(q), .045 * np.sin(q)], white, self.good, 1.77, d * .30 + .035, .035, 1)
             E = np.array([(-.18, .09), (0, .10), (.18, .09), (.15, -.06), (.08, -.15), (0, -.18), (-.08, -.15), (-.15, -.06)]); a = d * .36
             decal(np.c_[E[:, 0] * math.cos(a) - E[:, 1] * math.sin(a), E[:, 0] * math.sin(a) + E[:, 1] * math.cos(a)], redeye, self.bad, 1.70, d * .33)
+        for d in (-1, 1):                                                       # pink cheeks
+            decal(np.c_[.10 * np.cos(q), .06 * np.sin(q)], mat("cheek", "#FF8FA8", .4, .15), self.good, 1.43, d * .47, .012)
         x = np.linspace(-.30, .30, 15)
         decal(np.r_[np.c_[x, .10 - .04 * (1 - (x / .3) ** 2)], np.c_[x[::-1][1:-1], .10 - .40 * np.sqrt(1 - (x[::-1][1:-1] / .3) ** 2)]], self.eye, self.good, 1.24)
         x = np.linspace(-.40, .40, 13); z = np.where(np.arange(13) % 2, -.02, .12)
@@ -141,11 +144,35 @@ gr.gradient_type = "SPHERICAL"; mul.operation = "MULTIPLY"; no.inputs["Scale"].d
 L(co.outputs["Object"], mp.inputs[0]); L(mp.outputs[0], gr.inputs[0]); L(co.outputs["Object"], no.inputs["Vector"]); ease = N("ShaderNodeMath"); ease.operation = "POWER"; ease.inputs[1].default_value = 2.0; L(gr.outputs[1], ease.inputs[0]); L(ease.outputs[0], mul.inputs[0]); L(no.outputs[0], mul.inputs[1])
 pw = N("ShaderNodeMath"); pw.operation = "MULTIPLY"; L(mul.outputs[0], pw.inputs[0]); L(pw.outputs[0], em.inputs["Strength"]); L(em.outputs[0], out.inputs[0])
 mesh("sky", [(-22, 0, -4), (22, 0, -4), (22, 0, 20), (-22, 0, 20)], [(0, 1, 2, 3)], sky, loc=(0, 11, 2.6))
-stone = mat("stone", "#6B6880", .5, coat=.5)
+stone = textured("stone", "stone", 1.6, "xz", .45, .5, .6, .03, tint="#C9C4E6")[0]
 for x, y, z, r in ((-2.55, 2.6, 1.5, .06), (2.7, 3.2, 1.7, -.08), (-4.2, 5.2, 1.7, -.05), (4.5, 5.6, 1.5, .07)):
     e = empty((x, y, 0)); e.rotation_euler = (0, r, 0); a = np.linspace(0, math.pi, 20); P = [(.55, 0)] + [(.55 * math.cos(q), z - .55 + .55 * math.sin(q)) for q in a] + [(-.55, 0)]; n = len(P)
     mesh("stone", [(p, -.14, q) for p, q in P] + [(p, .14, q) for p, q in P], [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], stone, parent=e)
     text("2026", .42, ink, .03, .002, space=1.05, loc=(0, -.17, z - .85), parent=e)
+q = np.random.default_rng(6); bark = rough_up(mat("bark", "#120E1C", .7), 9, .6, .06)     # trees, grass, pebbles, an iron fence, bats, dust
+for x, y, h, sd, ln in ((-3.7, 4.4, 6.6, 3, .06), (4.5, 5.0, 7.2, 11, -.12), (-6.6, 7.5, 7.5, 5, .05), (7.0, 8.0, 7.0, 8, -.05)):
+    tree((x, y, -.05), h, sd, bark, ln)
+sp = []
+for cx, cy in [(x + a, y - .25) for x, y in ((-2.55, 2.6), (2.7, 3.2), (-4.2, 5.2), (4.5, 5.6)) for a in (-.6, -.3, .1, .45, .7)] + list(zip(q.uniform(-7, 7, 46), q.uniform(2.6, 8, 46))):
+    sp += [(cx + q.normal() * .13, cy + q.normal() * .13, .25 + .50 * q.random(), .045) for _ in range(9)]
+grass = Grass(sp, mat("grass", "#1E3B2E", .5, coat=.3)); rocks([(x, y, s) for x, y, s in zip(q.uniform(-6, 6, 90), q.uniform(-2.5, 7, 90), .04 + .16 * q.random(90) ** 2) if abs(x) > 1.7 or y > 2.6], textured("peb", "stone", 1.2, "xz", .35, .8, .5)[0])
+V, F = [], []
+for x in np.arange(-9, 9.01, .36):
+    if abs(x) < 1.2:
+        continue                                                                # the gate is open in the middle
+    b = len(V); h = 1.75 + .12 * math.cos(x * 3); V += [(x + a * .028, 7 + c * .028, z) for z in (0, h) for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x - .07, 7, h), (x, 7, h + .26), (x + .07, 7, h)]; F += [(b, b + 1, b + 5, b + 4), (b + 1, b + 2, b + 6, b + 5), (b + 2, b + 3, b + 7, b + 6), (b + 3, b, b + 4, b + 7), (b + 8, b + 9, b + 10)]
+iron = mat("iron", "#0C0A12", .35, metal=.6); mesh("fence", V, F, iron)
+for d in (-1, 1):
+    for z in (.35, 1.45):
+        box((7.8, .05, .06), iron, 0, loc=(d * 5.1, 7, z))
+    box((.34, .34, 2.3), stone, .02, loc=(d * 1.25, 7, 1.15)); ball(.24, stone, (d * 1.25, 7, 2.5), seg=20)
+bats = []
+for i in range(6):
+    e = empty(); ball(.10, bark, (0, 0, 0), (.7, 1.3, .8), e, 12); W_ = []
+    for d in (-1, 1):
+        w = empty((0, 0, 0), e); mesh("wing", [(0, -.10, 0), (d * .30, -.16, .05), (d * .62, -.04, 0), (d * .46, .10, 0), (d * .32, .06, 0), (d * .18, .14, 0), (0, .10, 0)], [(0, 1, 2, 3, 4, 5, 6)], bark, parent=w); W_.append(w)
+    bats.append((e, W_))
+dust = Dust(160, ((-5, -5, .2), (5, 5, 7)), mat("dust", "#CDBBFF", .5, 1.6), .014)
 flame, wax, fl = mat("flame", "#FFB04A", .4, 16), mat("wax", "#EADFC8", .4, .1), []
 for x, y, h in ((-1.95, .2, .42), (-2.25, -.4, .26), (2.05, -.1, .36), (2.35, .5, .55), (1.75, -.8, .22)):
     lathe([(.001, 0), (.10, 0), (.095, h), (.001, h - .02)], wax, 18, loc=(x, y, 0)); fl.append(ball(.055, flame, (x, y, h + .09), (.8, .8, 2.0), seg=14))
@@ -164,7 +191,7 @@ def confetti(t):
 
 
 rim = [hidden(light("AREA", (x, 4.5, 4.6), (0, 0, 1.8), 1, "#8D6BFF", 2)) for x in (-4, 4)]
-torch = light("SPOT", (0, -7.5, 5.8), (0, 0, 1.6), 1, "#FFF6E2", .25, 34, .6); fillr = hidden(light("AREA", (0, -8, 1.2), (0, 0, 1.8), 1, "#6A55C8", 4))
+torch = light("SPOT", (0, -7.5, 5.8), (0, 0, 1.6), 1, "#FFF6E2", .8, 36, .8); fillr = hidden(light("AREA", (0, -8, 1.2), (0, 0, 1.8), 1, "#6A55C8", 4))
 disco = [light("SPOT", (x, 1.5, 7.5), (0, 0, 0), 1, c, .15, 32, .5) for x, c in ((-3, NEON), (0, "#8F78FF"), (3, RED))]
 sw = [strip(1, "#EDE6FF", .9, 7), strip(1, "#9FFFD2", .6, 7)]
 cam = camera((0, -10, 2.2), (0, 0, 2.6), 62)
@@ -214,7 +241,12 @@ def frame(t):
     else:
         for n, (x, y, sc) in enumerate(((-1.42, 1.3, .92), (1.45, 1.5, .96), (0, -.5, 1.12))):
             j = abs(math.sin(math.pi * (t - END) + n * 1.05)); T[n].pose(x, y, .22 + .55 * j * on, sc, t + n * 2, on, .12 * math.sin((t - END) * math.pi * 2 + n) * on, max(0, back(t, END + .3 + n * .5, .35)) if on > .5 else 0, .3 * math.sin(t * 2 + n))
-    confetti(t)
+    confetti(t); dust.move(t); grass.move(t)
+    for n, (e, W_) in enumerate(bats):                                            # they cross the sky, then the light sends them away
+        u = ((t * (.10 + .012 * n) + n * .37) % 1); away = 6 * ramp(t, END, END + 1.2)
+        e.location = ((1 if n % 2 else -1) * (-8 + 16 * u), 5.5 + (n % 3), 4.4 + .42 * n + .5 * math.sin(t * 1.4 + n * 2) + away); e.rotation_euler = (.25, .15 * math.sin(t * 2 + n), (-1 if n % 2 else 1) * -1.1)
+        for d, w in zip((-1, 1), W_):
+            w.rotation_euler = (0, -d * (.15 + .75 * math.sin(t * 13 + n * 1.7)), 0)
     party = on if i == 3 else 0
     p, nn = np.array(lin("#7A52FF")), np.array(lin(NEON)); em.inputs["Color"].default_value = (*(p + (nn - p) * .92 * party), 1)
     pw.inputs[1].default_value = (4.4 if i < 3 else 3.8) * (1 + .06 * math.sin(t * 5)) * (1 - .35 * on * (i < 3))

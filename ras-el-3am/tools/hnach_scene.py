@@ -1,11 +1,11 @@
 """Video 1, "El 7nach": something crawls in the fog, then the light comes on and it is the Snaker logo.
-Usage: hnach_scene.py OUT_DIR PCT SAMPLES FIRST LAST [STEP] | times like t3.2,t9   (24 frames a second, 25 s)"""
+Usage: hnach_scene.py OUT_DIR PCT SAMPLES FIRST LAST [STEP] | times like t3.2,t9   (30 frames a second, 25 s)"""
 import os
 import sys
-from kit3d import *
+from decor import *
 from kit3d import _head, _tube
 
-FPS, DUR = 24, 25.0
+FPS, DUR = 30, 25.0
 s = new_scene(1080, 1920, int(sys.argv[2]), int(sys.argv[3]), .1)
 quick(int(os.environ.get("THREADS", 4)))
 world("#04100B", .4)
@@ -39,6 +39,16 @@ bV, bF = _tube(np.c_[np.interp(u0, S, PATH[:, 0]), np.interp(u0, S, PATH[:, 1])]
 body = mesh("body", to(bV), bF, snk, True, shade(bV))
 hV, hF = _head()
 head = mesh("head", to(hV), hF, snk, True, shade(hV))
+SC = 2 * math.pi * 8 / 13                                                       # size of one scale: 13 around the body
+arc = np.linspace(0, LEN, N) / SC
+tube_uv(body, 28, np.r_[np.full(8, arc[0]), arc, np.full(8, arc[-1])]); tube_uv(head, 28, np.linspace(0, 45 / SC, 40))
+nt = snk.node_tree; NN, LK, pb = nt.nodes.new, nt.links.new, nt.nodes["Principled BSDF"]                      # scales: relief, and thin dark lines between them
+uvn, mp, tc, th, bp, mx = NN("ShaderNodeUVMap"), NN("ShaderNodeMapping"), NN("ShaderNodeTexImage"), NN("ShaderNodeTexImage"), NN("ShaderNodeBump"), NN("ShaderNodeMix")
+mp.inputs["Scale"].default_value = (1, 13, 1); tc.image, th.image = images("scales"); mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"; mx.inputs[0].default_value = .75
+bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .55, .05
+A_, B_ = [x for x in mx.inputs if x.type == "RGBA"][:2]; O_ = [x for x in mx.outputs if x.type == "RGBA"][0]
+LK(uvn.outputs[0], mp.inputs[0]); LK(mp.outputs[0], tc.inputs[0]); LK(mp.outputs[0], th.inputs[0]); LK(th.outputs[0], bp.inputs["Height"]); LK(bp.outputs[0], pb.inputs["Normal"])
+LK(pb.inputs["Base Color"].links[0].from_socket, A_); LK(tc.outputs[0], B_); LK(O_, pb.inputs["Base Color"])
 tV, tF, n = [], [], 0
 for line in (((179, 40), (188, 40), (194, 35.5)), ((188, 40), (194, 44.5))):
     q = np.array(line, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; u = np.linspace(0, d[-1], 24)
@@ -78,7 +88,7 @@ def pose(k, t, flick):
 
 back_l = light("SPOT", (1, 16, 4.6), (0, -6, 2.0), 1, "#14E08A", .3, 92)
 rim = light("AREA", (-9, 5, 8), (0, 0, 3), 1, "#8FFFD0", 3)
-key_l = light("AREA", (-5, -10, 8), (0, 0, 3), 1, "#FFFFFF", 4)
+key_l = light("AREA", (-5, -10, 8), (0, 0, 3), 1, "#FFFFFF", 6)
 fill = light("AREA", (7, -8, 3), (0, 0, 2.5), 1, "#9FD8FF", 3)
 for o in (rim, key_l, fill):
     hidden(o)
@@ -88,6 +98,15 @@ for o in sw:
     o.visible_volume_scatter = False
 fog((80, 70, 40), (0, 14, 19), .0135, .45, "#CFFFE6")
 cam = camera((0, -13, 1.2), (0, 0, 3), 32)
+q = np.random.default_rng(12)                                                    # pebbles, grass that moves, dust in the light
+wetrock = rough_up(mat("rock", "#1B2521", .22, coat=1), 5, .35, .06)
+rocks([(x, y, s) for x, y, s in zip(q.uniform(-31, 10, 330), q.uniform(-3.6, 9, 330), .05 + .26 * q.random(330) ** 3) if abs(y) > .75 + s and not (abs(x) < 4 and y < 0 and s > .14)], wetrock)
+sp = []
+for cx, cy in zip(q.uniform(-34, 13, 120), q.uniform(1.6, 9.5, 120)):
+    tall = (1.0 if abs(cx) < 4.6 else 2.3) * (.55 + .6 * q.random())
+    sp += [(cx + q.normal() * .22, cy + q.normal() * .22, tall * (.5 + .6 * q.random()), .05 + .05 * q.random()) for _ in range(int(q.integers(7, 15)))]
+grass = Grass(sp, mat("grass", "#0E3A26", .45, coat=.2))
+dust = Dust(260, ((-32, -5, .2), (10, 6, 7)), mat("dust", "#9FFFD2", .5, 2.2), .016)
 ON = 14.0                                                                        # the light
 
 
@@ -109,7 +128,7 @@ def frame(t):
         e_back = 7000
     on = ramp(t, ON, ON + .10) * (1 - ramp(t, 24.4, 24.8)); f = on * (1 + .9 * math.exp(-max(0, t - ON) * 5))
     back_l.location.x = side; aim(back_l, (side, -6, 1.5)); back_l.data.energy = e_back * (1 - .35 * on) * (.9 + .1 * math.sin(t * 2.3))
-    RIPPLE.default_value = t * .55
+    RIPPLE.default_value = t * .55; grass.move(t); dust.move(t)
     hx = h[0]
     for i, o in enumerate(sw):                                                   # two lamps pass over the skin, one after the other
         u = ((t - .4 - i * 1.7) / 3.4) % 1

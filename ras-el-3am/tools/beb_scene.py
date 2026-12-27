@@ -1,16 +1,16 @@
 """Video 5, "El beb": a great door closes on the light of 2027. Usage: beb_scene.py OUT_DIR PCT SAMPLES (t1,t2.5 | FIRST LAST STEP)"""
 import os
 import sys
-from kit3d import *
+from decor import *
 
-FPS, DUR = 24, 25.0
+FPS, DUR = 30, 25.0
 s = new_scene(1080, 1920, int(sys.argv[2]), int(sys.argv[3]), .55)
 quick(int(os.environ.get("THREADS", 4)))
 world("#0A1A20", .35)
-wall, door, stud = mat("wall", "#2C3A3E", .85), mat("door", "#1F5F9A", .32, coat=1), mat("stud", "#D9A441", .22, metal=1)
+wall, door, stud = rough_up(mat("wall", "#3A484B", .8), 3, .45, .10), textured("door", "wood", (3.2, .8), "zx", .30, 1, .35, .02, flat="#2168A8")[0], mat("stud", "#D9A441", .22, metal=1)
 neon, trim = mat("neon", NEON, .4, 1), mat("trim", "#C9BFAE", .7)
 NE = neon.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-FLOOR, RIPPLE = wet("floor", "#10171A", .13, 1.1, .16)
+FLOOR, RIPPLE = textured("floor", "cobbles", 4.2, "xy", .45, bump=.55, dist=.05, tint="#9FB4BD", wet=(.56, 1.2))
 mesh("floor", [(-60, -40, 0), (60, -40, 0), (60, 60, 0), (-60, 60, 0)], [(0, 1, 2, 3)], FLOOR)
 R, ZC = 2.3, 4.6                                                                 # arch: half width and height of its centre
 
@@ -36,6 +36,17 @@ outer = [(40, 0)] + ux[1:-1] + [(-40, 0)]
 ring(inner, outer, 0, .9, wall)
 ring(arch(R + .02), arch(R + .42), -.12, .02, trim)
 ring(arch(R + .50), arch(R + .56), -.10, -.04, neon)
+zel = textured("zel", "zellige", .56, "xz", .16, 1, .5, .02)[0]
+ring(arch(R + .64), arch(R + 1.20), -.05, .02, zel); ring(arch(R + 1.21), arch(R + 1.33), -.14, .02, trim)
+for d in (-1, 1):                                                               # tiled base of the wall, lanterns on brackets, plants
+    box((9, .10, 1.40), textured("zel2", "zellige", .70, "xz", .16, 1, .5, .02)[0], 0, loc=(d * (R + 1.36 + 4.5), -.03, .70)); box((9, .2, .12), trim, .02, loc=(d * (R + 1.36 + 4.5), -.06, 1.46)); box((9, .2, .16), trim, .02, loc=(d * (R + 1.36 + 4.5), -.06, .08))
+    pot((d * 4.25, -1.0, 0), .85, .46, 34, .80, 1.9, seed=5 + d); pot((d * 5.45, -.75, 0), .55, .32, 24, .7, 1.1, "#8E4A2A", seed=8 + d)
+    box((.09, 1.25, .09), stud, .02, loc=(d * 4.15, -.60, 6.55)); pipe([(d * 4.15, 0, 6.55), (d * 4.15 + .001, 0, 6.2), (d * 4.15 + .002, 0, 5.9)], .04, stud).location = (0, -.05, 0)
+LAN = [lantern((d * 4.15, -1.15, 6.5), 1.25) for d in (-1, 1)]
+LL = [hidden(light("POINT", (d * 4.15, -1.15, 4.95), (0, 0, 0), 1, "#FFAE4D", .28), True) for d in (-1, 1)]
+rocks([(x, y, s) for x, y, s in zip(*(lambda q: (q.uniform(-8, 8, 60), q.uniform(-7, -.4, 60), .03 + .07 * q.random(60)))(np.random.default_rng(4))) if abs(x) > 2.6], mat("peb", "#6D777A", .4, coat=.6))
+kit, ktail, khead = cat((-3.05, -1.75, 0), -.55, s=1.35)
+dust = Dust(150, ((-6, -9, .2), (6, 4, 8)), mat("dust", "#FFE2B0", .5, 1.5), .016)
 
 
 def leaf(side):
@@ -82,9 +93,9 @@ box((4.6, 1.6, .5), mat("plinth", "#1B2628", .6), .03, loc=(0, 5.2, .25))
 
 man = Person("#20262B", "#15181B", hair="#0D0A08", kind="coat", shiny=.4)
 
-sun = light("SPOT", (0, 15, 5.2), (0, -6, 2.0), 1, "#FFD08A", .35, 80)
+sun = light("SPOT", (0, 15, 5.2), (0, -6, 2.0), 1, "#FFD08A", .55, 80)
 inside = hidden(light("AREA", (0, 1.6, 6.2), (0, 5.2, 1.5), 1, "#FFF1D6", 2.5))
-moon = hidden(light("AREA", (-7, -11, 8), (0, 0, 3), 1, "#7FB4FF", 5))
+moon = hidden(light("AREA", (-7, -11, 8), (0, 0, 3), 1, "#7FB4FF", 6))
 green = hidden(light("AREA", (4, -6, 1.2), (0, 0, 4), 1, NEON, 3))
 sw = [strip(1, "#DCEBFF", .4, 9), strip(1, "#9FFFD2", .3, 9)]
 for o in sw:
@@ -126,7 +137,12 @@ def frame(t):
     man.pose(0, py if k < .985 else 500, math.pi, (t - 16.2) * 7.6 if moving else 0, 1 if moving else 0)      # we see the back
     closed = ramp(t, SHUT - .06, SHUT + .02)
     dead = ramp(t, 24.55, 24.9)
-    RIPPLE.default_value = t * .5
+    RIPPLE.default_value = t * .5; dust.move(t)
+    swing = .10 * sum(math.exp(-(t - d) * .9) * math.sin((t - d) * 4.2) for d in DAYS + [SHUT] if t > d)        # each push of the door makes the lanterns swing
+    for i, ((e, gl), o) in enumerate(zip(LAN, LL)):
+        a_ = swing + .035 * math.sin(t * 1.3 + i * 2); e.rotation_euler = (a_ * .7, a_, 0); f_ = 1 + .10 * math.sin(t * 11 + i * 3) * math.sin(t * 4.3)
+        o.location = Vector((-math.sin(a_) * 1.5, math.sin(a_ * .7) * 1.5, -1.5)) + e.location; gl.default_value = 6 * f_ * (1 - dead); o.data.energy = 210 * f_ * (1 - dead)
+    ktail.rotation_euler = (0, 0, .5 * math.sin(t * 1.7)); khead.rotation_euler = (0, 0, .35 * math.sin(t * .6) + sum(.3 * math.exp(-(t - d) * 3) for d in DAYS if t > d))
     for i, o in enumerate(sw):                                                   # lamps that pass over the lacquer and the brass
         u = ((t - .2 - i * 1.9) / 3.8) % 1
         sweep(o, -9 + 18 * u, -7.5, 6.5 - i * 2.5, (-2.5 + 5 * u, 0, 3.6))

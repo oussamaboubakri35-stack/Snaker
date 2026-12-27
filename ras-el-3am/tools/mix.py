@@ -53,6 +53,24 @@ class Track:
         self.x[max(0, i): max(0, i) + len(x)] += x
 
 
+def fit(v, room):
+    """a voice line that is longer than its place: first shorter silences between words, then a little faster (15% at most, same pitch)"""
+    if len(v) > room * SR:
+        e = np.sqrt(np.convolve(v ** 2, np.ones(960) / 960, "same")); quiet = np.append(e < .03 * e.max(), False); a, runs = None, []
+        for i in range(0, len(quiet), 48):
+            if quiet[i] and a is None: a = i
+            if not quiet[i] and a is not None: runs.append((a, i)); a = None
+        for a, b in sorted(runs, key=lambda r: r[0] - r[1]):
+            cut = min(b - a - int(.16 * SR), len(v) - int(room * SR))
+            if cut > 0 and a > 0:
+                m, k = (a + b) // 2, 240; w = np.linspace(0, 1, k); l, r = v[: m - cut // 2], v[m - cut // 2 + cut:]
+                v = np.concatenate([l[:-k], l[-k:] * (1 - w) + r[:k] * w, r[k:]]); break
+    if len(v) > room * SR:
+        with tempfile.TemporaryDirectory() as d:
+            sf.write(d + "/a.wav", v, SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-v", "error", "-i", d + "/a.wav", "-af", f"atempo={min(1.15, len(v) / SR / room):.4f}", "-c:a", "pcm_f32le", d + "/b.wav"], check=True); v = sf.read(d + "/b.wav")[0]
+    return v
+
+
 def sfx(tr, name, t, gain=0, pan=0, dur=None, at=0, fi=0, fo=.12, speed=1, low=None, high=None, hall=0):
     """one recording at time t. gain in dB, pan -1 to 1, at = where to start in the file, speed below 1 = slower and deeper"""
     x = load("sfx/" + name)[int(at * SR):]
@@ -155,7 +173,7 @@ def hnach(s):
     m += line(1.6, 1.7, "A4 G#4 - F4 - D4", PIANO, 38, 3) + pulse(5.9, 9, 1.0, 44) + pulse(9.4, 12, .8, 52) + pulse(12, 13.7, .55, 60)
     m += chord(14, 4.2, "D2 A2 F#3 D4 A4", STRINGS, 60) + chord(14, 4.1, "D2", CELLO, 62) + chord(18.2, 2.9, "B1 B2 F#3 D4", STRINGS, 54) + chord(21.1, 3.8, "G1 G2 D3 B3 F#4", STRINGS, 52)
     m += line(14.6, .45, "D5 A4 F#5 A4 E5 A4 F#5 D5", PIANO, 46) + line(18.2, .45, "B4 F#4 D5 F#4 C#5 F#4", PIANO, 46) + line(21.3, .45, "D5 B4 F#5 B4 A5 F#5 D5", PIANO, 44, 3)
-    return {1: .7, 2: 5.35, 3: 9.5, 4: 11.75, 5: 14.65, 6: 18.15, 7: 21.3}, m
+    return {1: .7, 2: 5.35, 3: 9.5, 4: 11.75, 5: 14.4, 6: 18.1, 7: 21.2}, m
 
 
 def hanout(s):
@@ -192,7 +210,7 @@ def dhell(s):
     m += chord(1.84, 3.5, "D3 A3 F4", STRINGS, 40) + chord(5.4, 3.7, "A#2 F3 D4", STRINGS, 40) + chord(9.2, 3.7, "G2 D3 A#3 F4", STRINGS, 42)
     m += chord(14.55, 1.9, "D3 A3 F4", STRINGS, 38) + chord(16.4, 2, "A#2 F3 D4", STRINGS, 46) + chord(18.4, 2.2, "D2 A2 F#3 D4 A4", STRINGS, 60) + chord(20.6, 4.3, "G2 D3 B3 F#4", STRINGS, 46)
     m += line(16.5, .475, "D4 F4 A#4 D5 F5 A5", PIANO, 44) + line(18.45, .3, "D5 F#5 A5 D6", HARP, 58, 3) + line(20.7, .475, "D5 B4 G4 B4 F#5 D5 B4 D5", GUITAR, 54, 2.4)
-    return {1: .6, 2: 5.75, 3: 9.6, 4: 13.35, 5: 16.65, 6: 21.0}, m
+    return {1: .6, 2: 5.75, 3: 9.6, 4: 13.35, 5: 16.65, 6: 20.8}, m
 
 
 def achbe7(s):
@@ -212,7 +230,7 @@ def achbe7(s):
         m += line(a + FIX, .2, l, HARP, 58, 2) + chord(a + FIX, 2.2, " ".join(l.split()[:3]), STRINGS, 40) + line(a + FIX + .05, .4, l + " " + l.split()[1], PIZZ, 60, .4)
     m += chord(17.9, 3.6, "F2 C3 A3 F4 C5", STRINGS, 58) + chord(21.5, 3.4, "A#1 F2 D3 A#3 F4", STRINGS, 50) + line(18.0, .4, "F5 A5 C6 A5 F5 C5 A5 F5", BOX, 56, 2) + line(21.6, .4, "D5 F5 A#5 F5 D5 F5 A5", BOX, 50, 2.5)
     m += [(t, .7, BASS, key(n), 60) for t, n in zip(np.arange(17.9, 24.4, .8), "F1 C2 F1 C2 A#1 F2 A#1 F2 A#1".split())]
-    return {1: .3, 2: 3.55, 3: 5.95, 4: 8.35, 5: 10.75, 6: 13.15, 7: 15.55, 8: 18.15, 9: 21.75}, m
+    return {1: .2, 2: 3.5, 3: 5.95, 4: 8.35, 5: 10.75, 6: 13.15, 7: 15.55, 8: 18.15, 9: 21.75}, m
 
 
 def loud(path):
@@ -226,7 +244,7 @@ def main(scene, out):
     music = Track(); music.add(play(notes), 0)
     ends = {}
     for n, t in lines.items():
-        v = load(f"voice/{scene}_{n}")
+        v = fit(load(f"voice/{scene}_{n}"), min([x for x in lines.values() if x > t], default=24.7) - t - .12)
         v = filt(v, "high", 55); v = v + .35 * filt(v, "band", [80, 180]) + .25 * filt(v, "high", 3500)      # a little warmer and clearer
         v = v / (np.sqrt(np.mean(v[abs(v) > .05 * abs(v).max()] ** 2)) + 1e-9) * db(-19); v = np.tanh(v * 2.2) / 2.2                 # same loudness for every line
         s = np.stack([v, v], 1); vo.add(s, t); vo.add(wet(s, SMALL) * .10, t); vo.add(wet(s, HALL) * .05, t); ends[n] = (t, round(t + len(v) / SR, 2))

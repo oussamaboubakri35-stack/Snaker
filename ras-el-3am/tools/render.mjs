@@ -1,4 +1,4 @@
-// Renders the New Year films: MP4 1080x1920. Same scene contract as reels-studio (ready, DURATION, CUES, seek).
+// Renders the New Year films: MP4 1080x1920. Same scene contract as reels-studio (ready, DURATION, seek). The sound comes from mix.py.
 //   node ras-el-3am/tools/render.mjs ras-el-3am/films.json [--only id] [--sheet | --audio]
 import { createRequire } from 'node:module';
 import { spawn, spawnSync, execSync } from 'node:child_process';
@@ -53,7 +53,7 @@ async function open(item, size, from = browser) {
 async function renderReel(item) {
   const size = { width: 1080, height: 1920 };
   const first = await open(item, size);
-  const { duration, cues } = await first.evaluate(() => ({ duration: window.DURATION, cues: window.CUES }));
+  const duration = await first.evaluate(() => window.DURATION);
   const total = Math.round(duration * FPS);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `reel-${item.id}-`));
 
@@ -70,12 +70,10 @@ async function renderReel(item) {
   }
 
   const mp4 = path.join(OUT, `${item.id}.mp4`);
-  const SOUND = ['-af', 'loudnorm=I=-14:TP=-2.5:LRA=9,alimiter=limit=0.74:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-t', String(total / FPS), '-movflags', '+faststart'];
-  const mix = () => {
-    const cueFile = path.join(tmp, 'cues.json'); const wav = path.join(tmp, 'sound.wav');
-    const voice = item.voice && { ...item.voice, file: path.join(HERE, item.voice.file) }; // optional recorded voice, 48 kHz mono 16-bit wav
-    fs.writeFileSync(cueFile, JSON.stringify({ duration: total / FPS, cues, voice, low: item.low }));
-    if (spawnSync('python3', [path.join(HERE, 'tools', 'sound.py'), cueFile, wav], { stdio: 'inherit' }).status !== 0) throw new Error('sound.py failed');
+  const SOUND = ['-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-t', String(total / FPS), '-movflags', '+faststart'];
+  const mix = () => { // voice, recordings and music, already at the right loudness
+    const wav = path.join(tmp, 'sound.wav');
+    if (spawnSync('python3', [path.join(HERE, 'tools', 'mix.py'), item.scene, wav], { stdio: 'inherit' }).status !== 0) throw new Error('mix.py failed');
     return wav;
   };
   if (audioOnly) {

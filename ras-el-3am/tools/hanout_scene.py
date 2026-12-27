@@ -85,7 +85,7 @@ car = [light("SPOT", (0, -8, .8), (0, 0, 1), 1, "#FFF0D0", .12, 34, .6) for _ in
 sw = strip(1, "#E8FFF4", .5, 8)
 flash = hidden(light("POINT", (0, 0, 2), (0, 0, 0), 0, "#EAF4FF", .06))
 FLASH = [13.1, 14.3, 15.2, 18.3, 19.1, 21.3, 22.7, 23.6]
-CARS = [(1.3, 1), (5.4, -1), (8.9, 1)]                                          # headlights passing: time at the middle, direction
+CARS = [(.55, 1), (2.7, -1), (5.4, -1), (7.0, 1), (8.9, 1), (10.2, -1)]                                          # headlights passing: time at the middle, direction
 cam = camera((0, -13, 1.7), (0, 0, 2.7), 34)
 
 # people: start, speed (units a second, the sign is the direction), lane y, look, and where they stop (None walks on)
@@ -94,11 +94,14 @@ SK = ["#C98F68", "#A9714B", "#E3B08C"]
 L = [(-1.6, 1.05, -1.6, "coat bag", .98, (-1.9, 0)), (-1.0, -1.15, -2.3, "hat coat", 1.03, (2.0, 1)), (.2, -.95, -1.3, "skirt bun", .93, (1.0, 0)), (1.2, 1.1, -2.6, "phone pack", 1.0, None), (2.3, -1.05, -1.7, "chechia", 1.0, None), (3.3, 1.2, -1.5, "pack long", .82, None), (4.4, -1.1, -2.4, "scarf skirt bag", .97, None), (5.4, 1.0, -1.6, "coat", 1.05, None), (6.4, -1.15, -2.7, "phone bun", .95, None),
      (7.9, 1.1, -1.9, "hat", 1.0, (-.9, 1)), (8.6, -1.05, -1.5, "scarf skirt", .95, (1.75, 0)), (9.6, 1.15, -2.7, "pack", 1.02, (-2.3, 1)), (10.2, -1.2, -2.2, "bun coat", .96, (2.9, 0)), (11.8, 1.9, -3.1, "pack", .84, (.1, 1)), (12.2, -1.8, -3.3, "chechia coat", 1.04, (1.35, 0)), (12.8, 2.0, -3.5, "skirt long bag", .95, (-1.35, 1))]
 P = [Person(C[i * 3 % 8], ["#1A1F24", "#2B3A55", "#3A2C22"][i % 3], SK[i % 3], ["#17110D", "#3A2314", "#0D0A08"][i * 2 % 3], q[3], q[4]) for i, q in enumerate(L)]
+L = [(q[0] - 2.4 if i < 9 else q[0], *q[1:]) for i, q in enumerate(L)]
 X0 = 5.6
 
 
 def people(t):
     for i, (p, (t0, v, y, kind, size, stop)) in enumerate(zip(P, L)):
+        if stop and t0 + 2 * X0 / abs(v) < ON and t > ON - 1.2:                   # already gone by: they hear about it and come back
+            t0, v = ON - .3 - .25 * i, v * 1.9
         x = -math.copysign(X0, v) + v * (t - t0)
         turn, walk, wave = math.copysign(math.pi / 2, v), 1.0, 0.0             # walking right means facing +x
         if stop and t > ON - .2:
@@ -109,10 +112,10 @@ def people(t):
                 ta = ts - .25
             if t > ta:
                 a = -math.copysign(X0, v) + v * (ta - t0)
-                k = ramp(t, ta, ta + .9)
+                T1 = max(.9, abs(goal - a) / 2.4); k = ramp(t, ta, ta + T1)
                 x = a + (goal - a) * k
-                turn += (math.pi - abs(turn)) * math.copysign(1, turn) * ramp(t, ta + .25, ta + .85)      # turn to the shop
-                walk = 1 - ramp(t, ta + .5, ta + .9)
+                turn += (math.pi - abs(turn)) * math.copysign(1, turn) * ramp(t, ta + T1 - .6, ta + T1)      # turn to the shop
+                walk = 1 - ramp(t, ta + T1 - .35, ta + T1)
             if t > 14 and i % 5 == 0:
                 wave = ramp(t, 14, 14.6) * (.95 + .05 * math.sin(t * 7 + i))
         if abs(x) > X0 + .4:
@@ -146,7 +149,7 @@ def frame(t):
         c = key_at(t, [(20, (-1.0, -12.6, 1.8, 0, 3.9, 58)), (25, (0, -14.2, 1.5, 0, 3.75, 60))])
     cam.location = c[:3]; aim(cam, c[3:5][:1] + [0] + c[4:5]); cam.data.lens = c[5]
     RIPPLE.default_value = t * .6
-    moon.data.energy = 850 - 250 * on; backg.data.energy = 700
+    moon.data.energy = 1500 - 300 * on; backg.data.energy = 700
     BK.default_value = .05 + 1.25 * warm_on; DG.default_value = .03 + 1.1 * warm_on
     warm.data.energy = 6 + 190 * warm_on; spill.data.energy = 150 * warm_on
     TB["Emission Strength"].default_value = .015 + 4.2 * on * (1 + .8 * kick)

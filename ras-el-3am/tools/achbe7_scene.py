@@ -206,7 +206,7 @@ def frame(t):
         if i == 2:
             setc(MAIN.k["color"], PURE); MAIN.k["alpha"].default_value = .16 + .84 * on
             kb = max(1e-3, back(q, .5, .35)) if q > .5 else 1e-3
-            bub.location, bub.scale, bub.rotation_euler = (1.42 + x, -1.0, 3.72 + .5 * bob(4)), (.80 * kb,) * 3, (0, -.05, -.10 + .06 * math.sin(t * 2))
+            bub.location, bub.scale, bub.rotation_euler = (1.24 + x, -1.0, 3.70 + .5 * bob(4)), (.90 * kb,) * 3, (0, -.05, -.10 + .06 * math.sin(t * 2))
             for n, d in enumerate(dots):
                 d.location.y = -.12 if on < .5 else 900; d.scale = (.8 + .35 * max(0, math.sin(t * 6 - n)),) * 3
             for n, w in enumerate(words):

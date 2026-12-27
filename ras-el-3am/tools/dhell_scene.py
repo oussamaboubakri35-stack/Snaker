@@ -197,7 +197,7 @@ def frame(t):
     if i in (0, 3):
         on = i == 0 or t > 14.5
         k = 1 if i == 0 else .6 + .4 * back(t, 14.5, .4)
-        put(sc_cup, -.25, Z0, 3.15 * k, .25 * math.sin(t * .7), on)
+        put(sc_cup, -.25, Z0, 2.62 * k, .25 * math.sin(t * .7), on)
         c = bounce(t, 1.5, .62) if i == 0 else 1
         sh_crown.location = (0, 0, .86 + 2.6 * (1 - c)); sh_crown.rotation_euler = (0, .10 + .4 * (1 - c), 0)
     elif i == 1:
@@ -210,7 +210,7 @@ def frame(t):
         u = ramp(q, .5, 2.0); put(sc_logo, .1, Z0 + .15, 4.4 * (.35 + .65 * u), (1 - u) * 2.5 * math.pi + .10 * math.sin(t) * u, q > .5)
     else:
         k = .6 + .4 * back(q, 0, .5)
-        put(sc_cup, -2.35, Z0, 1.55 * k, .2 * math.sin(t)); put(sc_castle, 2.4, Z0, 1.35 * k, .2 * math.sin(t * .8)); put(sc_shoe, 0, Z0 + 1.7 + .18 * math.sin(t * 2), 1.45 * k, .1 * math.sin(t))
+        put(sc_cup, -2.55, Z0, 1.40 * k, .2 * math.sin(t)); put(sc_castle, 2.6, Z0, 1.30 * k, .2 * math.sin(t * .8)); put(sc_shoe, .25, Z0 + 1.15 + .15 * math.sin(t * 2), 1.30 * k, .1 * math.sin(t))
         flap(t, A[5] - 1, 1.0)
     proj.location = L0 + Vector((sway, 0, .05 * math.sin(t * .8))); aim(proj, (-sway * .6, WY, 3.1))
     w, g = np.array(lin("#FFE0B0")), np.array(lin(NEON))

@@ -2,7 +2,7 @@
 
 Made on 27 December 2026. Offer: "Pack fin d'année", logo + logo animé + 3 posts, ends 31/12, keyword "2027". No price shown, by the owner's choice.
 
-All five videos are 3D (Blender, Cycles), 25 s, 1080x1920, 24 fps, with lamps that move so the reflections travel over the wet ground, the lacquer and the logo.
+All five videos are 3D (Blender, Cycles), 25 s, 1080x1920, 30 fps (750 frames), with soft shadows and lamps that move so the reflections travel over the wet ground, the lacquer and the logo.
 
 | Video | 3D scene | Film (words, fog, sound) | Idea |
 |---|---|---|---|
@@ -14,12 +14,15 @@ All five videos are 3D (Blender, Cycles), 25 s, 1080x1920, 24 fps, with lamps th
 
 Posts are in `posts/`, texts to publish in `CAPTIONS.md`. The finished MP4 files are not in the repository (`out/` is ignored).
 
-    tools/plates.sh hanout 50 8                            # the 600 frames of one video, about 45 minutes on 4 cores
+    tools/film.sh beb:5_el_beb:50:8 hanout:2_el_7anout:60:6    # whole videos, one after the other (scene:id:size in %:samples), about 80 minutes for the door on 4 cores
+    tools/plates.sh hanout 60 6                            # only the 750 frames of one video. Restart it freely: frames that exist are kept
     node tools/render.mjs films.json --only 2_el_7anout    # words, fog and sound. --sheet for a contact sheet, --audio for the sound only
     python3 tools/hanout_scene.py /tmp/x 30 5 t1.2,t14.4   # quick look at two moments
     for k in 1 2 3; do python3 tools/post${k}_scene.py PICS/p$k.jpg 150 36; done && node tools/posts.mjs PICS posts 2    # posts
 
 - `tools/kit3d.py`: the 3D logo (`snaker()`, built from the numbers of the logo SVG), toy people (`Person`), wet floor (`wet`), moving lamps (`strip`, `sweep`), lamps that light chosen things only (`only`).
+- `tools/decor.py`: drawn surfaces (zellige, cobbles, wood, scales, stone with puddles) and props (grass, dust, pots, lanterns, cat, crates, garland, tree).
+- `tools/smooth.py`: Blender renders every second frame, this works out the ones in between from the movement. Those that are not clean go back to Blender.
 - `film/fog.js`: fog, words and logo on top of the frames (`plate()`, `say()`, `lockup()`).
 - `tools/sound.py` comes from `reels-studio`: every sound is synthesised, so there is no music licence to worry about. No voice.
 - Words stay between y 230 and 1480: Instagram covers the rest.

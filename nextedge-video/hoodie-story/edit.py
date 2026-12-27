@@ -172,7 +172,7 @@ def label(x, words, t, end, y):
     t0 = BEAT * .5
     if t > t0:
         w = (C.shape[1] - 40) / 2 + 34; o = g(t0, .5) * (1 - leave); h = 80; c = W / 2; l, r = c - w * o, c + w * o
-        if r - l > 2:
+        if r - l > 90:
             for q, col in ((0, INK), (8, BONE), (12, INK)):
                 m = np.clip(np.minimum(np.minimum(X[y2 - h:y2 + h] - l - q, r - q - X[y2 - h:y2 + h]), h - q - np.abs(Y[y2 - h:y2 + h] - y2)) + .5, 0, 1)[..., None]; x[y2 - h:y2 + h] = x[y2 - h:y2 + h] * (1 - m) + np.float32(col[::-1]) / 255. * m
             put(x, C, c, y2, 1, (l + 14, r - 14, y2 - h + 13, y2 + h - 13), slide(t0 + .08, 150))

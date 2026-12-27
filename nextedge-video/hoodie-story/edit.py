@@ -342,7 +342,7 @@ def main():
         if only:
             return
     sound(work + "/sound.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/f/%04d.png", "-i", work + "/sound.wav", "-map", "0:v", "-map", "1:a", "-frames:v", str(N), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "22M", "-bufsize", "30M", "-pix_fmt", "yuv420p",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{work}/f/%04d.png", "-i", work + "/sound.wav", "-map", "0:v", "-map", "1:a", "-frames:v", str(N), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
 
 

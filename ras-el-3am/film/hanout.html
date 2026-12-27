@@ -17,7 +17,10 @@ window.seek = async (t) => {
   F.say(t, 12.1, 15.8, [['WA9FOU.', { y: 480, size: 230, box: NEON }]]);
   F.say(t, 15.95, 19.9, [['ENSEIGNE', { y: 330, size: 118, at: .05 }], ['LOGO', { y: 474, size: 118, at: .85 }], ['VIDÉO', { y: 622, size: 118, box: NEON, at: 1.65 }]]);
   F.say(t, 20, 24.75, [['3ANDEK 7ANOUT?', { y: 360, size: 128 }], ['AB3ATH TASWIRTOU FEL DM', { y: 508, size: 100, box: NEON, at: .9 }]]);
-  if (t < 24.75) F.lockup(t, 21.6, 640, 84);
+  if (t > 21.6 && t < 24.75) { // a lit window comes out from behind the logo: turn it off
+    const g = F.out, k = F.out3(t, 21.6, .35); g.save(); g.globalAlpha = k; g.fillStyle = g.shadowColor = '#020A22'; g.shadowBlur = 14; g.beginPath(); g.roundRect(690, 590, 70, 64, 6); g.fill(); g.restore();
+    F.lockup(t, 21.6, 640, 84);
+  }
   F.finish(t, ramp(t, 24.6, 24.95) * .85 * (t < 24.97));
 };
 window.ready = F.fonts();

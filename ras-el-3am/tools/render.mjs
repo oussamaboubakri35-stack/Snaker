@@ -70,7 +70,7 @@ async function renderReel(item) {
   }
 
   const mp4 = path.join(OUT, `${item.id}.mp4`);
-  const SOUND = ['-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-t', String(total / FPS), '-movflags', '+faststart'];
+  const SOUND = ['-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-t', String(total / FPS), '-movflags', '+faststart'];
   const mix = () => { // voice, recordings and music, already at the right loudness
     const wav = path.join(tmp, 'sound.wav');
     if (spawnSync('python3', [path.join(HERE, 'tools', 'mix.py'), item.scene, wav], { stdio: 'inherit' }).status !== 0) throw new Error('mix.py failed');

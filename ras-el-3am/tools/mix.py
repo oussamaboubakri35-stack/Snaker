@@ -149,7 +149,7 @@ def beb(s):
     s("hinge", .5, -9, pan=-.2, hall=.3)
     for i, t in enumerate((4.5, 5.6, 6.7, 7.8)):                                         # one push for each day
         s("creak", t - .28, -10 + i, at=.6 + i * 1.7, dur=.75, fi=.05, fo=.3, speed=.85, pan=-.25 + i * .15, hall=.3); s("thump", t, -4 + 1.5 * i, speed=.9, hall=.4)
-    s("whoosh", 8.7, -13, hall=.3); s("cup", 10.2, -18); s("cup", 11.8, -17, speed=1.12); s("cup", 13.4, -16, speed=1.26)
+    s("whoosh", 8.7, -13, hall=.3); s("cup", 10.2, -18); s("cup", 11.8, -17, speed=1.12); s("cup", 13.25, -22, speed=1.26)
     s("steps", 15.6, -13, dur=3.4, fo=.8, speed=.94, hall=.25); s("creak", 16.2, -9, at=1, dur=4.8, fi=.8, fo=.2, speed=.8, hall=.35)
     s("slam", 21, 5, speed=.8, hall=.6); s("impact", 21, 3, hall=.2); s("switch", 21.75, -14); s("bowl", 21.9, -17, speed=.75, hall=.4)
     m = chord(0, 4.6, "D2 A2", CELLO, 58) + chord(0, 9, "D3 A3 F4", STRINGS, 34) + line(.3, 1.05, "D5 - A4 F4", PIANO, 46)
@@ -173,7 +173,7 @@ def hnach(s):
     m += line(1.6, 1.7, "A4 G#4 - F4 - D4", PIANO, 38, 3) + pulse(5.9, 9, 1.0, 44) + pulse(9.4, 12, .8, 52) + pulse(12, 13.7, .55, 60)
     m += chord(14, 4.2, "D2 A2 F#3 D4 A4", STRINGS, 60) + chord(14, 4.1, "D2", CELLO, 62) + chord(18.2, 2.9, "B1 B2 F#3 D4", STRINGS, 54) + chord(21.1, 3.8, "G1 G2 D3 B3 F#4", STRINGS, 52)
     m += line(14.6, .45, "D5 A4 F#5 A4 E5 A4 F#5 D5", PIANO, 46) + line(18.2, .45, "B4 F#4 D5 F#4 C#5 F#4", PIANO, 46) + line(21.3, .45, "D5 B4 F#5 B4 A5 F#5 D5", PIANO, 44, 3)
-    return {1: .7, 2: 5.35, 3: 9.5, 4: 11.75, 5: 14.4, 6: 18.1, 7: 21.2}, m
+    return {1: .7, 2: 5.35, 3: 9.5, 4: 11.75, 5: 14.9, 6: 18.1, 7: 21.2}, m
 
 
 def hanout(s):
@@ -182,7 +182,7 @@ def hanout(s):
     for t, d, g in ((10.68, .12, -11), (10.96, .11, -9), (11.26, .12, -8)):              # the sign tries three times
         s("switch", t, g, dur=.2, fo=.1); s("power", t, g, at=.3, dur=d + .15, fo=.08, high=90)
     s("switch", 11.58, -4); s("power", 11.6, -6, dur=5, fo=2.5, high=70); s("impact", 11.6, -1, hall=.25); s("bowl", 11.65, -14, hall=.4)
-    s("woah", 12.0, -12, speed=.86, hall=.35); s("murmur", 12.4, -17, at=3, dur=12.2, fi=1.2, fo=.8, low=3500)
+    s("woah", 14.9, -13, speed=.86, hall=.35); s("murmur", 12.4, -17, at=3, dur=12.2, fi=1.2, fo=.8, low=3500)
     for i, t in enumerate((13.1, 14.3, 15.2, 18.3, 19.1, 21.3, 22.7, 23.6)):
         s(("shutter", "shutter2")[i % 2], t, -17, pan=.6 * np.sin(t * 9))
     s("whoosh", 19.8, -15); s("bowl", 21.6, -18, speed=1.12, hall=.4)
@@ -200,7 +200,7 @@ def dhell(s):
     for i in range(5):
         s("flap", 6.4 + i * .57, -11, speed=.62 + .05 * (i % 2), pan=-.35, hall=.25)
     s("whoosh", 8.9, -14); s("thump", 9.2, -10); s("stone", 10.05, -8, speed=.6, hall=.35); s("boom", 10.25, -9, speed=.9)
-    s("switch", 13.02, -3); s("drop", 13.05, -7, speed=.8); s("whistle", 13.1, -23, dur=1.6, fi=.4, fo=.5)
+    s("switch", 13.02, -8, low=6000); s("drop", 13.05, -7, speed=.8); s("whistle", 13.1, -23, dur=1.6, fi=.4, fo=.5)
     s("switch", 14.5, -4); s("power", 14.5, -13, dur=1.4, fo=.7, high=80); s("impact", 14.55, -5, hall=.2)
     s("hiss", 17.1, -17, dur=1.1, fi=.2, fo=.5); s("impact", 18.4, 0, hall=.35); s("bowl", 18.4, -12, hall=.5); s("whoosh", 20.4, -14)
     for t, g in ((20.75, 1.0), (20.95, 1.15), (21.15, .9)):
@@ -222,7 +222,7 @@ def achbe7(s):
     s("lego2", G[0] + FIX, -7, speed=.8, hall=.2); s("swish", 8.45, -14); s("whistle", 13.1, -15, dur=2.3, fi=.4, fo=.6, speed=.6, hall=.4)
     for a in G:
         s("impact", a, -9, speed=.9); s("whoosh", a + FIX - .25, -13); s("switch", a + FIX, -9); s("bowl", a + FIX + .02, -14, speed=1.5, hall=.3)
-    s("impact", 17.9, -3); s("hooray", 17.95, -9, hall=.3); s("murmur", 18.6, -20, dur=6.2, fi=.8, fo=.8, low=3500); s("whoosh", 21.4, -15); s("bowl", 23.1, -18, speed=1.12, hall=.4)
+    s("impact", 17.9, -3); s("hooray", 17.95, -12, hall=.3); s("murmur", 18.6, -20, dur=6.2, fi=.8, fo=.8, low=3500); s("whoosh", 21.4, -15); s("bowl", 23.1, -18, speed=1.12, hall=.4)
     dark = [("D3 F3 G#3", "D2"), ("C3 D#3 F#3", "C2"), ("A#2 C#3 E3", "A#1")]; light = ["F4 A4 C5 F5", "G4 A#4 D5 G5", "A4 C5 E5 A5"]
     m = chord(0, 3.3, "D2", CELLO, 60) + chord(0, 3.3, "D3 G#3", STRINGS, 34) + line(.2, .52, "D5 F5 G#5 F5 D5 G#4", BOX, 50, 2)
     for a, (h, b), l in zip(G, dark, light):
@@ -230,7 +230,7 @@ def achbe7(s):
         m += line(a + FIX, .2, l, HARP, 58, 2) + chord(a + FIX, 2.2, " ".join(l.split()[:3]), STRINGS, 40) + line(a + FIX + .05, .4, l + " " + l.split()[1], PIZZ, 60, .4)
     m += chord(17.9, 3.6, "F2 C3 A3 F4 C5", STRINGS, 58) + chord(21.5, 3.4, "A#1 F2 D3 A#3 F4", STRINGS, 50) + line(18.0, .4, "F5 A5 C6 A5 F5 C5 A5 F5", BOX, 56, 2) + line(21.6, .4, "D5 F5 A#5 F5 D5 F5 A5", BOX, 50, 2.5)
     m += [(t, .7, BASS, key(n), 60) for t, n in zip(np.arange(17.9, 24.4, .8), "F1 C2 F1 C2 A#1 F2 A#1 F2 A#1".split())]
-    return {1: .2, 2: 3.5, 3: 5.95, 4: 8.35, 5: 10.75, 6: 13.15, 7: 15.55, 8: 18.15, 9: 21.75}, m
+    return {1: .2, 2: 3.42, 3: 6.05, 4: 8.35, 5: 10.75, 6: 13.15, 7: 15.55, 8: 18.15, 9: 21.75}, m
 
 
 def loud(path):
@@ -254,18 +254,24 @@ def main(scene, out):
             print(f"{scene}: line {a} ends at {ends[a][1]} after line {b} starts", file=sys.stderr)
     if ends[order[-1]][1] > DUR - .1:
         print(f"{scene}: last line ends at {ends[order[-1]][1]}", file=sys.stderr)
-    env = np.sqrt(np.clip(filt(np.pad(vo.x.mean(1) ** 2, (0, 0)), "low", 3), 0, None)); env = np.clip(env / (env.max() * .35), 0, 1)[:, None]
-    mu = music.x / (np.sqrt(np.mean(music.x[:N] ** 2)) + 1e-9) * db(-24.5)
-    mix = (vo.x * 1.0 + fx.x * (1 - .55 * env) * db(-3) + mu * (1 - .5 * env))[:N]                               # the rest steps back when the voice speaks
+    env = np.zeros(len(vo.x)); fade = np.hanning(int(.5 * SR))                                 # 1 while a line is spoken, with soft edges
+    for a, b in ends.values():
+        env[max(0, int((a - .1) * SR)): int((b + .1) * SR)] = 1
+    env = fftconvolve(env, fade / fade.sum(), "same").clip(0, 1)[:, None]
+    level = np.sqrt(np.clip(filt(music.x.mean(1) ** 2, "low", .25), 0, None)); mu = music.x / np.maximum(level, .25 * level.max())[:, None] ** .6      # the quiet and loud parts closer together
+    mu = mu / np.sqrt(np.mean(mu[:N] ** 2)) * db(-26); mid = mu - filt(filt(mu, "low", 300) + filt(mu, "high", 4500), "low", 20000)
+    mu = mu - .4 * env * mid                                                                 # and room for the words inside the music
+    parts = {"voice": vo.x[:N], "fx": (fx.x * (1 - .55 * env) * db(-3 if scene == "beb" else 1))[:N], "music": (mu * (1 - .55 * env))[:N]}      # the rest steps back when the voice speaks
+    mix = sum(parts.values())
     f = int(.35 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
-    for _ in range(3):                                                                # -14 LUFS, the level Instagram plays at
+    for _ in range(4):                                                                # -14 LUFS, the level Instagram plays at
         sf.write(out, mix, SR, subtype="FLOAT"); g = db(-14 - loud(out)); mix = mix * g
-        pk = np.abs(mix).max(1); hold = np.maximum.reduce([np.roll(pk, k) for k in range(-96, 97, 8)]); red = np.minimum(1, .72 / np.maximum(hold, 1e-9)); w = np.hanning(385); mix = mix * np.convolve(red, w / w.sum(), "same")[:, None]
-    mix = np.clip(mix, -.8, .8); sf.write(out, mix, SR, subtype="PCM_16")
+        pk = np.abs(mix).max(1); hold = np.maximum.reduce([np.roll(pk, k) for k in range(-96, 97, 8)]); red = np.minimum(1, .62 / np.maximum(hold, 1e-9)); w = np.hanning(385); mix = mix * np.convolve(red, w / w.sum(), "same")[:, None]
+    mix = np.clip(mix, -.7, .7); sf.write(out, mix, SR, subtype="PCM_16")
     print(scene, round(loud(out), 1), "LUFS, peak", round(20 * np.log10(np.abs(mix).max()), 1), "dB, voice", ends)
     if os.environ.get("STEMS"):
-        for n, x in (("voice", vo.x), ("fx", fx.x), ("music", mu)):
-            sf.write(f"{out[:-4]}_{n}.wav", np.clip(x[:N] * 2, -1, 1), SR)
+        for n, x in parts.items():
+            sf.write(f"{out[:-4]}_{n}.wav", x, SR, subtype="FLOAT")
 
 
 if __name__ == "__main__":

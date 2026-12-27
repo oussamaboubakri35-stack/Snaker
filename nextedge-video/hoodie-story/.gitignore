@@ -1,0 +1,6 @@
+out/
+__pycache__/
+*.mov
+*.mp3
+*.mp4
+*.npz

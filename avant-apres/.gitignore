@@ -1,0 +1,9 @@
+# the photos are not ours (Open Food Facts, CC BY-SA) and the brands neither: only the method is in the repository
+out/
+node_modules
+__pycache__/
+*.png
+*.jpg
+*.mp4
+*.wav
+*.onnx

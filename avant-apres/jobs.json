@@ -1,0 +1,116 @@
+{
+ "size": [
+  640,
+  800
+ ],
+ "nike": {
+  "p": "Turn this into a real sneaker advertising photograph. The sneaker hangs in the air just above the cracked dry ground of a Tunisian salt desert at sunrise, as if it walked on air; it does not touch the ground and throws a soft real shadow on the cracked earth below it. A burst of fine dust and small pieces of dry earth flies up under the sole. Pale warm empty sky with a coral red horizon and light haze, lots of empty sky above the shoe. Low sun from the right gives a warm rim light on the leather and mesh. Keep the sneaker exactly as it is in the reference image: same shape, same label, same letters, same colours, same size and same position in the frame. It must look like a real photograph taken with a camera, not like a 3D render: natural imperfect materials, physically true shadows and reflections, soft light falloff, slight lens blur in the distance, fine grain. No added text, no watermark. Full frame camera, 50mm lens, fast shutter.",
+  "ref": [
+   "ref/nike_cut.png"
+  ]
+ },
+ "b_nike": {
+  "p": "Complete this phone photo. The flat grey area around it is empty: fill all of it by continuing the photo naturally in every direction, so that it becomes one full, ordinary, amateur phone photo of one new sneaker lying in an open brown cardboard shoe box, more brown cardboard walls and the inside of the box all around. The part of the photo that is already there stays exactly as it is, same place, same size, same colours, same label. Dull flat indoor light, slightly blurry background, no border, no frame, no text added.",
+  "ref": [
+   "work/nike_grey.png"
+  ]
+ },
+ "f_nike": {
+  "p": "A real sneaker advertising photograph. The white, grey, black and infrared red leather sneaker hangs in the air just above cracked dry desert ground at sunrise, a burst of fine dust and small pieces of dry earth flies up under the sole, soft shadow on the ground. Real mesh fabric, grained leather, stitching, cotton laces, rubber sole with fine dust on it. Pale warm sky, coral red horizon, low sun from behind on the right gives a warm rim light on the heel and the laces. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
+  "from": "work/nike_mix.png",
+  "strength": 0.62,
+  "steps": 3,
+  "size": [
+   1088,
+   1360
+  ]
+ },
+ "7up": {
+  "p": "Turn this into a real cold drink advertising photograph. The green soda can stands in a pile of real crushed ice and clear melting ice cubes, covered with tiny water droplets and a little frost, cold vapour around it. Fresh cut lime and lemon halves and a few mint leaves lie in the ice. Dark deep green background with a soft light glow behind the can, lots of empty dark space above the can. Strong backlight shines through the ice and the lime slices, crisp highlights on the wet aluminium. Keep the soda can exactly as it is in the reference image: same shape, same label, same letters, same colours, same size and same position in the frame. It must look like a real photograph taken with a camera, not like a 3D render: natural imperfect materials, physically true shadows and reflections, soft light falloff, slight lens blur in the distance, fine grain. No added text, no watermark. Medium format camera, 100mm macro lens.",
+  "ref": [
+   "ref/7up_cut.png"
+  ]
+ },
+ "b_7up": {
+  "p": "Complete this phone photo. The flat grey area around it is empty: fill all of it by continuing the photo naturally in every direction, so that it becomes one full, ordinary, amateur phone photo of a soda can standing on a wooden office desk in a messy office, grey wall, papers and a printer behind, the wooden desk goes on down to the bottom. The part of the photo that is already there stays exactly as it is, same place, same size, same colours, same label. Dull flat indoor light, slightly blurry background, no border, no frame, no text added.",
+  "ref": [
+   "work/7up_grey.png"
+  ]
+ },
+ "f_7up": {
+  "p": "A real cold drink advertising photograph. The green soda can stands deep in real crushed ice and clear melting ice cubes with fresh cut lime and lemon and mint leaves. The can is covered with tiny real water droplets and a little frost, crisp highlights on the wet aluminium, silver metal top. Backlight shines through the ice and the lime, cold vapour, dark deep green background. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
+  "from": "work/7up_mix.png",
+  "strength": 0.55,
+  "steps": 2,
+  "size": [
+   1088,
+   1360
+  ]
+ },
+ "redbull": {
+  "p": "Turn this into a real advertising photograph. The slim blue and silver can stands on a small raw concrete ledge in front of a plain rough light grey plaster wall. One single hard sunlight from the front left makes a crisp true shadow of the can on the wall behind it to the right. Minimal scene, large empty wall above and beside the can, visible plaster texture, fine water droplets on the cold can. Keep the can, complete, without any fingers, exactly as it is in the reference image: same shape, same label, same letters, same colours, same size and same position in the frame. It must look like a real photograph taken with a camera, not like a 3D render: natural imperfect materials, physically true shadows and reflections, soft light falloff, slight lens blur in the distance, fine grain. No added text, no watermark. Medium format camera, 80mm lens.",
+  "ref": [
+   "ref/redbull_cut.png"
+  ]
+ },
+ "b_redbull": {
+  "p": "Complete this phone photo. The flat grey area around it is empty: fill all of it by continuing the photo naturally in every direction, so that it becomes one full, ordinary, amateur phone photo of a hand holding a slim can above a grey tiled kitchen floor; the hand goes on into the wrist and the forearm down to the bottom left corner. The part of the photo that is already there stays exactly as it is, same place, same size, same colours, same label. Dull flat indoor light, slightly blurry background, no border, no frame, no text added.",
+  "ref": [
+   "work/redbull_grey.png"
+  ]
+ },
+ "f_redbull": {
+  "p": "A real advertising photograph. A slim blue and silver aluminium can stands on a raw concrete block in front of a rough light grey plaster wall. Hard sunlight from the front left, crisp true shadow of the can on the wall to the right, small contact shadow under the can. Real brushed aluminium with printed label, tiny cold water droplets on the can, sharp concrete and plaster texture. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
+  "from": "work/redbull_mix.png",
+  "strength": 0.55,
+  "steps": 2,
+  "size": [
+   1088,
+   1360
+  ]
+ },
+ "nutella": {
+  "p": "Turn this into a real breakfast photograph. The chocolate spread jar stands on a rustic light wooden kitchen table in the morning. In front on the right a thick slice of toasted country bread with glossy swirls of hazelnut chocolate spread, a used butter knife with chocolate on it, whole hazelnuts and cracked shells, bread crumbs. Warm low morning sun comes through a window from the left and throws soft long shadows and window light on the cream coloured wall behind, lots of empty wall above the jar. Keep the jar exactly as it is in the reference image: same shape, same label, same letters, same colours, same size and same position in the frame. It must look like a real photograph taken with a camera, not like a 3D render: natural imperfect materials, physically true shadows and reflections, soft light falloff, slight lens blur in the distance, fine grain. No added text, no watermark. Full frame camera, 85mm lens, f/2.8, cookbook photo.",
+  "ref": [
+   "ref/nutella_cut.png"
+  ]
+ },
+ "b_nutella": {
+  "p": "Complete this phone photo. The flat grey area around it is empty: fill all of it by continuing the photo naturally in every direction, so that it becomes one full, ordinary, amateur phone photo of a chocolate spread jar on a plain dark brown wooden table, the same wood goes on everywhere. The part of the photo that is already there stays exactly as it is, same place, same size, same colours, same label. Dull flat indoor light, slightly blurry background, no border, no frame, no text added.",
+  "ref": [
+   "work/nutella_grey.png"
+  ]
+ },
+ "f_nutella": {
+  "p": "A real breakfast photograph. A glass jar of hazelnut chocolate spread with a white lid and a paper label stands on a rustic light wooden table in the morning, a slice of toasted country bread with glossy chocolate spread, a used knife, hazelnuts, cracked shells and bread crumbs in front. Low warm morning sun from the window on the left, long soft shadows, window light on the cream wall behind. Sharp wood grain, real glass reflections, real bread crumb texture. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
+  "from": "work/nutella_mix.png",
+  "strength": 0.55,
+  "steps": 2,
+  "size": [
+   1088,
+   1360
+  ]
+ },
+ "heinz": {
+  "p": "Turn this into a real food advertising photograph. The ketchup bottle stands upside down on its white cap in the middle of a big heap of real hot golden crispy french fries with flakes of sea salt, a little steam. Plain saturated tomato red studio background, lots of empty red space above the bottle. Hard sunlight from the left, crisp dark shadows of the fries, glossy highlights on the plastic bottle, one drop of ketchup on a fry. Keep the ketchup bottle, complete, without any hand, exactly as it is in the reference image: same shape, same label, same letters, same colours, same size and same position in the frame. It must look like a real photograph taken with a camera, not like a 3D render: natural imperfect materials, physically true shadows and reflections, soft light falloff, slight lens blur in the distance, fine grain. No added text, no watermark. Medium format camera, 90mm lens.",
+  "ref": [
+   "ref/heinz_cut.png"
+  ]
+ },
+ "b_heinz": {
+  "p": "Complete this phone photo. The flat grey area around it is empty: fill all of it by continuing the photo naturally in every direction, so that it becomes one full, ordinary, amateur phone photo of a hand holding a ketchup bottle in a supermarket aisle; the hand goes on into the wrist and the forearm down to the bottom left corner, blurred shelves with bottles behind. The part of the photo that is already there stays exactly as it is, same place, same size, same colours, same label. Dull flat indoor light, slightly blurry background, no border, no frame, no text added.",
+  "ref": [
+   "work/heinz_grey.png"
+  ]
+ },
+ "f_heinz": {
+  "p": "A real food advertising photograph. A ketchup squeeze bottle with a white label stands upside down on its white cap in a big heap of real hot golden crispy french fries with flakes of sea salt. Plain saturated tomato red studio background. Hard sunlight from the left, crisp dark shadows between the fries, glossy highlights on the clear plastic bottle full of thick ketchup, one drop of ketchup on a fry, sharp crispy fry texture. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
+  "from": "work/heinz_mix.png",
+  "strength": 0.55,
+  "steps": 2,
+  "size": [
+   1088,
+   1360
+  ]
+ }
+}

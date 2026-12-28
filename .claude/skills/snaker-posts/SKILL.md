@@ -71,6 +71,18 @@ Rule of the user (28 December 2026), for every post with a product:
 Already looked up: Nike and Red Bull = Futura (Jost, narrow and leaning for Nike), 7UP = Exo 2 black italic in small letters,
 Nutella = Urbanist black in small letters, first letter black and the rest red, Heinz = Amaranth bold. `avant-apres/slides.mjs --choix` makes the pictures.
 
+### How the words are used (the user asked for exactly this)
+
+Never one line of medium text floating above the product. In the reference the text is built in levels:
+
+1. **One giant word**, across the whole width, behind the product. The product hides a part of it, but every letter stays readable: no hanging letter (y, g, p) behind the product.
+2. **One short line** above or below it: in a coloured label, or small and leaning in the same font.
+3. **A small note** of 2 lines with a hand-drawn arrow, pointing at the product.
+4. **At most one handwritten word** (Kaushan Script) that touches the giant word.
+5. **Three small texts at the bottom:** product, DESIGN BY SNAKER, CONCEPT (Montserrat).
+
+The giant word belongs to the picture: painted on the wall (multiply), or melting into the air at the bottom. Example: `avant-apres/slides.mjs`.
+
 ## Free fonts that give the same feel
 
 - Heavy condensed: Anton (already in `snaker-reel/assets/fonts/`), Bebas Neue

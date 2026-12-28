@@ -66,5 +66,5 @@ if __name__ == "__main__":
         for box in O["label"].split("/"):
             u, v, U, V = map(float, box.split(",")); L[int(y0 + v * (y1 - y0)):int(y0 + V * (y1 - y0)), int(x0 + u * (x1 - x0)):int(x0 + U * (x1 - x0))] = 1
         M = M * cv2.GaussianBlur(L, (0, 0), 5)
-    cv2.imwrite(f"{work}/{n}_cut.png", cv2.GaussianBlur(z, (0, 0), 1.2))
+    cv2.imwrite(f"{work}/{n}_cut.png", cv2.GaussianBlur(cv2.erode(z, np.ones((3, 3))), (0, 0), 1))
     cv2.imwrite(f"{work}/{n}_mix.png", (C * M[..., None] + a * (1 - M[..., None])).clip(0, 255).astype(np.uint8)); k = (cv2.erode(i, np.ones((9, 9))) > 250)[..., None]; cv2.imwrite(f"{work}/{n}_grey.png", (b * k + 128 * (1 - k)).astype(np.uint8)); print(n, "ok")

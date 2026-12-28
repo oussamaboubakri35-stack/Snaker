@@ -2,13 +2,15 @@
 
 A carousel of 5 slides and 5 full posts. Every slide is cut in two: on the left a phone photo, on the right the same product, **at exactly the same place**, in a photo that looks like a real campaign.
 
-| # | Product | Words | Fonts to choose from (1 = nearest to the label) | Style (see the `snaker-posts` skill) |
-|---|---|---|---|---|
-| 1 | Nike Air Max 90 | NAFS ESSABBAT. DENYA O5RA. / 3AL HWA. | Jost italic narrow, Archivo italic narrow, League Gothic | Big word behind: the shoe hangs over cracked desert ground |
-| 2 | 7UP | berda. | Exo 2 italic, Kanit italic, Changa One italic | Big word behind: ice, lime, cold vapour |
-| 3 | Red Bull | Tayer. | Jost bold, Jost spaced capitals, Bebas Neue | Painted on the wall: one hard sun, one shadow on plaster |
-| 4 | Nutella | sbe7 el 5ir. | Urbanist (black and red), Outfit, Caprasimo | Scene: breakfast in the morning sun |
-| 5 | Heinz | BLA BIH? LÉ. | Amaranth, Alegreya Sans, Alfa Slab One | One colour: red on red, hot fries |
+The user chose font 1 (nearest to the label) for all five, with the words used like in the reference carousel: one giant word behind the product, one short line in a label or leaning, a note with an arrow, at most one handwritten word, three small texts at the bottom.
+
+| # | Product | Giant word | Small words | Font | Others that were shown |
+|---|---|---|---|---|---|
+| 1 | Nike Air Max 90 | HWA. (split slide: NAFS ESSABBAT. / DENYA O5RA.) | 3AL, SA9EK MA TMESSECH EL ARDH. | Jost black italic, narrow | Archivo italic, League Gothic |
+| 2 | 7UP | berda. | bel théli, bel 9ares! | Exo 2 black italic | Kanit italic, Changa One italic |
+| 3 | Red Bull | Tayer. | EL 9AHWA MA KFETCH? | Jost bold, painted on the wall | Jost spaced capitals, Bebas Neue |
+| 4 | Nutella | sbe7 | el 5ir! (Kaushan), el le9ma lowla. | Urbanist black, first letter black and the rest red | Outfit, Caprasimo |
+| 5 | Heinz | LÉÉÉ. | BLA BIH? | Amaranth bold | Alegreya Sans, Alfa Slab One |
 
 Hooks, captions and the plan of what to post when: `STRATEGIE.md`.
 
@@ -41,4 +43,4 @@ The prompts that worked are in `jobs.json` here. Needs `pip install torch diffus
 - "Before" photos: Nike by Christian H. on Flickr (CC BY 2.0), the others from Open Food Facts (CC BY-SA 3.0): the credit stays in the caption. Better: take the same photos with our own phone and run it again.
 - The scenes are made with AI: say so in the caption and switch on the "AI" label on Instagram.
 - Photos and finished images are never committed (public repository).
-- Fonts here: Archivo, Jost, League Gothic, Exo 2, Kanit, Changa One, Bebas Neue, Urbanist, Outfit, Caprasimo, Amaranth, Alegreya Sans, Alfa Slab One, Chango (all OFL).
+- Fonts here: Archivo, Jost, League Gothic, Exo 2, Kanit, Changa One, Bebas Neue, Urbanist, Outfit, Caprasimo, Amaranth, Alegreya Sans, Alfa Slab One, Montserrat, Kaushan Script, Chango (all OFL).

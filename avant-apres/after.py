@@ -26,6 +26,14 @@ s.render.image_settings.file_format = "PNG"; rng = np.random.default_rng(4); pi 
 ZC, HZ = 0., .5                                                          # height of the lens, and where the horizon is in the picture
 
 
+def ease(x):
+    x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+
+
+glide = lambda t: ease((t - .22) / 2.1)                                     # the camera of the film: 1 to the right, 1 closer
+follow = lambda t, d: glide(t) - glide(t) * (d - glide(t)) / (D - glide(t))  # where a word at distance d must be to stay in the middle
+
+
 def at(u, v, d):
     """the place in the world seen at (u, v) of the picture, at distance d"""
     return ((u - .5) * U * d / D, d, ZC - (v - HZ) * U * 1.25 * d / D)
@@ -161,8 +169,8 @@ def boga():
     vb = .89; eye((vb - .5) * U * 1.25 + .35, 1.1, 9.5); air, wet_air = [], []; o, v1, R = product("can", rough=.24, emit=.16, coat=.8, gain=1.22, sat=1.22, gamma=1.02, wb=(1.02, 1.0, .97)); zt = at(.5, v1 - .004, D - R * .95)[2]
     h, w = 600, 700; y, x = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]; r = np.hypot((x - .5) * 1.0, (y - .42) * 1.1); wl = mix(hexa("#FFB01F"), hexa("#B23A06"), smooth(r, .05, .42)[..., None]); wl = mix(wl, hexa("#4A1204"), smooth(r, .34, .72)[..., None]); wall(picture("wall", wl), 24, emit=1.0)
     fl, _ = wet("floor", "#3A1204", .08, 2.2, .05); mesh("floor", [(-30, 2, zt), (30, 2, zt), (30, 24, zt), (-30, 24, zt)], [(0, 1, 2, 3)], fl)
-    word = mat("word", "#F3E3C6", .5, .10); d = 13.2; k = d / D; t = text("BERDA", 1.0, word, .25, .012, loc=(0, d, 0)); bpy.context.view_layer.update(); f = U * (.46 if SPLIT else .93) * k / t.dimensions.x; t.scale = (f, f * (1.04 if SPLIT else .90), f)
-    bpy.context.view_layer.update(); t.location = (at(.745, 0, d)[0], d, at(.5, .243, d)[2]) if SPLIT else (0, d, at(.5, .302, d)[2])
+    word = mat("word", "#F3E3C6", .5, .10); d = 13.2; k = d / D; t = text("BERDA", 1.0, word, .25, .012, loc=(0, d, 0)); bpy.context.view_layer.update(); f = U * (.46 if SPLIT else .87 if FILM else .93) * k / t.dimensions.x; t.scale = (f, f * (1.04 if SPLIT else .90), f)
+    bpy.context.view_layer.update(); t.location = (at(.745, 0, d)[0], d, at(.5, .243, d)[2]) if SPLIT else (0, d, at(.5, .302, d)[2]); moves.append(lambda q: setattr(t.location, "x", follow(q, d)))
     im = mat("ice", "#F6FBFF", .05, glass=1.); b = im.node_tree.nodes["Principled BSDF"]; b.inputs["IOR"].default_value = 1.31; rough_up(im, 3.2, .35, .06, 3)
     for x, y, sz in ((.98, 9.3, .62), (1.62, 9.0, .56), (1.38, 10.1, .66), (-1.02, 9.2, .60), (-1.66, 9.5, .62), (-1.35, 10.4, .6), (.55, 8.3, .40), (-.62, 8.2, .36), (2.15, 9.9, .6), (-2.2, 10.2, .62), (1.12, 8.05, .30), (-1.35, 8.1, .42)):
         ice(sz, im, (x, y, zt + sz * .45), (rng.uniform(-.25, .25), rng.uniform(-.25, .25), rng.uniform(0, 1.6)))
@@ -342,16 +350,12 @@ def oxo():
 
     def letter(ch, size, off, depth, m):
         c = bpy.data.curves.new("t", "FONT"); c.body, c.font, c.size, c.align_x, c.align_y, c.extrude, c.offset = ch, f, size, "CENTER", "CENTER", depth / 2, off; c.materials.append(m); return link(bpy.data.objects.new("t", c), (0, -60, 0), (pi / 2, 0, 0))
-    T = "9ARMECH!"; L = [letter(c, .70, 0, .1, K["ink"]) for c in T]; bpy.context.view_layer.update(); wd = [o_.dimensions.x + .075 for o_ in L]; wd[-1] -= .03; W = .47 if SPLIT else .93; mid = .748 if SPLIT else .5; k = U * W * .89 / sum(wd); u = mid - W / 2
+    T = "9ARMECH!"; L = [letter(c, .70, 0, .1, K["ink"]) for c in T]; bpy.context.view_layer.update(); wd = [o_.dimensions.x + .075 for o_ in L]; wd[-1] -= .03; W = .47 if SPLIT else .84 if FILM else .93; mid = .748 if SPLIT else .5; k = U * W * .89 / sum(wd); u = mid - W / 2
     for i, (ch, a) in enumerate(zip(T, wd)):
         a = a * k / (U * .89); uc = u + a / 2; u += a; p = (uc - mid) / (W / 2) * .93; v = (.088 if SPLIT else .115) + .040 * (W / .93) * p * p; tilt = -p * .15 + (-.04, .05)[i % 2]
         for off, depth, dd, mt in ((-.004 * W, .10, 8.9, faces[i % 2]), (.032 * W, .06, 9.02, K["ink"]), (.064 * W, .05, 9.12, K["red"])):
-            o_ = letter(ch, .70 * k, off, depth, mt); o_.location = at(uc, v, dd); o_.rotation_euler = (pi / 2, tilt, 0); moves.append(lambda t, o_=o_, i=i, tilt=tilt: (setattr(o_, "scale", (max(.001, pop((t - .20 - .055 * i) / .32)),) * 3), setattr(o_, "rotation_euler", (pi / 2, tilt + .035 * np.sin(4 * t + i), 0))))
+            o_ = letter(ch, .70 * k, off, depth, mt); o_.location = at(uc, v, dd); o_.rotation_euler = (pi / 2, tilt, 0); moves.append(lambda t, o_=o_, i=i, tilt=tilt, p=o_.location.copy(): (setattr(o_, "location", (p.x + follow(t, p.y), p.y, p.z)), setattr(o_, "scale", (max(.001, pop((t - .20 - .055 * i) / .32)),) * 3), setattr(o_, "rotation_euler", (pi / 2, tilt + .035 * np.sin(4 * t + i), 0))))
     hidden(light("AREA", (-3.2, 3.5, 4.0), (0, D, 0), 900, "#FFF6E8", 1.3)); hidden(light("AREA", (3.5, 3, -.5), (0, D, 0), 160, "#FFFFFF", 4)); world("#FFFFFF", .55)
-
-
-def ease(x):
-    x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 
 
 def pop(x):
@@ -367,9 +371,9 @@ for f in range(a + k, b + 1, n):
     path = f"{out}_{f:04d}.png"
     if os.path.exists(path):
         continue
-    t = f / 30; e = ease((t - .25) / 2.6) * .85 + max(0, t - .25) * .06; x = .75 * e; cam.location = (x, .55 * e, z0); cam.rotation_euler = (pi / 2, 0, np.arctan(x / (D - .55 * e))); cam.data.shift_y = (HZ - .5) * 1.25 * D / (D - .55 * e) + (0 if HZ == .5 else 0)
+    t = f / 30; x = y = glide(t); cam.location = (x, y, z0); cam.rotation_euler = (pi / 2, 0, np.arctan(x / (D - y))); cam.data.shift_y = (HZ - .5) * 1.25 * D / (D - y)
     if cam.data.dof.use_dof:
-        cam.data.dof.focus_distance = foc - .55 * e
+        cam.data.dof.focus_distance = foc - y
     for m in moves:
         m(t)
     s.render.filepath = path; bpy.ops.render.render(write_still=True)

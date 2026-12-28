@@ -28,7 +28,7 @@ Posts are in `posts/`, texts to publish in `CAPTIONS.md`. The finished MP4 files
 - `tools/voice.py`: the voice (VoxCPM2, Apache-2.0, free for commercial use, invented voice). Its words are in `sound/voice/lines.txt`.
 - Words stay between y 230 and 1480: Instagram covers the rest.
 
-## Voice: on hold (27 December 2026)
+## Voice: waiting for the choice (28 December 2026)
 
 The user did not like the voice made with VoxCPM2: the Tunisian is not well pronounced and it has no soul. Do not post the videos with it.
 They received four samples saying "اسمع... الباب قاعد يتسكّر. نهار واحد وثلاثين، خلاص! هيّا، ادخل." and have not chosen yet:
@@ -39,4 +39,7 @@ They received four samples saying "اسمع... الباب قاعد يتسكّر.
 4. Free model `bahaov11/tunisian-derja-tts-v3` (MIT, Chatterbox) with `sound/voice/reference.flac`, exaggeration 1.1, cfg 0.3, temperature 0.85: it sometimes gets words wrong
 
 1 to 3 are drafts until there is a paid ElevenLabs plan. The best idea for a voice with soul: the user or a friend records the lines on a phone.
+On 28 December they received "El beb" with samples 1, 2 and 3 placed in it, and the five videos without a voice (ready to post):
+`node tools/render.mjs films.json --only 5_el_beb --audio --no-voice` writes `out/5_el_beb_bla_voix.mp4`, with only the recordings and the music.
+The free ElevenLabs plan is used up until 13 January 2027.
 Next time, send samples and wait for the choice before putting a voice on all the videos. To change it: replace `sound/voice/<scene>_<line>.flac`, then `--audio`.

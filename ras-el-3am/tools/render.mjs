@@ -1,5 +1,5 @@
 // Renders the New Year films: MP4 1080x1920. Same scene contract as reels-studio (ready, DURATION, seek). The sound comes from mix.py.
-//   node ras-el-3am/tools/render.mjs ras-el-3am/films.json [--only id] [--sheet | --audio]
+//   node ras-el-3am/tools/render.mjs ras-el-3am/films.json [--only id] [--sheet | --audio [--no-voice]]
 import { createRequire } from 'node:module';
 import { spawn, spawnSync, execSync } from 'node:child_process';
 import http from 'node:http';
@@ -21,6 +21,7 @@ if (!dayFile) { console.error('usage: node render.mjs days/<date>.json [--only i
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const sheet = args.includes('--sheet');
 const audioOnly = args.includes('--audio');
+const silent = args.includes('--no-voice'); // with --audio: recordings and music only, in a file of its own (ID_bla_voix.mp4)
 const day = JSON.parse(fs.readFileSync(dayFile, 'utf8'));
 const OUT = path.join(HERE, 'out');
 fs.mkdirSync(OUT, { recursive: true });
@@ -73,13 +74,14 @@ async function renderReel(item) {
   const SOUND = ['-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-t', String(total / FPS), '-movflags', '+faststart'];
   const mix = () => { // voice, recordings and music, already at the right loudness
     const wav = path.join(tmp, 'sound.wav');
-    if (spawnSync('python3', [path.join(HERE, 'tools', 'mix.py'), item.scene, wav], { stdio: 'inherit' }).status !== 0) throw new Error('mix.py failed');
+    if (spawnSync('python3', [path.join(HERE, 'tools', 'mix.py'), item.scene, wav, ...(silent ? ['--no-voice'] : [])], { stdio: 'inherit' }).status !== 0) throw new Error('mix.py failed');
     return wav;
   };
   if (audioOnly) {
     const part = path.join(tmp, 'v.mp4');
     if (spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-i', mix(), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', ...SOUND, part], { stdio: 'inherit' }).status !== 0) throw new Error('ffmpeg failed');
-    fs.copyFileSync(part, mp4); fs.rmSync(tmp, { recursive: true }); await first.close(); console.log(`${mp4}  new sound`); return;
+    const to = silent ? mp4.replace('.mp4', '_bla_voix.mp4') : mp4;
+    fs.copyFileSync(part, to); fs.rmSync(tmp, { recursive: true }); await first.close(); console.log(`${to}  new sound`); return;
   }
 
   const workers = item.workers || 4;

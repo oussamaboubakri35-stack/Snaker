@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The sound of one video: a deep calm voice, real recordings (sound/sfx, CC0) and calm music on recorded instruments.
 
-usage: mix.py SCENE out.wav      SCENE = beb hnach hanout dhell achbe7.   Needs: fluidsynth fluid-soundfont-gm ffmpeg, numpy scipy soundfile
+usage: mix.py SCENE out.wav [--no-voice]      SCENE = beb hnach hanout dhell achbe7. --no-voice: recordings and music only.   Needs: fluidsynth fluid-soundfont-gm ffmpeg, numpy scipy soundfile
 """
 import os
 import re
@@ -238,10 +238,11 @@ def loud(path):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
 
 
-def main(scene, out):
+def main(scene, out, voice=True):
     fx, vo = Track(), Track()
     lines, notes = globals()[scene](lambda *a, **k: sfx(fx, *a, **k))
     music = Track(); music.add(play(notes), 0)
+    lines = lines if voice else {}
     ends = {}
     for n, t in lines.items():
         v = fit(load(f"voice/{scene}_{n}"), min([x for x in lines.values() if x > t], default=24.7) - t - .12)
@@ -252,14 +253,14 @@ def main(scene, out):
     for a, b in zip(order, order[1:]):
         if ends[a][1] > ends[b][0]:
             print(f"{scene}: line {a} ends at {ends[a][1]} after line {b} starts", file=sys.stderr)
-    if ends[order[-1]][1] > DUR - .1:
+    if ends and ends[order[-1]][1] > DUR - .1:
         print(f"{scene}: last line ends at {ends[order[-1]][1]}", file=sys.stderr)
     env = np.zeros(len(vo.x)); fade = np.hanning(int(.5 * SR))                                 # 1 while a line is spoken, with soft edges
     for a, b in ends.values():
         env[max(0, int((a - .1) * SR)): int((b + .1) * SR)] = 1
     env = fftconvolve(env, fade / fade.sum(), "same").clip(0, 1)[:, None]
     level = np.sqrt(np.clip(filt(music.x.mean(1) ** 2, "low", .25), 0, None)); mu = music.x / np.maximum(level, .25 * level.max())[:, None] ** .6      # the quiet and loud parts closer together
-    mu = mu / np.sqrt(np.mean(mu[:N] ** 2)) * db(-26); mid = mu - filt(filt(mu, "low", 300) + filt(mu, "high", 4500), "low", 20000)
+    mu = mu / np.sqrt(np.mean(mu[:N] ** 2)) * db(-26 if voice else -21); mid = mu - filt(filt(mu, "low", 300) + filt(mu, "high", 4500), "low", 20000)
     mu = mu - .4 * env * mid                                                                 # and room for the words inside the music
     parts = {"voice": vo.x[:N], "fx": (fx.x * (1 - .55 * env) * db(-3 if scene == "beb" else 1))[:N], "music": (mu * (1 - .55 * env))[:N]}      # the rest steps back when the voice speaks
     mix = sum(parts.values())
@@ -275,4 +276,4 @@ def main(scene, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:3], voice="--no-voice" not in sys.argv)

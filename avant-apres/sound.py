@@ -46,4 +46,4 @@ x = tr.x[: int(END * B * SR)]; x[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 *
 o = os.path.abspath(sys.argv[1])
 for _ in range(3):                                                                                                         # -14 LUFS, peaks held softly
     g = np.abs(x).max(1); env = np.sqrt(np.convolve(np.maximum(g, .62) ** 2, np.hanning(960) / np.hanning(960).sum(), "same")); x = x * (.62 / np.maximum(env, .62))[:, None] ** .85; sf.write(o, x, SR, subtype="FLOAT"); x = x * db(-14 - loud(o))
-x = np.tanh(x / .80) * .80; sf.write(o, x, SR, subtype="PCM_16"); print("LUFS", round(loud(o), 1), "peak dB", round(20 * np.log10(np.abs(x).max()), 1), "seconds", len(x) / SR)
+x = np.tanh(x / .66) * .66 * 1.04; sf.write(o, x, SR, subtype="PCM_16"); print("LUFS", round(loud(o), 1), "peak dB", round(20 * np.log10(np.abs(x).max()), 1), "seconds", len(x) / SR)

@@ -49,7 +49,7 @@ def eye(z, fstop=None, focus=D, horizon=.5):
 
 def picture(tag, rgb, alpha=None):
     """a picture made with numpy (0 to 1), for a material"""
-    h, w = rgb.shape[:2]; p = f"{work}/tex_{name}_{tag}.png"; x = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)[..., ::-1]; cv2.imwrite(p, x if alpha is None else np.dstack([x, (np.clip(alpha, 0, 1) * 255).astype(np.uint8)])); im = bpy.data.images.load(p); im.alpha_mode = "CHANNEL_PACKED"; return im
+    h, w = rgb.shape[:2]; p = f"{work}/tex_{name}_{tag}.png"; x = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)[..., ::-1]; q = f"{p[:-4]}.{os.getpid()}.png"; cv2.imwrite(q, x if alpha is None else np.dstack([x, (np.clip(alpha, 0, 1) * 255).astype(np.uint8)])); os.replace(q, p); im = bpy.data.images.load(p); im.alpha_mode = "CHANNEL_PACKED"; return im
 
 
 def paint(tag, im, rough=.4, emit=0., coat=0., alpha=False, metal=0., only_emit=False):

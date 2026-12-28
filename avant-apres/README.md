@@ -21,7 +21,7 @@ The product is never drawn again. Its outline comes from the photo (SAM 2.1), a 
     python3 before.py $W lama.onnx                              # 2. "before": the photo as it is, only the empty edges are filled
     python3 after.py $W harissa 100 72 $W/harissa_after.png     # 3. "after" in 3D, about 90 s. SPLIT=1 for boga and oxo: NAME_split.png
     node slides.mjs $W snaker.svg $W/posts                      # 4. the words: 5 slides and 5 full posts
-    FILM=0-67 python3 after.py $W harissa 67 8 $W/film/harissa  # 5. the reel: 68 images for harissa, 51 for the others
+    FILM=0-67 python3 after.py $W harissa 67 8 $W/film/harissa  # 5. the reel: 68 images for harissa, 51 (0-50) for the others, about 6 s each
     node film.mjs $W snaker.svg $W/parts; python3 sound.py $W/sound.wav; python3 edit.py $W $W/sound.wav $W/reel.mp4
     node site.mjs $W $W/avant_apres.html                        # 6. the slider for the site
 

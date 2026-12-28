@@ -27,7 +27,7 @@ const parts = {
   warda: `<div class="c" style="top:356px;font:124px/1.02 Playfair;color:#A5121A">Nhar el ${SEVEN}ad<br><span style="font-size:92px">yebda houni.</span></div>`,
   boga: `<div class="c" style="top:1268px"><span style="display:inline-block;font:48px/1 Grotesk;background:#FFF1D6;color:#7A2305;padding:20px 32px 24px;border-radius:7px">Tesma3ha 9bal ma tochrobha.</span></div>`,
   oxo: `<div class="c" style="top:1268px"><span style="display:inline-block;font:48px/1 Grotesk;background:#141212;color:#FFC21A;padding:20px 32px 24px;border-radius:7px;transform:rotate(-2deg)">Te5ou wa7da. Tkammel el bakou.</span></div>`,
-  sig: `<div class="c" style="top:246px;font:30px/1 Barlow;letter-spacing:.12em;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.7)">CONCEPT &nbsp;·&nbsp; DESIGN BY SNAKER</div>`,
+  sig: `<div class="c" style="top:246px;font:30px/1 Barlow;letter-spacing:.12em;color:#fff;text-shadow:0 0 5px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.75)">CONCEPT &nbsp;·&nbsp; DESIGN BY SNAKER</div>`,
   end1: `<div class="c" style="top:880px;font:176px/1 Anton;color:#ECEEE8">W PRODUITEK?</div>`,
   end2: `<div class="c" style="top:1090px"><span style="display:inline-block;background:#2BFF9C;color:#0A0A0A;font:84px/1 Anton;padding:20px 34px 26px;border-radius:10px">AB3ATH TASWIRTOU FEL DM</span></div>`,
   logo: `<img class="a" style="left:425px;top:560px;width:230px;border-radius:50px" src="${uri(logo, "image/svg+xml")}"><div class="c" style="top:1290px;font:40px/1 Barlow;letter-spacing:.2em;color:#ECEEE8">SNAKER · DESIGN W VIDEO</div>`,

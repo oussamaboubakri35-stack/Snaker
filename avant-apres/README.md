@@ -2,13 +2,13 @@
 
 A carousel of 5 slides and 5 full posts. Every slide is cut in two: on the left a phone photo, on the right the same product, **at exactly the same place**, in a photo that looks like a real campaign.
 
-| # | Product | Words | Font | Style (see the `snaker-posts` skill) |
+| # | Product | Words | Fonts to choose from (1 = nearest to the label) | Style (see the `snaker-posts` skill) |
 |---|---|---|---|---|
-| 1 | Nike Air Max 90 | NAFS ESSABBAT. DENYA O5RA. / 3AL HWA. | Archivo black italic, narrow | Big word behind: the shoe hangs over cracked desert ground |
-| 2 | 7UP | BERDA. | Bowlby One, leaning | Big word behind: ice, lime, cold vapour |
-| 3 | Red Bull | TAYER. | Bebas Neue, painted on the wall | One hard sun, one shadow on plaster |
-| 4 | Nutella | Sbe7 el 5ir. | Caprasimo, chocolate brown, painted on the wall | Scene: breakfast in the morning sun |
-| 5 | Heinz | BLA BIH? LÉ. | Alfa Slab One | One colour: red on red, hot fries |
+| 1 | Nike Air Max 90 | NAFS ESSABBAT. DENYA O5RA. / 3AL HWA. | Jost italic narrow, Archivo italic narrow, League Gothic | Big word behind: the shoe hangs over cracked desert ground |
+| 2 | 7UP | berda. | Exo 2 italic, Kanit italic, Changa One italic | Big word behind: ice, lime, cold vapour |
+| 3 | Red Bull | Tayer. | Jost bold, Jost spaced capitals, Bebas Neue | Painted on the wall: one hard sun, one shadow on plaster |
+| 4 | Nutella | sbe7 el 5ir. | Urbanist (black and red), Outfit, Caprasimo | Scene: breakfast in the morning sun |
+| 5 | Heinz | BLA BIH? LÉ. | Amaranth, Alegreya Sans, Alfa Slab One | One colour: red on red, hot fries |
 
 Hooks, captions and the plan of what to post when: `STRATEGIE.md`.
 
@@ -24,13 +24,14 @@ The product is never invented. Its outline comes from the phone photo (SAM 2.1),
     KLEIN=klein_folder python photo.py $A/jobs.json b_nike f_nike  # 5. b_: the phone photo completed to the edges. f_: the picture again, larger and with more detail
     python3 complete.py $W nike $A/out/b_nike_7.png             # 6. the full "before"
     python3 finish.py $W nike $A/out/f_nike_8.png 0 .40,.845,.27,.055,.55   # 7. sharp letters, soft shadow on the ground, fine grain
-    node slides.mjs $W snaker.svg $W/posts                      # 8. the words: 5 slides and 5 full posts
+    node slides.mjs $W snaker.svg $W/posts --choix              # 8. three fonts for each product: send them and wait for the answer
+    node slides.mjs $W snaker.svg $W/posts nike=1 7up=1 redbull=1 nutella=1 heinz=1     # 9. then the 5 slides and 5 full posts
 
-Values used in step 4: `nike label=0,0,.001,.001` then `patch.py` for the AIR MAX badge (again with `after` when step 7 is done), `7up front=.6 hold=.24,.9 beads=.8`, `redbull hold=.2,.85 not=-.05,.665,.17,.865`, `nutella front=.75 hold=.4,.9 label=.02,.405,.985,.86`, `heinz front=.72 hold=.1,.7 label=.13,.075,.87,.60`. Read every letter of the label at full size before sending: the model likes to invent small letters.
+Values used in step 4: `nike label=0,0,.001,.001` then `patch.py` for the AIR MAX badge (again with `after` when step 7 is done), `7up front=.6 hold=.24,.9 beads=.8`, `redbull hold=.2,.85 not=-.05,.665,.17,.865`, `nutella front=.83 hold=.4,.9 label=-.03,.432,1.03,.88 drops=0`, `heinz front=.72 hold=.1,.7 label=.13,.075,.87,.60 drops=0`. Read every letter of the label at full size before sending: the model likes to invent small letters.
 
 The prompts that worked are in `jobs.json` here. Needs `pip install torch diffusers transformers accelerate opencv-python`, Playwright, 16 GB of memory. The logo is `snaker/public/favicon.svg` on `main`.
 
-**Rule for the words:** the font comes from the picture, never the same one everywhere. The word stands in the scene (behind the product, or painted on the wall with `mix-blend-mode:multiply`), it is not stuck on top.
+**Rule for the words:** the font comes from the lettering of the product, and the user chooses it before the final images. The word stands in the scene (behind the product, or painted on the wall with `mix-blend-mode:multiply`), it is not stuck on top.
 
 `before.py`, `after.py`, `film.mjs`, `edit.py`, `sound.py` and `site.mjs` are the first version (Tunisian products, 3D in Blender). It was refused: it looked like 3D. They stay for the reel and the slider of the site.
 
@@ -40,4 +41,4 @@ The prompts that worked are in `jobs.json` here. Needs `pip install torch diffus
 - "Before" photos: Nike by Christian H. on Flickr (CC BY 2.0), the others from Open Food Facts (CC BY-SA 3.0): the credit stays in the caption. Better: take the same photos with our own phone and run it again.
 - The scenes are made with AI: say so in the caption and switch on the "AI" label on Instagram.
 - Photos and finished images are never committed (public repository).
-- Fonts here: Archivo, Bowlby One, Bebas Neue, Caprasimo, Alfa Slab One, Chango (all OFL).
+- Fonts here: Archivo, Jost, League Gothic, Exo 2, Kanit, Changa One, Bebas Neue, Urbanist, Outfit, Caprasimo, Amaranth, Alegreya Sans, Alfa Slab One, Chango (all OFL).

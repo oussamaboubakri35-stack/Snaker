@@ -27,7 +27,12 @@ if __name__ == "__main__":
     work, n = sys.argv[1:3]; O = dict(a.split("=") for a in sys.argv[3:]); front = float(O.get("front", 2)); rd = lambda s, f=1: cv2.imread(f"{work}/{n}_{s}.png", f); g = lambda i: cv2.resize(i, (w, h), interpolation=cv2.INTER_AREA)
     a, B0, m0, i0 = g(rd("a")).astype(np.float32), rd("b"), rd("bm", 0), rd("bin", 0); m = g(m0); ys, xs = np.nonzero(m > 128); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     core = cv2.erode(m, np.ones((25, 25))); pts = [(xs[k] / w, ys[k] / h) for k in np.linspace(0, len(xs) - 1, 14).astype(int)[1:-1] if core[ys[k], xs[k]] > 128 and ys[k] < y0 + (y1 - y0) * min(front, 1)][:6]; z, _ = segment(a.astype(np.uint8), (max(x0 / w - .02, 0), max(y0 / h - .02, 0), min(x1 / w + .02, 1), min(y1 / h + .02, 1)), pts); z = cv2.resize(z * 255, (w, h), interpolation=cv2.INTER_AREA)
-    low = int(y0 + (y1 - y0) * min(front, 1)); Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+    low = int(y0 + (y1 - y0) * min(front, 1)); above = z[:low]
+    for row in above:                                                       # a drawing on the label (a knife) is not a thing in front of the product
+        q = np.nonzero(row > 128)[0]
+        if len(q) > 20:
+            row[q[0]:q[-1] + 1] = 255
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
     if "hold" in O:
         p, q = (y0 + (y1 - y0) * float(v) for v in O["hold"].split(",")); wide = lambda k: (lambda r: (r[0], r[-1]))(np.nonzero((k > 128).sum(1) > .45 * (x1 - x0))[0]); (to, bo), (td, bd) = wide(m), wide(z); bd = bo if front < 1 else bd
         sy = np.interp(np.arange(h), [td - 1, td, p, q, bd, bd + 1], [to - 1, to, p, q, bo, bo + 1]); sy[:int(td)] = np.arange(int(td)) + to - td; sy[int(bd) + 1:] = np.arange(int(bd) + 1, h) + bo - bd; sy = cv2.GaussianBlur(sy.astype(np.float32)[None], (0, 0), 6)[0]

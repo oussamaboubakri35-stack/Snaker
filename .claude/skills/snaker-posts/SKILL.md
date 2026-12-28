@@ -60,6 +60,17 @@ shop, light coming out of the box), **one color** (everything in one hue, second
 Mistakes in the reference, to avoid: spelling errors ("Delievery", "Design ny"), a paragraph too small to read on a
 phone, a watermark across the food, placeholder phone numbers left in.
 
+## Fonts: from the product, chosen by the user
+
+Rule of the user (28 December 2026), for every post with a product:
+
+1. Look at the lettering on the product: leaning or straight, narrow or wide, round or sharp, capitals or small letters, colours.
+2. Find 3 free fonts. Number 1 is the nearest to the label. Same family, not a copy of the logo.
+3. Put each one on the real picture, numbered 1 2 3, and send them. **No final image before the user has chosen.**
+
+Already looked up: Nike and Red Bull = Futura (Jost, narrow and leaning for Nike), 7UP = Exo 2 black italic in small letters,
+Nutella = Urbanist black in small letters, first letter black and the rest red, Heinz = Amaranth bold. `avant-apres/slides.mjs --choix` makes the pictures.
+
 ## Free fonts that give the same feel
 
 - Heavy condensed: Anton (already in `snaker-reel/assets/fonts/`), Bebas Neue

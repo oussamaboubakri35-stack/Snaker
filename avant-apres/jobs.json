@@ -84,7 +84,7 @@
  "f_nutella": {
   "p": "A real breakfast photograph. A glass jar of hazelnut chocolate spread with a white lid and a paper label stands on a rustic light wooden table in the morning, a slice of toasted country bread with glossy chocolate spread, a used knife, hazelnuts, cracked shells and bread crumbs in front. Low warm morning sun from the window on the left, long soft shadows, window light on the cream wall behind. Sharp wood grain, real glass reflections, real bread crumb texture. Keep everything exactly where it is: same composition, same product, same label, same letters. It looks like a photograph taken with a medium format camera, 100mm lens, not like a 3D render: natural imperfect materials, physically true shadows and reflections, fine grain.",
   "from": "work/nutella_mix.png",
-  "strength": 0.55,
+  "strength": 0.42,
   "steps": 2,
   "size": [
    1088,

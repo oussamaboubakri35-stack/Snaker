@@ -1,0 +1,70 @@
+{
+ "size": [
+  576,
+  1024
+ ],
+ "nike": {
+  "p": "The flat grey areas are empty: fill all of them by continuing the photo naturally, so that it becomes one full tall photograph with no grey left. Everything that is already there stays exactly as it is, same place, same size, same colours, same light. An empty desert at sunrise, nothing in the air: pale warm empty sky at the top, coral red horizon with far hills, cracked dry earth, a burst of orange dust and small flying pieces of earth above the ground, more large cracked earth plates in front at the bottom, soft shadow on the ground. No shoe, no product, no text. Real photograph, 100mm lens, fine grain.",
+  "ref": [
+   "tall/nike_in.png"
+  ]
+ },
+ "7up": {
+  "p": "The flat grey areas are empty: fill all of them by continuing the photo naturally, so that it becomes one full tall photograph with no grey left. Everything that is already there stays exactly as it is, same place, same size, same colours, same light. Crushed ice, clear ice cubes, cut lime, lemon and mint leaves, with cold vapour in front of a dark deep green background; plain dark green at the top, more wet clear ice cubes in front at the bottom. In the middle behind the ice only dark green background and vapour. No can, no bottle, no text. Real photograph, 100mm lens, fine grain.",
+  "ref": [
+   "tall/7up_in.png"
+  ]
+ },
+ "redbull": {
+  "p": "The flat grey areas are empty: fill all of them by continuing the photo naturally, so that it becomes one full tall photograph with no grey left. Everything that is already there stays exactly as it is, same place, same size, same colours, same light. A rough light grey plaster wall in hard sunlight and a raw concrete block standing in front of it, with one crisp dark upright shadow of a can on the wall on the right; the shadow has a straight right edge and ends, then the plain sunny plaster wall goes on to the right. More of the same sunny plaster wall at the top, the front face of the concrete block goes on down at the bottom. Nothing stands on the block. No can, no text. Real photograph, 100mm lens, fine grain.",
+  "ref": [
+   "tall/redbull_in.png"
+  ],
+  "size": [
+   768,
+   960
+  ]
+ },
+ "nutella": {
+  "p": "The flat grey areas are empty: fill all of them by continuing the photo naturally, so that it becomes one full tall photograph with no grey left. Everything that is already there stays exactly as it is, same place, same size, same colours, same light. A rustic light wooden table in warm morning sun, a slice of toasted country bread with chocolate spread, a knife, hazelnuts and crumbs, a cream wall and a window on the left. More cream wall and window at the top, the wooden table goes on towards the camera at the bottom. Nothing stands in the middle of the table. No jar, no text. Real photograph, 100mm lens, fine grain.",
+  "ref": [
+   "tall/nutella_in.png"
+  ]
+ },
+ "heinz": {
+  "p": "The flat grey areas are empty: fill all of them by continuing the photo naturally, so that it becomes one full tall photograph with no grey left. Everything that is already there stays exactly as it is, same place, same size, same colours, same light. A big heap of hot golden crispy french fries with flakes of sea salt in front of a plain saturated tomato red background. Plain red at the top, more fries and red ground in front at the bottom. In the middle the top of the heap of fries and only red background above it. No bottle, no text. Real photograph, 100mm lens, hard sunlight, fine grain.",
+  "ref": [
+   "tall/heinz_in.png"
+  ]
+ },
+ "table": {
+  "p": "Remove the jar from this phone photo. The dark brown wooden table is empty, nothing stands on it, only the plain wood goes on where the jar was. Everything else stays exactly the same: same room, same wall, same dull light, same ordinary amateur phone photo. No text.",
+  "ref": [
+   "nutella_before.png"
+  ],
+  "size": [
+   640,
+   800
+  ]
+ },
+ "move": {
+  "size": [
+   576,
+   1024
+  ],
+  "nike": {
+   "p": "An empty cracked desert at sunrise. The cloud of orange dust in the middle blows up and drifts slowly to the right, rolling and spreading in the low sunlight, fine sand floats in the air, small pieces of dry earth fall back to the ground. The camera is locked on a tripod and does not move at all. Slow motion, real advertising film, sharp, natural light. No text, no people."
+  },
+  "7up": {
+   "p": "A cold green soda can stands in clear ice cubes with lime and mint in front of a dark green background. Thick white cold vapour pours over the ice and drifts slowly upwards on both sides of the can, the wet ice cubes glisten as they melt. The can stands still. The camera is locked on a tripod and does not move at all. Slow motion, real advertising film, sharp, natural light. No text, no people.",
+   "from": "_full"
+  },
+  "nutella": {
+   "p": "A breakfast table in warm morning sun, a jar and a slice of toast covered with glossy chocolate spread. The glossy chocolate slowly flows over the edge of the toast and drips down, sunlight glitters on it, fine dust floats in the sunbeam. The jar stands still. The camera is locked on a tripod and does not move at all. Slow motion, real advertising film, sharp, natural light. No text, no people.",
+   "from": "_full"
+  },
+  "heinz": {
+   "p": "A big heap of very hot golden french fries in front of a red background. Thick white steam rises slowly from the fries and curls upwards in the hard sunlight, flakes of salt sparkle. The fries do not move. The camera is locked on a tripod and does not move at all. Slow motion, real advertising film, sharp, natural light. No text, no people."
+  }
+ }
+}

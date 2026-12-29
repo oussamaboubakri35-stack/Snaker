@@ -22,7 +22,7 @@ Ba3d 7 ayem chouf fel Insights: chkoun 3andou akther **partages** w **enregistre
 |---|---|---|---|
 | Tnin 28/12 | Mazelou 3 ayem | El beb | Lien lel post, "Ab3ath 2027" |
 | Tleth 29/12 | **Carousel 9bal / Ba3d** | El achbe7 | Sondage: 1, 2, 3, 4 wala 5? |
-| Erb3a 30/12 | 3 7ajet 9bal 2027 | **Reel 9bal / Ba3d** (yet3mel ba3d ok 3al tasawer) | Taswira "9bal" barka: "chnowa ta3mel biha?" |
+| Erb3a 30/12 | 3 7ajet 9bal 2027 | **Reel 9bal / Ba3d** (18 s) | Taswira "9bal" barka: "chnowa ta3mel biha?" |
 | 5mis 31/12 | Pack (e5er nhar) | El 7nach | Compte à rebours lel nos ellil |
 | Sebt 2/1 | | Edh-dhell | Jweb 3al sondage |
 | Tnin 4/1 | Offre bla date | | |
@@ -45,6 +45,18 @@ Nafs essabbat. Denya o5ra. 🔥
 Concept personnel, mouch pub officielle mta3 el marques. Décor ma3moul bel IA.
 Taswiret "9bal": Nike, Christian H. / Flickr (CC BY 2.0). El ba9i: Open Food Facts (CC BY-SA 3.0).
 #tunisie #design #avantapres #packaging #snaker
+
+### Reel (`reel_9bal_ba3d.mp4`)
+
+Taswira b telifoun. Ba3dha hakka. 📱➡️🔥
+Anehi el transition elli 3ejbetek akther? Nike, 7UP, Red Bull, Nutella wala Heinz? 👇
+3andek produit? Ab3ath taswirtou fel DM.
+.
+Concept personnel, mouch pub officielle mta3 el marques. Décor w 7araka ma3moulin bel IA.
+Tsawer "9bal": Nike, Christian H. / Flickr (CC BY 2.0). El ba9i: Open Food Facts (CC BY-SA 3.0).
+#tunisie #design #avantapres #motiondesign #snaker
+
+Cover: el jne7in mta3 Red Bull, wala Nike "DENYA O5RA.". 7ell el label mta3 l'IA 9bal ma thabet.
 
 ### Post wa7dou (Nike)
 

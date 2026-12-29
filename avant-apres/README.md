@@ -50,14 +50,16 @@ Same phone photo, the camera clicks, a line passes from right to left, and the c
 | 27 to 36 | Heinz. The bottle goes away, silence, then it lands on the beat with the salt | BLA BIH? / LÉÉÉ. |
 | 36 to 42 | The phone again, over an **empty** table: your product goes here. It leads back to the first image | W PRODUITEK ENTI? AB3ATH TASWIRTOU FEL DM |
 
-Nothing is 3D: the product is cut out and moves alone in front of the empty scene, the scene is bent by its depth so near things move more, and only what changes in a small AI video (vapour, dust) is added to the sharp photo. Letters and products never melt.
+Nothing is 3D: the product is cut out and moves alone in front of the empty scene, the scene is bent by its depth so near things move more, and only the dust and the vapour of a small AI video are added to the sharp photo. Letters and products never melt. Do not use that video as it is: it put thick smoke everywhere and a hand on the toast.
+
+Copy `jobs_reel.json` to `$W` first. Check at the end: 548 frames, no frame stuck, every word at real size.
 
     node reel.mjs snaker.svg $W/parts                                     # 1. words and phone, in the fonts of the products
     python3 tall.py $W in nike 7up redbull nutella heinz                  # 2. grey where something must be filled
     KLEIN=klein_folder python photo.py $W/jobs_reel.json nike 7up redbull nutella heinz table     # 3. tall scenes without the product, about 4 minutes each. table = the phone photo without the jar, saved as table_before.png
     python3 tall.py $W out nike=$W/out/nike_7.png ...                     # 4. the real photo goes back on top
     DEPTH=depth_folder python tall.py $W depth nike 7up redbull nutella heinz
-    MODELS=dir python move.py $W jobs_reel.json words && MODELS=dir python move.py $W jobs_reel.json nike 7up nutella heinz     # 5. what moves
+    MODELS=dir python move.py $W jobs_reel.json words && MODELS=dir python move.py $W jobs_reel.json nike heinz     # 5. what moves: the dust of Nike, and white vapour on red, used lightly (about 30%) for Heinz and 7UP
     python3 reel_sound.py $W $W/sound.wav && python3 reel.py $W $W/sound.wav out/reel_9bal_ba3d.mp4       # 6. sound, film. Quick look: add 1.3,7.9,14.1 at the end
 
 ## Rights

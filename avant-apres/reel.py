@@ -97,8 +97,8 @@ class Cam:
         d = remap(T["D"], X * k, Y * k, cv2.INTER_LINEAR, cv2.BORDER_REPLICATE); g = s.grow(d); x = s.piv[0] + (X - s.piv[0] - s.slide(d)) / g; y = s.piv[1] + (Y - s.piv[1] - s.dy) / g
         return x, (y if bump is None else y + bump * clip((d - .25) * 2).astype(f32)), d
 
-    def plate(s, bump=None):
-        x, y, d = s.grid(bump); k = s.T["k"]; f = remap(s.T["P"], x * k, y * k, cv2.INTER_LINEAR, cv2.BORDER_REFLECT_101); return f, x, y, d
+    def plate(s, bump=None, sway=None):
+        x, y, d = s.grid(bump); x = x if sway is None else x + sway(x, y).astype(f32); k = s.T["k"]; f = remap(s.T["P"], x * k, y * k, cv2.INTER_LINEAR, cv2.BORDER_REFLECT_101); return f, x, y, d
 
     def rigid(s, d):
         """zoom and shift of something flat at depth d"""
@@ -115,7 +115,7 @@ class Cam:
 
 
 # where something may move in the picture (top, bottom: 0 to 1), how much it must change to count (from, to), softness of the edge
-LIVE = {"nike": (.40, .80, 16, 46, 9), "7up": (.05, .97, 9, 34, 9), "nutella": (.52, .86, 10, 34, 6), "heinz": (.03, .97, 8, 30, 9)}
+LIVE = {"nike": (.40, .80, 16, 46, 9)}
 
 
 def living(n, f, t, x, y, rate=24.):
@@ -128,6 +128,17 @@ def living(n, f, t, x, y, rate=24.):
         v = cv2.imread(fs[i]).astype(f32); h, w = v.shape[:2]; d = cv2.GaussianBlur(np.abs(cv2.GaussianBlur(v, (0, 0), 2) - zero).max(2), (0, 0), soft); m = clip((d - lo) / (hi - lo)); q = (np.arange(h, dtype=f32) / h)[:, None]; m = m * m * (3 - 2 * m) * clip((q - top) / .06) * clip((low - q) / .06); return np.dstack([v, m]).astype(f32)
     q = min(max(0., t * rate), len(fs) - 1.001); i = int(q); a = q - i; v = keep(f"m{n}{i}", lambda: get(i)) * (1 - a) + keep(f"m{n}{i + 1}", lambda: get(i + 1)) * a; [cache.pop(f"m{n}{j}", None) for j in range(max(0, i - 6), i)]
     h, w = v.shape[:2]; v = remap(v, (x + .5) * w / W - .5, (y + .5) * h / H - .5, cv2.INTER_CUBIC, cv2.BORDER_REPLICATE); m = clip(v[..., 3:]); return f * (1 - m) + v[..., :3] * m, m
+
+
+def vapour(t, x, y, rate=24., first=0):
+    """how white the air is: the vapour of the moving picture "heinz" (white on plain red, so it is easy to take alone), read at x, y (0 to 1)"""
+    fs = keep("mv", lambda: sorted(glob.glob(f"{work}/move/heinz/*.png")))
+    if not fs: return np.zeros((H, W, 1), f32)
+
+    def get(i):
+        v = cv2.imread(fs[i])[..., 1].astype(f32); z = keep("zv", lambda: cv2.GaussianBlur(cv2.imread(fs[0])[..., 1].astype(f32), (0, 0), 4)); h = v.shape[0]; q = (np.arange(h, dtype=f32) / h)[:, None]; return clip((v - np.minimum(z, 40) - 14) / 200) * clip((.455 - q) / .07)
+    q = min(max(0., t * rate) + first, len(fs) - 1.001); i = int(q); a = q - i; v = keep(f"mv{i}", lambda: get(i)) * (1 - a) + keep(f"mv{i + 1}", lambda: get(i + 1)) * a; [cache.pop(f"mv{j}", None) for j in range(max(0, i - 6), i)]
+    h, w = v.shape; return clip(remap(v, x * w - .5, y * h - .5, cv2.INTER_CUBIC))[..., None]
 
 
 # ---------------------------------------------------------------- small things that fly
@@ -188,8 +199,8 @@ def nike(u, q, last):
 
 
 def up7(u, q, last):
-    c = Cam("7up", q); f, x, y, d = c.plate(); f, m = living("7up", f, u + .12, x, y); V = f
-    f = paint(f, c.word("w_7up", .1, 120 * (1 - out3((u + .24) / .5)), clip((u + .24) / .12)), m * .55); p, a = c.product()
+    c = Cam("7up", q); f, x, y, d = c.plate(sway=lambda x, y: 9 * np.sin(y / 95 + 2.1 * u + np.sin(x / 160)) * clip((1010 - y) / 160) * clip(u + .3)); m = vapour(u + .3, .5 + (x / W - .5) * .72, y / H * .72, 15., 22) * .30 * clip((u + .3) / .5); f = f * (1 - m) + f32([222, 240, 226]) * m
+    f = paint(f, c.word("w_7up", .1, 120 * (1 - out3((u + .24) / .5)), clip((u + .24) / .12)), m * .8); p, a = c.product()
 
     def make(g):                                                                                  # water that runs down the cold metal
         k = 9; return dict(x=g.uniform(.10, .92, k), y=g.uniform(.12, .55, k), t=g.uniform(-.2, 1.1, k), v=g.uniform(150, 330, k), r=g.uniform(4.5, 7.5, k))
@@ -229,10 +240,10 @@ def redbull(u, q, last):
 
 
 def nutella(u, q, last):
-    c = Cam("nutella", q); f, x, y, d = c.plate(); f, m = living("nutella", f, u + .12, x, y); f = paint(f, c.word("w_nutella", 0, 110 * (1 - out3((u + .24) / .5)), clip((u + .24) / .12)), None, True)
+    c = Cam("nutella", q); f, x, y, d = c.plate(); f = paint(f, c.word("w_nutella", 0, 110 * (1 - out3((u + .24) / .5)), clip((u + .24) / .12)), None, True)
     p, a = c.product(); p = shine(p, c.T["box"], ease((u - .15) / 1.5), .36, 80, .10); f = f * (1 - a) + p
     lv = keep("lv", branches); g = remap(lv, x + 210 + 20 * np.sin(1.5 * u + y / 900), y + 200 + 12 * np.sin(2.1 * u + x / 700)); f = f * (1 - .30 * (g * clip(1.25 - 1.1 * d))[..., None] * f32([.80, .95, 1.0]))                  # the shadow of a branch in front of the window
-    s = ease((u + .30) / .95); w = clip(s * 2.6 - (x + .55 * y) / 1500)[..., None]; w = w * w * (3 - 2 * w); dim = (f / 255) ** 1.12 * 255 * f32([.60, .47, .40]); f = dim * (1 - w) + f * w * f32([.97, 1.0, 1.035])                                                    # the sun comes in from the window
+    s = ease((u + .30) / .95); w = clip(s * 2.6 - (x + .55 * y) / 1500)[..., None]; w = w * w * (3 - 2 * w); dim = (np.maximum(f, 0) / 255) ** 1.12 * 255 * f32([.60, .47, .40]); f = dim * (1 - w) + f * w * f32([.97, 1.0, 1.035])                                                    # the sun comes in from the window
 
     def make(g):
         k = 60; return dict(p=np.stack([g.uniform(0, W, k), g.uniform(250, 1300, k)], 1), v=np.stack([g.uniform(4, 26, k), g.uniform(-22, 8, k)], 1), r=g.uniform(.9, 2.6, k), f=g.uniform(0, 6, k))
@@ -241,7 +252,7 @@ def nutella(u, q, last):
 
 def heinz(u, q, last):
     b = u / BEAT + 29; hit = (b - SLAM) * BEAT; go = (b - LIFT) * BEAT; k = np.exp(-7 * max(0, hit)) if hit >= 0 else 0.; sh = 17 * k * np.sin(52 * hit) if hit >= 0 else 0.
-    c = Cam("heinz", q, 5 * k * np.sin(41 * max(hit, 0)), sh); f, x, y, d = c.plate(20 * np.sin(np.pi * clip(hit / .22)) if hit > 0 else None); f, m = living("heinz", f, u + .12, x, y)
+    c = Cam("heinz", q, 5 * k * np.sin(41 * max(hit, 0)), sh); f, x, y, d = c.plate(20 * np.sin(np.pi * clip(hit / .22)) if hit > 0 else None); m = vapour(u + .1, x / W, y / H, 20.) * .34; f = f * (1 - m) + f32([232, 226, 246]) * m
     if hit >= -.02: f = paint(f, c.word("w_heinz", 0, 0, clip((hit + .02) / .04)) if hit > .16 else (lambda s: (lambda l: (l[0], l[1]))(lay("w_heinz", c.grow(0) * s, c.slide(0), c.dy, (540, 520))))(1 + .16 * (1 - out3((hit + .02) / .2))))
     fall = lambda h: -1500 * clip(-h / .15) ** 1.0                                                # comes down in 0.15 s
     rise = lambda g: -1500 * clip(g / .30) ** 2.4 + 16 * np.sin(np.pi * clip((g + .14) / .14))        # goes down a little, then up

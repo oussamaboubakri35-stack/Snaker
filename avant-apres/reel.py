@@ -173,7 +173,7 @@ def paint(f, ca, front=None, wall=False):
 
 def nike(u, q, last):
     c = Cam("nike", q); f, x, y, d = c.plate(); m = moving("nike", u + .1, x, y); v = clip(np.abs(m).max(2, keepdims=True) / 60) * .8 if m is not None else None; f = f + m if m is not None else f
-    r = .34; f = paint(f, c.word("w_nike1", 0, 130 * (1 - out3((u + .28) / .5)), clip((u + .28) / .12)), v); f = paint(f, c.word("w_nike2", .05, 130 * (1 - out3((u + .16) / .5)), clip((u + .16) / .12)), v)
+    f = paint(f, c.word("w_nike1", 0, 130 * (1 - out3((u + .80) / .5)), clip((u + .80) / .10)), v); f = paint(f, c.word("w_nike2", .05, 130 * (1 - out3((u + .72) / .5)), clip((u + .72) / .10)), v)
     up = out3((u - .18) / 1.5); dip = np.sin(np.pi * clip((u - .02) / .3)) * 12; p, a = c.product(6 * up, dip - 42 * up + 5 * np.sin(2.4 * u) * up, -3.2 * up + .5 * np.sin(1.9 * u) * up); p = shine(p, c.T["box"], ease((u - .5) / 1.3), .42, 60); f = f * (1 - a) + p
 
     def make(g):                                                                                  # dry earth thrown up by the sole
@@ -217,8 +217,9 @@ def redbull(u, q, last):
             F, arm = wing(o, side, (rx, Y0), 560)
             for p in F: cv2.fillPoly(S, [np.int32(p * 16)], 255, cv2.LINE_AA, 4)
             cv2.polylines(S, [np.int32(np.array(arm) * 16)], False, 255, 84, cv2.LINE_AA, 4)
-        S = cv2.GaussianBlur(S, (0, 0), 3.2).astype(f32) / 255; s = remap(S, x, y); lum = keep("lum", lambda: cv2.GaussianBlur(cv2.cvtColor(np.uint8(np.clip(c.T["P"], 0, 255)), cv2.COLOR_BGR2GRAY), (0, 0), 7 * c.T["k"]).astype(f32)); k = c.T["k"]; L = remap(lum, x * k, y * k); lit = clip((L - 95) / 50); s = s * lit * clip((1262 - y) / 12) * clip(o * 6)
-        f = f * (1 - s[..., None] * (1 - f32([.345, .315, .300])))
+        S = cv2.GaussianBlur(S, (0, 0), 3.2).astype(f32) / 255; s = remap(S, x, y); k = c.T["k"]; lum = keep("lum", lambda: cv2.GaussianBlur(cv2.cvtColor(np.uint8(np.clip(c.T["P"], 0, 255)), cv2.COLOR_BGR2GRAY).astype(f32), (0, 0), 2.6 * k))
+        now = np.clip(remap(lum, x * k, y * k) / keep("sun", lambda: float(np.median(lum[int(330 * k):int(560 * k), int(300 * k):int(1000 * k)]))), .30, 1.); s = s * clip((1262 - y) / 12) * clip(o * 6)
+        f = f * (1 - s[..., None] * (1 - np.minimum(1, f32([.345, .315, .300]) / now[..., None])))       # what is already in the shadow does not get darker
     p, a = c.product(); p = shine(p, tuple(v - pan if i % 2 == 0 else v for i, v in enumerate(c.T["box"])), ease((u - .1) / 1.4), .40, 42, 0); return f * (1 - a) + p
 
 

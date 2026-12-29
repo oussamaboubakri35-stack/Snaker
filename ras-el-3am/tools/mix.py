@@ -243,7 +243,7 @@ def main(scene, out, voice=True):
     fx, vo = Track(), Track()
     lines, notes = globals()[scene](lambda *a, **k: sfx(fx, *a, **k))
     music = Track(); music.add(play(notes), 0)
-    lines = lines if voice else {}
+    lines = {n: t for n, t in lines.items() if voice and os.path.exists(os.path.join(HERE, f"{VOICE}/{scene}_{n}.flac"))}          # a line without a file is not spoken
     ends = {}
     for n, t in lines.items():
         v = fit(load(f"{VOICE}/{scene}_{n}"), min([x for x in lines.values() if x > t], default=24.7) - t - .12)

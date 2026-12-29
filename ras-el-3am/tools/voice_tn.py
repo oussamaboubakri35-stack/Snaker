@@ -82,7 +82,9 @@ def hear(work, asr):
             if len(W) < 2: continue
             j = lambda a, b: norm("".join(w.word for w in W[a:b])); mid = lambda w: int(50 * (w.start + w.end))
             i = min(range(1, len(W)), key=lambda i: wrong(norm(parts[0]), j(0, i)) * len(parts[0]) + wrong(norm(parts[1]), j(i, len(W))) * len(parts[1]))
-            lo = max(edges[0] + 5, mid(W[i - 1])); hi = min(edges[1] - 5, max(mid(W[i]), lo + 4)); c = u = v = lo + int(np.argmin(np.convolve(e[lo:hi], np.ones(5) / 5, "same")))
+            lo = max(edges[0] + 5, mid(W[i - 1])); hi = min(edges[1] - 5, max(mid(W[i]), lo + 4))
+            if hi - lo < 4: continue                                                 # words heard where there is no sound: a bad take
+            c = u = v = lo + int(np.argmin(np.convolve(e[lo:hi], np.ones(5) / 5, "same")))
             while u > lo and e[u - 1] < .06 * e.max(): u -= 1
             while v < hi and e[v + 1] < .06 * e.max(): v += 1
             edges[1:1] = [min(u + 8, c), max(v - 3, c)]

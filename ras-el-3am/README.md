@@ -28,21 +28,20 @@ Posts are in `posts/`, texts to publish in `CAPTIONS.md`. The finished MP4 files
 - `tools/voice.py`: the voice (VoxCPM2, Apache-2.0, free for commercial use, invented voice). Its words are in `sound/voice/lines.txt`.
 - Words stay between y 230 and 1480: Instagram covers the rest.
 
-## Voice: waiting for the choice (28 December 2026)
+## Voice (29 December 2026)
 
-The user did not like the voice made with VoxCPM2: the Tunisian is not well pronounced and it has no soul. Do not post the videos with it.
-They received four samples saying "اسمع... الباب قاعد يتسكّر. نهار واحد وثلاثين، خلاص! هيّا، ادخل." and have not chosen yet:
+The five videos have a new voice: `tools/voice_tn.py`, a model trained on Tunisian speech (`bahaov11/tunisian-derja-tts-v3`, MIT), free and allowed in ads.
+The person does not exist (`sound/voice/reference.flac`): switch on Instagram's AI label. What is said: `sound/voice/spoken.txt`.
+Every line was recorded 3 to 9 times, a listening model wrote down what it heard, and the take with the right words was kept (then checked again inside the finished video).
+`hnach` line 6 (logo, video, motion) has no voice: no take was right, and the words are on the screen. A line without a file is not spoken.
 
-1. Wajdi (ElevenLabs library voice `Ba3JsQQHj7eeXb9do3WO`, model v4, tags `[slow, deep, emotional]` and `[warm]`)
-2. The same take, lowered: ffmpeg `rubberband=pitch=0.86:formant=preserved`
-3. Hamdi (ElevenLabs `ZWhs5vEgujuRm7OQfDCz`, same settings)
-4. Free model `bahaov11/tunisian-derja-tts-v3` (MIT, Chatterbox) with `sound/voice/reference.flac`, exaggeration 1.1, cfg 0.3, temperature 0.85: it sometimes gets words wrong
+    python3 tools/voice_tn.py say WORK MODEL [KEY ...] --takes 1,2,3   # about 20 to 40 s a take; two programs at once at most (4.5 GB each)
+    python3 tools/voice_tn.py hear WORK ASR
+    python3 tools/voice_tn.py pick WORK
+    node tools/render.mjs films.json --only 5_el_beb --audio           # new sound on the finished pictures; --no-voice writes ID_bla_voix.mp4
 
-1 to 3 are drafts until there is a paid ElevenLabs plan. The best idea for a voice with soul: the user or a friend records the lines on a phone.
-On 28 December they received "El beb" with samples 1, 2 and 3 placed in it, and the five videos without a voice (ready to post):
-`node tools/render.mjs films.json --only 5_el_beb --audio --no-voice` writes `out/5_el_beb_bla_voix.mp4`, with only the recordings and the music.
-The free ElevenLabs plan is used up until 13 January 2027.
-Next time, send samples and wait for the choice before putting a voice on all the videos. To change it: replace `sound/voice/<scene>_<line>.flac`, then `--audio`.
+What the user refused: VoxCPM2 (`tools/voice.py`), not well pronounced and no soul. ElevenLabs (Wajdi `Ba3JsQQHj7eeXb9do3WO`, Hamdi `ZWhs5vEgujuRm7OQfDCz`)
+needs a paid plan for ads, and the free one is used up until 13 January 2027.
 
 **A real voice, recorded on a phone:** one recording per video, all the lines in order, 2 seconds of silence between them.
 `python3 tools/my_voice.py beb recording.m4a` cuts and cleans it into `sound/my_voice/` (never committed), then

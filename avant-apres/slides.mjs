@@ -1,13 +1,14 @@
 // Photo set, step 8: the words. The big word stands in the picture (behind the product, or painted on the wall) and its font comes from the lettering of the product itself.
 // usage: node slides.mjs WORK_DIR snaker.svg OUT_DIR --choix [NAME...]     three fonts for each product, numbered 1 2 3: send these first and wait for the answer
 //        node slides.mjs WORK_DIR snaker.svg OUT_DIR nike=1 7up=2 ...       the slides cut in two (before | after) and the full posts, with the fonts that were chosen
+//        … nike=1 7up=2 --site       only the two pictures of the slider of the site: whole phone photo and whole post at the same place, without the line at the bottom
 // reads NAME_before.png, NAME_after.png and NAME_cut.png (white = the product)
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url)), [work, logo, out, ...rest] = process.argv.slice(2), choix = rest.includes("--choix"), ask = rest.filter((a) => a !== "--choix").map((a) => a.split("=")), uri = (f, t) => `data:${t};base64,${fs.readFileSync(f).toString("base64")}`;
+const HERE = path.dirname(fileURLToPath(import.meta.url)), [work, logo, out, ...rest] = process.argv.slice(2), choix = rest.includes("--choix"), site = rest.includes("--site"), ask = rest.filter((a) => !a.startsWith("--")).map((a) => a.split("=")), uri = (f, t) => `data:${t};base64,${fs.readFileSync(f).toString("base64")}`;
 const face = fs.readdirSync(HERE + "/fonts").filter((f) => f.endsWith(".ttf")).map((f) => `@font-face{font-family:${f.slice(0, -4)};font-weight:100 1000;font-stretch:50% 150%;src:url(${uri(`${HERE}/fonts/${f}`, "font/ttf")})}`).join("");
 const WALL = "mix-blend-mode:multiply;", LEAN = "transform:skewX(-11deg);";
 
@@ -74,6 +75,8 @@ for (const [i, s] of SLIDES.entries()) {
     continue;
   }
   if (!want || !s.fonts[want[1] - 1]) throw new Error(`${s.id}: which font? Send the pictures of --choix first, then ${s.id}=1, 2 or 3`);
-  const f = s.fonts[want[1] - 1]; await shot(cut(f), s, `slide_${i + 1}_${s.id}`); await shot(full(f), s, `post_${s.id}`);
+  const f = s.fonts[want[1] - 1];
+  if (site) { await shot(`<div class="clip">${ph(pic("before"))}</div><canvas id="c" width="2160" height="2700" style="display:none"></canvas>`, s, `site_${s.id}_avant`); await shot(after(behind(s.full, f), front(s.full, f)), s, `site_${s.id}_apres`); continue; }
+  await shot(cut(f), s, `slide_${i + 1}_${s.id}`); await shot(full(f), s, `post_${s.id}`);
 }
 await b.close();

@@ -35,7 +35,16 @@ The prompts that worked are in `jobs.json` here. Needs `pip install torch diffus
 
 **Rule for the words:** the font comes from the lettering of the product, and the user chooses it before the final images. The word stands in the scene (behind the product, or painted on the wall with `mix-blend-mode:multiply`), it is not stuck on top.
 
-`before.py`, `after.py`, `film.mjs`, `edit.py`, `sound.py` and `site.mjs` are the first version (Tunisian products, 3D in Blender). It was refused: it looked like 3D. They stay for the reel and the slider of the site.
+`before.py`, `after.py`, `film.mjs`, `edit.py` and `sound.py` are the first version (Tunisian products, 3D in Blender). It was refused: it looked like 3D. They stay for the reel.
+
+## The slider of the site
+
+Section `#avant-apres` of the repository `personel-web-site`. The visitor pulls the line over the five products. The pictures (the plain photo is moved like the product in the post, so nothing jumps under the line):
+
+    node slides.mjs $W snaker.svg $W/site nike=1 7up=1 redbull=1 nutella=1 heinz=1 --site
+    python3 site.py $W SITE_FOLDER/assets/avant-apres
+
+The names of the photographers and the licences are shown under the slider: keep them there.
 
 ## The reel (18 s, 9:16)
 

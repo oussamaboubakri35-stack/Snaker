@@ -101,6 +101,6 @@ Concept personnel, mouch pub officielle. Décor ma3moul bel IA. Taswira asliya: 
 
 ## El site
 
-1. **Avant / Après:** el slider (`avant_apres.html`), foug barcha fel page: el visiteur yjarreb b idou.
+1. **Avant / Après:** el slider hadher (`#avant-apres`, repo `personel-web-site`, branch `claude/epic-cori-k8qnnu`). Yetla3 fel site ba3d ma yetzed 3la `main`, b ok mta3 el user.
 2. **NEXT EDGE:** el video "7atta ena", ka projet client (ba3d ok mte3ou).
 3. Ta7t kol projet: bouton wa7ed, "Envoyez-nous une photo de votre produit".

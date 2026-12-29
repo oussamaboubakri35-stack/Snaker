@@ -18,6 +18,7 @@ SR, DUR = 48000, 25.0
 N = int(SR * DUR)
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sound")
 BANK = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+VOICE = os.environ.get("VOICE", "voice")                                             # folder of the spoken lines: voice, or my_voice (see my_voice.py)
 rng = np.random.default_rng(3)
 db = lambda x: 10 ** (x / 20)
 
@@ -245,7 +246,7 @@ def main(scene, out, voice=True):
     lines = lines if voice else {}
     ends = {}
     for n, t in lines.items():
-        v = fit(load(f"voice/{scene}_{n}"), min([x for x in lines.values() if x > t], default=24.7) - t - .12)
+        v = fit(load(f"{VOICE}/{scene}_{n}"), min([x for x in lines.values() if x > t], default=24.7) - t - .12)
         v = filt(v, "high", 55); v = v + .35 * filt(v, "band", [80, 180]) + .25 * filt(v, "high", 3500)      # a little warmer and clearer
         v = v / (np.sqrt(np.mean(v[abs(v) > .05 * abs(v).max()] ** 2)) + 1e-9) * db(-19); v = np.tanh(v * 2.2) / 2.2                 # same loudness for every line
         s = np.stack([v, v], 1); vo.add(s, t); vo.add(wet(s, SMALL) * .10, t); vo.add(wet(s, HALL) * .05, t); ends[n] = (t, round(t + len(v) / SR, 2))

@@ -20,9 +20,8 @@ Ba3d 7 ayem chouf fel Insights: chkoun 3andou akther **partages** w **enregistre
 
 | Nhar | Post | Reel | Story |
 |---|---|---|---|
-| Tnin 28/12 | Mazelou 3 ayem | El beb | Lien lel post, "Ab3ath 2027" |
-| Tleth 29/12 | **Carousel 9bal / Ba3d** | El achbe7 | Sondage: 1, 2, 3, 4 wala 5? |
-| Erb3a 30/12 | 3 7ajet 9bal 2027 | **Reel 9bal / Ba3d** (18 s) | Taswira "9bal" barka: "chnowa ta3mel biha?" |
+| Tleth 29/12 | **Carousel 9bal / Ba3d** (5 slides) | El beb | "Mazelou 3 ayem" (el post, ka story) + sondage: 1, 2, 3, 4 wala 5? |
+| Erb3a 30/12 | 3 7ajet 9bal 2027 | **Reel 9bal / Ba3d** (18 s), w fellil El achbe7 | Taswira "9bal" barka: "chnowa ta3mel biha?" |
 | 5mis 31/12 | Pack (e5er nhar) | El 7nach | Compte à rebours lel nos ellil |
 | Sebt 2/1 | | Edh-dhell | Jweb 3al sondage |
 | Tnin 4/1 | Offre bla date | | |

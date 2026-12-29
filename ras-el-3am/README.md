@@ -43,3 +43,7 @@ On 28 December they received "El beb" with samples 1, 2 and 3 placed in it, and 
 `node tools/render.mjs films.json --only 5_el_beb --audio --no-voice` writes `out/5_el_beb_bla_voix.mp4`, with only the recordings and the music.
 The free ElevenLabs plan is used up until 13 January 2027.
 Next time, send samples and wait for the choice before putting a voice on all the videos. To change it: replace `sound/voice/<scene>_<line>.flac`, then `--audio`.
+
+**A real voice, recorded on a phone:** one recording per video, all the lines in order, 2 seconds of silence between them.
+`python3 tools/my_voice.py beb recording.m4a` cuts and cleans it into `sound/my_voice/` (never committed), then
+`VOICE=my_voice node tools/render.mjs films.json --only 5_el_beb --audio` puts it on the video. `--deep` makes the same voice a little lower.

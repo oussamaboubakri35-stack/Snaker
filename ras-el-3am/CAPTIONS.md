@@ -9,7 +9,7 @@ Logo + logo animé + 3 posts.
 L'offre tsakkar 31/12. Ab3ath “2027” fel DM.
 #logo #tunisie #branding #offre #snaker
 
-### 2_mazelou_3_ayem.jpg  (postih nhar 28/12)
+### 2_mazelou_3_ayem.jpg  (story nhar 29/12: 29, 30, 31)
 
 Mazelou 3 ayem ⏳
 Pack fin d'année: logo + logo animé + 3 posts.

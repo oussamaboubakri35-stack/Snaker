@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Shoul;font-weight:900;src:url(f/BigS.ttf)}@font-face{font-family:Mont;font-weight:100 900;src:url(f/Montserrat.ttf)}
+*{margin:0;box-sizing:border-box}html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+.scr{position:absolute;left:0;top:0;width:1080px;height:720px}
+.k{position:absolute;left:0;width:1080px;text-align:center;visibility:hidden}
+.ln{display:block;white-space:nowrap;line-height:.9;transform:skewX(-8deg)}
+.w{display:inline-block;font-family:Shoul;font-weight:900;text-transform:uppercase;margin:0 .1em;position:relative;will-change:transform}
+.roll{display:inline-block;height:.9em;overflow:hidden;vertical-align:bottom}
+.bar{position:absolute;height:10px;border-radius:6px;transform-origin:0 50%}
+</style><body><div class=scr id=scr></div><div class=scr id=scb style='top:1180px;height:740px;opacity:0'></div><div id=K></div><script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,x)=>a+(b-a)*x,out=x=>1-Math.pow(1-cl(x),4),back=x=>{x=cl(x);const c=2.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let S;
+// one word: how it flies in
+const IN={l:x=>`translateX(${-900*(1-out(x))}px) skewX(${28*(1-out(x))}deg)`,r:x=>`translateX(${900*(1-out(x))}px) skewX(${-28*(1-out(x))}deg)`,u:x=>`translateY(${380*(1-back(x))}px) rotate(${10*(1-back(x))}deg)`,d:x=>`translateY(${-420*(1-back(x))}px) rotate(${-10*(1-back(x))}deg)`,z:x=>`scale(${mix(3.4,1,out(x))}) rotate(${-7*(1-out(x))}deg)`,s:x=>`scale(${mix(.1,1,back(x))})`};
+function glow(c,p){const a=(v)=>c+Math.round(cl(v)*255).toString(16).padStart(2,'0');return `0 0 ${3+4*p}px ${a(.9)},0 0 ${14+18*p}px ${a(.62+.38*p)},0 0 ${34+40*p}px ${a(.45+.5*p)},0 0 ${80+70*p}px ${a(.3+.6*p)},0 5px 10px rgba(0,0,0,.45)`}
+function init(s){S=s;document.getElementById('K').innerHTML=S.map((k,i)=>`<div class=k id=k${i} style="top:${k.y}px">${k.lines.map((l,a)=>`<div class=ln style="font-size:${l.size}px;margin-top:${a?l.gap??8:0}px">${l.words.map((w,b)=>`<span class=w id=w${i}_${a}_${b}>${w.roll?`<span class=roll><span style="display:block">${Array.from({length:7},()=>`<i style="display:block;height:.9em;line-height:.9em;font-style:normal">${w.t}</i>`).join('')}</span></span>`:w.t}</span>`).join('')}</div>`).join('')}<div class=bar id=b${i}></div></div>`).join('')}
+window.seek=t=>{let scr=0,sc='#000000';S.forEach((k,i)=>{const e=document.getElementById('k'+i),on=t>=k.t-.02&&t<k.e;e.style.visibility=on?'visible':'hidden';if(!on)return;
+ const q=cl((t-(k.e-.16))/.16),xo=q*q;let shake=0,last=0;
+ k.lines.forEach((l,a)=>l.words.forEach((w,b)=>{const el=document.getElementById(`w${i}_${a}_${b}`),x=(t-w.at)/(w.d||.2),age=t-w.at-.12;if(w.hit&&t>w.at+.12)shake+=Math.exp(-(t-w.at-.12)*13)*w.hit;
+  const p=age<0?1:Math.exp(-age*(w.key?2.2:4.5)),fl=w.flick?(Math.sin(t*61)+Math.sin(t*97)>.55&&age>.35?.28:1):1,pulse=w.key?.16+.1*Math.sin(t*7):0;
+  el.style.opacity=(x<=0?0:cl(x*4))*fl;el.style.transform=IN[w.in||'u'](x)+` scale(${1+(w.key?.1:.06)*Math.exp(-Math.max(0,age)*8)*(age>0)})`;
+  el.style.color=w.key?(p>.55?'#ffffff':w.c||k.c):'#ffffff';el.style.textShadow=glow(w.g||k.c,cl(p+pulse));
+  if(w.roll){const r=el.firstChild,u=cl((t-w.at)/.62),v=1-Math.pow(1-u,2.6);r.firstChild.style.transform=`translateY(${-6*.9*v}em)`;r.style.width='auto';el.style.textShadow=u<1?'none':glow(k.c,cl(Math.exp(-(t-w.at-.62)*2.4)+.2));r.style.overflow=u<1?'hidden':'visible';[...r.firstChild.children].forEach((c,n)=>c.style.visibility=u<1||n==6?'inherit':'hidden')}
+  last=Math.max(last,w.at)}));
+ const sx=shake*Math.sin(t*131),sy=shake*Math.cos(t*113);e.style.transform=`translate(${sx+(k.out=='l'?-1300:k.out=='r'?1300:0)*xo}px,${sy+(k.out=='u'?-600:0)*xo}px) scale(${k.out=='z'?1+1.6*xo:1})`;e.style.opacity=k.out=='z'?1-xo:1;
+ const b=document.getElementById('b'+i).style;if(k.bar){const v=out((t-k.bar.at)/.28);b.left=k.bar.x+'px';b.top=k.bar.y+'px';b.width=k.bar.w+'px';b.transform=`skewX(-30deg) scaleX(${v})`;b.background='#fff';b.boxShadow=glow(k.c,.7)}else b.display='none';
+ if(k.dark){const v=Math.min(cl((t-k.t+.02)/.14),cl((k.e-t)/.14));if(v>=scr){scr=v;sc=k.dark}}});
+ const kb=S.find(k=>k.darkb&&t>=k.t),zb=document.getElementById('scb').style;zb.opacity=kb?cl((t-kb.t)/.35):0;if(kb)zb.background=`linear-gradient(0deg,${kb.darkb}ee 0%,${kb.darkb}c4 55%,${kb.darkb}00 100%)`;const z=document.getElementById('scr').style;z.opacity=scr;z.background=`linear-gradient(180deg,${sc}f2 0%,${sc}d8 42%,${sc}7a 72%,${sc}00 100%)`}
+</script>

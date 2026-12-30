@@ -1,0 +1,5 @@
+{"geo": {"cx": 810, "r": 161, "top": 360, "bottom": 1560, "floor": 1375, "cut": 470, "zoom": 1.2, "lift": 45, "foot": 1640},
+"main":   {"src": "out/main_7.png",   "mask": "m_main.png",   "label": "lab_main.png",   "base": [0.10, 0.72, 0.44], "hi": [0.55, 0.95, 0.74]},
+"red":    {"src": "out/red_7.png",    "mask": "m_red.png",    "label": "lab_red.png",    "base": [0.80, 0.12, 0.16], "hi": [1.0, 0.52, 0.50], "K": 0.93, "dark_side": 1},
+"purple": {"src": "out/purple_7.png", "mask": "m_purple.png", "label": "lab_purple.png", "base": [0.42, 0.18, 0.70], "hi": [0.80, 0.62, 0.98], "K": 0.90},
+"orange": {"src": "out/orange_7.png", "mask": "m_orange.png", "label": "lab_orange.png", "base": [0.95, 0.46, 0.08], "hi": [1.0, 0.80, 0.45], "K": 0.93}}

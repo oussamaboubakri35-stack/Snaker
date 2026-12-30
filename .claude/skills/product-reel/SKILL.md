@@ -18,6 +18,9 @@ These come from real corrections. They matter more than any technical detail.
 - **A can must have can proportions.** The picture model makes it too tall; `cut` in `plates.json` takes plain body out.
 - **Other products are other brands**: another name, letter style and fruit, not the same label in another colour. Invent the names, never use a real company's, and say that you did not check whether they are registered.
 - **60 frames per second with motion blur**, and something moving at all times.
+- **Letters with soul.** "The font is always simple" was a real complaint about a plain bold condensed font. Use one hand-made or unusual font for the strong words and a quiet contrast for the small ones (here: Protest Revolution brush + Instrument Serif italic). For another brand, download 15 to 20 open-licence fonts, print the real words of the film in all of them on one sheet, and choose with your eyes. Text moves as if it was drawn: painted from left to right, redrawn 12 times a second.
+- **A screen must look like the real tool.** Flat coloured bars felt empty. The edit scene shows real thumbnails, real sound waves, scopes and keyframes, and the playhead is on the true second of the film. Do not use the name or logo of a real software.
+- **Music stays behind.** It was too loud at first. Loud only on the drop.
 - **The voice must be clear.** The person's own recording beats a computer voice. Give them the lines to read, one after the other, with a short silence between.
 - Answer in the person's language and way of writing. Keep it short.
 
@@ -31,9 +34,9 @@ These come from real corrections. They matter more than any technical detail.
 4. **Label**: edit `label_main.html` (white print, transparent), then `node S/shoot.cjs label_main.html - lab_main.png 1000 1240`. `PY S/mask.py out/poster_7.png m_poster.png`, fill `poster.json`, `PY S/poster.py poster.json`. **Send the poster and wait for a yes.**
 5. **Other pictures**: `main:7` first (it uses the poster as its model), then `red`, `purple`, `orange`, `burst`, `bullet` (they use `main`). Look at every picture before you go on; use another seed for a bad one. Fruit for a label: `fr_red:3`, then `PY S/mask.py out/fr_red_3.png L/print_red.png --cut`.
 6. **Masks and plates**: `mask.py` for each, then `PY S/plate.py plates.json main red purple orange`, `PY S/pieces.py main red purple orange`, `PY S/bullet.py out/bullet_7.png bm.png X0`, `PY S/burst.py burst.json 0,8,60` as a test, then without numbers.
-7. **Film**: edit `cfg.json` (times and words) and `film.html` (shots). `PY S/render.py test 0.5 3 6.9 ...`, open `test.png`, correct, and only then `PY S/render.py film`. It is the slow part (30 minutes or more), so run it in the background.
-8. **Voice**: `PY S/voice.py clean RECORDING`, then `PY S/voice.py words`. Put the sentences in `mix.json` and the time of each word in `subs.json` (time in the recording + where the sentence was moved). The speech program can write a word wrongly: take the spelling from the script and only the time from the program.
-9. **Sound**: `PY S/mix.py snd.wav`, and `PY S/mix.py snd_nomusic.wav --no-music`.
+7. **Voice**: `PY S/voice.py clean RECORDING`, then `PY S/voice.py words`. Put the sentences in `mix.json` and the time of each word in `subs.json` (time in the recording + where the sentence was moved). The speech program can write a word wrongly: take the spelling from the script and only the time from the program.
+8. **Sound**: `PY S/mix.py snd.wav --stems`, and `PY S/mix.py snd_nomusic.wav --no-music`. The printed table must show the music at least 6 dB under the voice before ducking.
+9. **Film**: `PY S/edui.py main ui/voice.wav ui/fx.wav ui/music.wav` makes the thumbnails, scopes and sound waves of the editing software. Edit `cfg.json` (times and words) and `film.html` (shots). `PY S/render.py test 0.5 3 6.9 ...`, open `test.png`, correct, and only then `PY S/render.py film`. It is the slow part, so run it in the background.
 10. **Subtitles**: `PY S/render.py subs`, a few minutes. Later changes to words need only this step and the next.
 11. **Join**: `ffmpeg -framerate 60 -i fc/%05d.jpg -i snd.wav -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest film.mp4`. For new sound only: `-i film.mp4 -i new.wav -map 0:v -map 1:a -c:v copy`.
 12. **Check and deliver** (below).

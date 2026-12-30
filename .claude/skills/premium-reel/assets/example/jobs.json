@@ -1,0 +1,35 @@
+{
+ "size": [
+  768,
+  1152
+ ],
+ "can": {
+  "size": [
+   704,
+   1152
+  ],
+  "p": "The same deep emerald green metallic aluminium drink can alone, nothing else, completely blank: no text, no logo. Straight front view, perfectly upright, centered, the whole can visible from the silver lid to the silver base, filling almost the full height of the picture. Covered with many realistic cold condensation water droplets, long vertical softbox highlights on the metal. Isolated on a pure white seamless studio background with a very soft contact shadow. No fruit, no ice, no splash. High-end commercial product photography, 100mm lens, ultra sharp, photorealistic."
+ },
+ "macro": {
+  "p": "Extreme macro photograph of the top right part of the same emerald green metallic aluminium drink can, tilted diagonally, entering from the right side of the picture. The silver lid with its polished pull tab, the brushed metal rim, big cold water droplets on the green metal, tiny scratches and reflections, razor sharp. The left half of the picture is empty pure white seamless studio background. Can completely blank: no text, no logo. No fruit. High-end commercial macro product photography, focus stacking, photorealistic."
+ },
+ "ribbon": {
+  "p": "A long flowing piece of glossy emerald and pale mint green silk ribbon floating in the air, elegant S shaped curve from the top right to the bottom left, soft folds, light passing through the thin fabric, delicate highlights. Isolated on a pure white seamless background, nothing else, no text. High-end fashion product photography, photorealistic, ultra detailed."
+ },
+ "snake": {
+  "size": [
+   640,
+   1216
+  ],
+  "p": "Black and white studio photograph of a majestic black cobra rising vertically, coiled around the blade of a tall antique silver sword that stands with its point down, hood open, head at the top looking to the left, glossy scales with sharp rim light, the coils and the sword fill the right half of the picture from the top to the bottom. Pure white seamless background on the left. Dramatic high contrast monochrome fine art photography, ultra detailed scales, photorealistic, no text."
+ },
+ "can2": {
+  "size": [
+   768,
+   1152
+  ],
+  "from": "can_short.png",
+  "strength": 0.5,
+  "p": "Emerald green metallic aluminium drink can, straight front view, completely blank: no text, no logo. Many crisp realistic cold condensation water droplets of different sizes, brushed metal grain, polished silver lid rim, long vertical softbox highlights. Isolated on a pure white seamless studio background with a soft contact shadow. High-end commercial product photography, 100mm macro lens, ultra sharp, photorealistic."
+ }
+}

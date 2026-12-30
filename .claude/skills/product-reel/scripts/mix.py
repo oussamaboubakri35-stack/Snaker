@@ -96,9 +96,12 @@ if MUS:                                        # their music: its drop lands on 
     M=ld(MUS['file']); i=int((MUS['drop']-BO)*sr); M=np.vstack([np.zeros((max(0,-i),2)),M[max(0,i):]])[:N]; M=np.vstack([M,np.zeros((N-len(M),2))])
     low=sosfilt(butter(3,620,'low',fs=sr,output='sos'),M,axis=0); w=np.interp(g,[ED,ED+.4,PH-.1,PH+.25],[0,1,1,0])[:,None]; MX=M*(1-w)+low*1.5*w
     q0=int((Z-.02)*sr); m0=int(.55*sr); ph=np.cumsum(np.linspace(1,0,m0)**1.2); MX[q0:q0+m0]=np.stack([np.interp(q0+ph,np.arange(N),M[:,c]) for c in(0,1)],1)*np.linspace(1,0,m0)[:,None]; r0=int(.4*sr); MX[q0+m0:q0+m0+r0]*=np.linspace(0,1,r0)[:,None]
-    MX*=np.interp(g,[0,2,Z,PH,FU,BO-.12,BO-.06,BO],MUS.get('level',[4.2,3.6,3.0,2.5,2.0,1.6,0,1.0]))[:,None]*np.interp(g,[D-.9,D],[1,0])[:,None]*.95
-e=uniform_filter1d(np.abs(vo),int(.22*sr)); amt=np.interp(g,[0,EN,EN+.1],[.66,.66,.76] if MUS else [.82,.82,.92]); duck=(1-amt*np.clip(e/.035,0,1))[:,None]
+    MX*=np.interp(g,[0,2,Z,PH,FU,BO-.12,BO-.06,BO],MUS.get('level',[2.1,1.8,1.5,1.1,.95,.85,0,.72]))[:,None]*np.interp(g,[D-.9,D],[1,0])[:,None]*.95
+e=uniform_filter1d(np.abs(vo),int(.22*sr)); amt=np.interp(g,[0,EN,EN+.1],[.74,.74,.80] if MUS else [.82,.82,.92]); duck=(1-amt*np.clip(e/.035,0,1))[:,None]
 fxl=np.interp(g,[ED,ED+.1],[1,1 if NOTES else .75])[:,None]
 o=((dram+clock+sub+fx)*fxl+R+stop+play+fin+MX)*duck+vo[:,None]*1.5; o=np.tanh(o*1.15)/1.1; f=int(.35*sr); o[-f:]*=np.linspace(1,0,f)[:,None]
+if '--stems' in sys.argv:                 # the three sounds alone, for the waves drawn in the edit
+    os.makedirs('ui',exist_ok=True)
+    for k,z in(('voice',np.stack([vo,vo],1)),('fx',dram+clock+sub+fx),('music',MX+play+fin)): subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','2','-i','-',f'ui/{k}.wav'],input=z.astype(np.float32).tobytes())
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar','48000',sys.argv[1]],input=o.astype(np.float32).tobytes())
 for a,b in((0,Z),(ED,PH),(PH,FU),(BO,EN),(EN,D)): print('%4.1f-%4.1f s   voice %3.0f  music %3.0f  effects %3.0f dB'%(a,b,*[20*np.log10(rms(z,a,b)+1e-6) for z in(vo[:,None],MX+play+fin,dram+clock+sub+fx)]))

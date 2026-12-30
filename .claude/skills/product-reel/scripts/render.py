@@ -15,6 +15,8 @@ FILM=[(0,.45)]+[(h-.17,h+.24) for h in CUTS]+[(ED-.02,ED+.6),(CK-.78,CK-.2),(CK-
 WORDS=[(k['e']-.17,k['e']) for k in S]+[(w['at']-.02,w['at']+(.66 if w.get('roll') else .22)) for k in S for l in k['lines'] for w in l['words']]
 inside=lambda t,L:any(a<=t<b for a,b in L)
 if not isinstance(C.get('fl'),list): C['fl']=json.load(open('L/end.json'))
+if not os.path.exists('ui/wave.json'): sys.exit('first: mix.py snd.wav --stems, then edui.py MAIN ui/voice.wav ui/fx.wav ui/music.wav')
+C['wave']=json.load(open('ui/wave.json'))
 json.dump(J,open('.cfg.run.json','w'))
 def shoot(page,data,L,d):
     json.dump(L,open(f'{d}/l.json','w')); r=subprocess.run(['node',f'{HERE}/shoot.cjs',page,data,f'{d}/l.json'],capture_output=True,text=True)
@@ -30,7 +32,7 @@ def film(ch):
     shutil.rmtree(d); print('film',ch,flush=True)
 def area(t):
     for k in S:
-        if k['t']-.03<=t<k['e']+.01: return (860,400) if 900<k['y']<1100 else (1160,760) if k['y']>1300 else (0,760)
+        if k['t']-.03<=t<k['e']+.01: return (860,460) if 900<k['y']<1100 else (1160,760) if k['y']>1300 else (0,760)
 def over(base,fs,c):
     p=0
     for f in fs: a=np.asarray(Image.open(f).convert('RGBA')).astype(np.float32)/255; p=p+np.dstack([a[...,:3]*a[...,3:],a[...,3]])

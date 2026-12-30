@@ -19,11 +19,13 @@ Written at the top of `scripts/poster.py`. `can` = middle, half width, top and b
 - times in seconds: `zero` freeze, `ed` the edit appears, `click` the bullet is switched off, `phone`, `sw` the swipes, `full` the phone picture fills the screen, `boom`, `end` the poster, `dur` the length, `hits` the camera hits in the countdown (sound and picture share them).
 - `products` (first = main; also the colours behind the phone), `show` = what the phone shows, one more than there are swipes.
 - words: `count_label`, `title`, `handle`, `poster` (four parts behind the product), `layers` (names and colours in the edit). `fl` is read from `L/end.json`.
+- `project` = name of the file shown in the edit; the names in the left panel are in `film.html` (`files`).
 - `n` = first number of the counter, `bn` = frames of the explosion. `caps` stays empty: the subtitles have their own page.
 
 ## subs.json (glow subtitles)
 A list of blocks: `t`, `e` = start and end; `y` = height; `c` = glow colour (use the colour of the product on screen); `out` = how it leaves (`l r u d z`); `dark` / `darkb` = a dark veil behind the words at the top / bottom, needed on bright rooms. In `lines`, `size` and `gap`. In `words`:
 `t` text, `at` the second it is said, `in` where it comes from (`l r u d z`), `key` = important word (stronger glow), `hit` = shake in pixels, `flick` = neon flicker, `roll` = rolls like a feed, `c` / `g` = own colour / glow.
+`f` = `b` brush or `s` serif (by itself: brush for key words and for lines over 120 px). `veil` on a block = dark cloud behind the words, needed over the edit scene.
 Keep a block to 2 or 3 lines and give the strongest word the biggest size. If `y` leaves the usual heights (about 950 in the middle, below 900 at the top, above 1300 at the bottom), change `area()` in `render.py`, otherwise the words are cut.
 
 ## mix.json (sound)

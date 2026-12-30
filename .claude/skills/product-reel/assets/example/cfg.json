@@ -20,4 +20,5 @@
   "title": "SNAKER STUDIO",
   "handle": "snaker010",
   "poster": ["DI", "MA", "FO", "U9"],
-  "layers": [["KARTOUCHA", "#D98A4E"], ["9ATRAT MÉ", "#7FD8FF"], ["CANETTE", "#2BFF9C"], ["CITRON + MENTHE", "#B5E04A"], ["FOND", "#4B8E6C"], ["SOUT", "#8C7BFF"]]}}
+  "layers": [["KARTOUCHA", "#e39a5c"], ["9ATRAT MÉ", "#79b8e8"], ["CANETTE", "#3fce8c"], ["CITRON + MENTHE", "#c4d94e"], ["FOND", "#7fb89b"], ["VOIX", "#f08fb4"], ["EFFETS", "#b79bf5"], ["MUSIQUE", "#5fd0c5"]],
+  "project": "snaker_canette_v7"}}

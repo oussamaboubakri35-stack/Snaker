@@ -1,0 +1,4 @@
+#!/bin/bash
+# usage: join.sh NAME      in the project folder -> NAME.mp4 (with the song) and NAME_no_song.mp4 (effects only: the song is added inside Instagram)
+set -e; [ -d fr ] && [ -f snd.wav ]; v(){ ffmpeg -v error -y -framerate 60 -i fr/%05d.jpg -c:v libx264 -preset medium -crf 16 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart "$1"; }
+v .film.mp4; for p in "snd.wav $1.mp4" "snd_fx.wav $1_no_song.mp4"; do set -- $p; ffmpeg -v error -y -i .film.mp4 -i "$1" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart "$2"; echo "$2 $(ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of csv=p=0 "$2" | tr '\n' ' ')"; done; rm -f .film.mp4

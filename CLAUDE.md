@@ -12,7 +12,7 @@ Say which one you would take and why. If neither fits, say so and offer a new st
 ## Taste of the user (learned from their corrections)
 - Photo-real only. No flat vector labels, no toy-like 3D.
 - 60 fps, motion blur, always something moving.
-- Fonts with character, never a plain default.
+- Fonts with character, never a plain default. For every title, hook word, brand name, logo or cover use the **lettering** skill (24 hand-made looking styles from free fonts), in videos, designs and websites alike; plain typed text only for long sentences.
 - Music lower than the voice; the voice clear (their own recording is best).
 - Write in Tunisian Derja with Latin letters, short.
 

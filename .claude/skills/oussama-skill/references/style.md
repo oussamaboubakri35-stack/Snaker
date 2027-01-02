@@ -3,6 +3,7 @@
 ## Words
 - **Climate Crisis** for the giant words. The font melts: `Word` moves through ten steps from solid to melted, so a word arrives melted and becomes hard. Lines of 3 to 7 letters are best; split longer words in two lines (`["SNA","KER"]`). It has capitals and digits, no accents: check a new word in a test picture.
 - **Gasoek One** for the slanted labels, 10 to 26 letters. **Unbounded** for the address and the account.
+- For another brand, or a word that should not melt, take a style from the `lettering` skill (`tower`, `block`, `speed`, `marker`): every letter is its own shape, so it can fall or stretch on the beat.
 - One thing to read at a time. A label arrives after its word, not together with it.
 
 ## Colours

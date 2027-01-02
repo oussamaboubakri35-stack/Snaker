@@ -22,5 +22,5 @@ Measured frame by frame on a model reel of 18 seconds (30 fps, seven scenes).
 
 - `colors`: paper, ink, soft, accent, accent2 (the last bar). `brand` = small name at the bottom. `beat` = seconds per beat. `dur`.
 - each scene: `type`, `t` (start), `in`, `out`, `drift`, `text`, `note` and its own fields (see `mkjson.py`). `at` for words, `strike`, `bar` and `tag_at` counts from the start of the scene.
-- fonts of a line: `i` italic, `b` bold, `m` medium, `n` small serif, `s` large serif, `c` condensed.
+- fonts of a line: `i` italic, `b` bold, `m` medium, `n` small serif, `s` large serif, `c` condensed. For the one word that carries a scene, an SVG from the `lettering` skill (`vogue`, `duo`, `tower`, `odd`) is stronger than any of them.
 - a new kind of scene is one more function in `T` in `film.html`: `L(html, depth)` for still things, `own(scene, style, html, move, depth)` for things that move, `draw(...)` for lines that draw themselves, `text(...)` for words.

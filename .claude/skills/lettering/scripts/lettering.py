@@ -95,15 +95,16 @@ def spark(x,y,r,thin=.13,n=4,turn_=0,tail=None):
     pen.closePath();return P
 def oval(cx,cy,rx,ry,deg=0): t=np.linspace(0,2*np.pi,73)[:-1];c,s=math.cos(math.radians(deg)),math.sin(math.radians(deg));return poly([(cx+rx*np.cos(a)*c-ry*np.sin(a)*s,cy+rx*np.cos(a)*s+ry*np.sin(a)*c) for a in t])
 # ---------- helpers to compose
-def pack(Gs,gap,touch=-.0,size=100):
-    """put letters side by side by their real shape: every letter slides left until it is `gap` from the one before"""
+def pack(Gs,gap,nest=.30,size=100):
+    """put letters side by side by their real shape: every letter slides left until it is `gap` from the one before,
+    and never goes inside it by more than `nest` of its width (L and T, A and V)"""
     out=[]
     for P in Gs:
         if not len(list(P)): out.append(None);continue
         if not [o for o in out if o is not None]: out.append(move(P,-P.bounds[0]));continue
         last=[o for o in out if o is not None][-3:];prev=union(last);R=last[-1].bounds[2];base=-P.bounds[0]
         if out[-1] is None: out.append(move(P,base+R+.28*size));continue
-        wide=fat(prev,abs(gap)) if gap>0 else prev;w0=min(P.bounds[2]-P.bounds[0],last[-1].bounds[2]-last[-1].bounds[0]);hi=prev.bounds[2]+max(gap,0)+.02*size;lo=R-.62*w0
+        wide=fat(prev,abs(gap)) if gap>0 else prev;w0=min(P.bounds[2]-P.bounds[0],last[-1].bounds[2]-last[-1].bounds[0]);hi=prev.bounds[2]+max(gap,0)+.02*size;lo=R-nest*w0
         hit=lambda m:abs(pathops.op(wide,move(P,base+m),pathops.PathOp.INTERSECTION,fix_winding=False,keep_starting_points=False).area)>.6
         st=.05*size;m=hi
         while m-st>lo and not hit(m-st): m-=st
@@ -209,11 +210,11 @@ def soft(t,s=100):
     """warm round serif, tight lines that touch (syrup, hotel, cosmetics, restaurant)"""
     o=[];y=0
     for l in lines(t):
-        q=[p for p,_,_ in glyphs(l,'soft',s,-.045) if len(list(p))];b=box(q);q=[fat(p,s*.005) for p in shift(q,-(b[0]+b[2])/2)];y=under(o[-len(last):] if o else [],q,s*.012,y);o+=shift(q,0,y);last=q;y+=s*.60
+        q=[p for p,_,_ in glyphs(l,'soft',s,-.045) if len(list(p))];b=box(q);q=[fat(p,s*.005) for p in shift(q,-(b[0]+b[2])/2)];y=under(o[-len(last):] if o else [],q,s*.024,y);o+=shift(q,0,y);last=q;y+=s*.60
     return [(p,'ink') for p in o]
 def arch(t,s=100):
     """letters on a bow with a solid black depth (games, comics, sport, sneakers)"""
-    q=pack([aff(p,1,0,0,1.12,0,0) for p,_,_ in glyphs(t.upper().replace('|',' '),'gothic',s)],s*.07,size=s);b=box(q);cx=(b[0]+b[2])/2;W=b[2]-b[0];R=W*1.05
+    q=pack([aff(p,1,0,0,1.12,0,0) for p,_,_ in glyphs(t.upper().replace('|',' '),'gothic',s)],s*.07,.10,s);b=box(q);cx=(b[0]+b[2])/2;W=b[2]-b[0];R=W*1.05
     def f(x,y): a=(x-cx)/R;r=R-y;return r*math.sin(a),R-r*math.cos(a)
     q=[warp(p,f) for p in q];u=union(q);D=pathops.Path();n=26
     bd=fat(u,s*.052,True);D=bd

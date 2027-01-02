@@ -16,9 +16,9 @@
   "caps": [],
   "products": ["main", "red", "purple", "orange"],
   "show": ["main", "red", "purple", "orange", "main"],
-  "count_label": "IMAGES 9BAL EL IMPACT",
+  "count_label": "IMAGES AVANT IMPACT",
   "title": "SNAKER STUDIO",
   "handle": "snaker010",
-  "poster": ["DI", "MA", "FO", "U9"],
-  "layers": [["KARTOUCHA", "#e39a5c"], ["9ATRAT MÉ", "#79b8e8"], ["CANETTE", "#3fce8c"], ["CITRON + MENTHE", "#c4d94e"], ["FOND", "#7fb89b"], ["VOIX", "#f08fb4"], ["EFFETS", "#b79bf5"], ["MUSIQUE", "#5fd0c5"]],
+  "poster": ["PU", "RE", "WI", "LD"],
+  "layers": [["BALLE", "#e39a5c"], ["GOUTTES D'EAU", "#79b8e8"], ["CANETTE", "#3fce8c"], ["CITRON + MENTHE", "#c4d94e"], ["FOND", "#7fb89b"], ["VOIX", "#f08fb4"], ["EFFETS", "#b79bf5"], ["MUSIQUE", "#5fd0c5"]],
   "project": "snaker_canette_v7"}}

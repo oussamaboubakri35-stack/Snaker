@@ -14,7 +14,9 @@ Say which one you would take and why. If neither fits, say so and offer a new st
 - 60 fps, motion blur, always something moving.
 - Fonts with character, never a plain default. For every title, hook word, brand name, logo or cover use the **lettering** skill (24 hand-made looking styles from free fonts), in videos, designs and websites alike; plain typed text only for long sentences.
 - Music lower than the voice; the voice clear (their own recording is best).
-- Write in Tunisian Derja with Latin letters, short.
+- **Words inside the work** (product, poster, title, label, subtitle, cover, logo, website): professional French, English when it is stronger. Never Derja in chat spelling with 3, 5, 7, 9 ("berda", "3la rou7i"): the user called it "Facebook language". Short, with the right accents, no slang, and no claim about a product that was not given.
+- If they record their voice in Derja, keep the voice and write the subtitles in French.
+- Talk to the user in Tunisian Derja with Latin letters, short.
 
 ## Privacy
 This repository is public. Never commit the user's face, voice, recordings, songs, finished videos or customers' photos.

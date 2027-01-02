@@ -41,4 +41,4 @@ S = this folder's `scripts/`. Node with Playwright and Chromium must be there. W
 
 How the style works and how to change it: `references/style.md`. Read it before you touch `film.html`.
 
-Write the text in the person's own language and with their own idea. Follow the style of a model reel, not its sentences, product or logo.
+Write the text in professional French or English, as `CLAUDE.md` says, and with the person's own idea. Follow the style of a model reel, not its sentences, product or logo.

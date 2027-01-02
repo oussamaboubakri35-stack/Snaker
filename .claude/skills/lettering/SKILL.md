@@ -13,7 +13,7 @@ The user complained more than once that "the font is always simple", then sent t
 pip install fonttools uharfbuzz skia-pathops numpy      # once
 S=.claude/skills/lettering/scripts/lettering.py
 python3 $S list                                          # the styles and what each is for
-python3 $S sheet "7lowa" sheet.svg                       # the same word in all styles: look at it, then choose
+python3 $S sheet "Maison" sheet.svg                       # the same word in all styles: look at it, then choose
 python3 $S tower "SNAKER|studio" out.svg --ink "#06231a" --accent "#fff"
 ```
 
@@ -34,7 +34,8 @@ python3 $S tower "SNAKER|studio" out.svg --ink "#06231a" --accent "#fff"
 - One strong style for the word that matters, one quiet style (`clean`, `odd`, `duo`) for the small words. Never three.
 - Make the sheet and look before choosing: a style lives or dies with the letters of that exact word. Show the user two or three when it is for a logo.
 - Long sentences stay in a normal font. Lettering is for one to four words.
-- Derja numbers 3 5 7 9 and French accents work in all the font styles; `orbit` and `satellite` are our own alphabet: capitals and numbers only, accents are dropped. In very fat styles a 7 can look like a Z, so read the word again at the size of a phone. Arabic letters are not covered.
+- The words themselves are professional French or English ("Élan", "Make it move.", "Ouvrez. Respirez."), never Derja in chat spelling: it made good posters look like a Facebook comment.
+- French accents and numbers work in all the font styles; `orbit` and `satellite` are our own alphabet: capitals and numbers only, accents are dropped. Read the word again at the size of a phone: in very fat styles some letters close. Arabic letters are not covered.
 
 ## Put it in the work
 
@@ -49,4 +50,4 @@ The fonts come from Google Fonts (SIL Open Font License or Apache 2.0): free for
 
 ## Add a style
 
-Write one function that returns `[(path, role)]` with a one-line description and add it to `STYLES`. Useful tools already there: `pack` (letters slide until they nearly touch by their real shape), `cut` (thin line where letters overlap), `under` (next line as close as possible), `fat`, `warp`, `turn`, `skew`, `union`, `minus`, `solid`, `spark`. Then test it with a word that has wide and thin letters, a 7 and an accent.
+Write one function that returns `[(path, role)]` with a one-line description and add it to `STYLES`. Useful tools already there: `pack` (letters slide until they nearly touch by their real shape), `cut` (thin line where letters overlap), `under` (next line as close as possible), `fat`, `warp`, `turn`, `skew`, `union`, `minus`, `solid`, `spark`. Then test it with a word that has wide and thin letters, a C before an H, a number and an accent.

@@ -2,8 +2,8 @@
   "song": {"file": "song.mp3", "from": 74, "bar": 1.9673},
   "colors": {"neon": "#1cff83", "accent": "#ff2f45", "ink": "#050a07", "night": ["#07462a", "#000302"], "paper": ["#f7f8f4", "#dfe3dc"], "full": ["#37ffa4", "#0fb765"]},
   "words": {
-    "hook": ["NEBDEW", "MEL", "LE5ER"], "rewind": ["RAJ", "JA3"], "name": ["SNA", "KER"], "scroll": ["SCR", "OLLI"], "work": ["5ID", "MET", "NA"],
-    "site": "EL SITE MTE3NA", "out": "EL 5IDMA TO5REJ MEL TELE", "next": "EL JEY", "yours": "MTE3EK INTY", "url": "snakerstudio.vercel.app", "at": "@snaker010"
+    "hook": ["ON PART", "DE LA", "FIN"], "rewind": ["REW", "IND"], "name": ["SNA", "KER"], "scroll": ["SCRO", "LLEZ"], "work": ["NOS", "PRO", "JETS"],
+    "site": "NOTRE SITE", "out": "LE TRAVAIL SORT DU CADRE", "next": "LE PROCHAIN", "yours": "EST LE VÔTRE", "url": "snakerstudio.vercel.app", "at": "@snaker010"
   },
   "logo": {
     "line": "M50,160 C145,170 150,105 100,100 C50,95 60,30 150,40 L180.8,40", "draw": "M150,40 C60,30 50,95 100,100 C150,105 145,170 50,160",
@@ -13,10 +13,10 @@
   "me": "in/me.png",
   "posts": ["in/post1.jpg", "in/post2.jpg", "in/post3.jpg", "in/post4.jpg", "in/post5.jpg"],
   "trades": {
-    "cut": {"title": ["MON", "TAGE"], "label": "KOL CUT 3ANDOU SBAB", "clips": [5, 2]},
-    "motion": {"title": "MOTION", "label": "KOL 7AJA TET7ARREK", "file": "in/video1.mp4", "from": 19.467, "to": 21.5},
-    "logo": {"title": "LOGO", "label": "MARQUE TET3RAF MEN B3ID"},
-    "design": {"title": "DESIGN", "label": "POSTS YWA9FOU EL SCROLL", "posters": ["in/poster1.jpg", "in/poster2.jpg", "in/poster3.jpg", "in/poster4.jpg"]}
+    "cut": {"title": ["MON", "TAGE"], "label": "CHAQUE COUPE COMPTE", "clips": [5, 2]},
+    "motion": {"title": "MOTION", "label": "TOUT EST EN MOUVEMENT", "file": "in/video1.mp4", "from": 19.467, "to": 21.5},
+    "logo": {"title": "LOGO", "label": "UNE MARQUE QU'ON RETIENT"},
+    "design": {"title": "DESIGN", "label": "DES POSTS QU'ON REMARQUE", "posters": ["in/poster1.jpg", "in/poster2.jpg", "in/poster3.jpg", "in/poster4.jpg"]}
   },
   "videos": [
     {"title": "IMPACT", "label": "1 / TIMELINE + CANETTE", "file": "in/video1.mp4", "at": [4.3, 8.25, 13.95, 23.3], "look": "neon"},

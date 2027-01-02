@@ -22,7 +22,7 @@ These come from real corrections. They matter more than any technical detail.
 - **A screen must look like the real tool.** Flat coloured bars felt empty. The edit scene shows real thumbnails, real sound waves, scopes and keyframes, and the playhead is on the true second of the film. Do not use the name or logo of a real software.
 - **Music stays behind.** It was too loud at first. Loud only on the drop.
 - **The voice must be clear.** The person's own recording beats a computer voice. Give them the lines to read, one after the other, with a short silence between.
-- Answer in the person's language and way of writing. Keep it short.
+- Answer in the person's language and way of writing, short. Words inside the film are professional French or English, also the subtitles of a voice in Derja.
 
 ## Steps
 
